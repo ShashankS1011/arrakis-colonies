@@ -288,12 +288,15 @@ ServerEvents.tick(e => {
       } else if (!cible || !cible.isAlive()) menaces.addThreat(p, 5)
     })
     partants.forEach(ent => ent.discard())
-    if (p.isSpectator() || !camps) return
+    if (p.isSpectator() || !p.isAlive() || !camps) return
+    // every camp already announced to this player, so that two camps in range do not alternate for ever
+    const vus = String(p.persistentData.getString('camp_vu')).split(',').filter(v => camps.some(c => c.id == v))
     camps.forEach(c => {
       if (c.dim != dim) return
       const d = Math.hypot(c.x - p.x, c.z - p.z)
-      if (d > CAMP.alerte || p.persistentData.getString('camp_vu') == c.id) return
-      p.persistentData.putString('camp_vu', c.id)
+      if (d > CAMP.alerte || vus.some(v => v == c.id)) return
+      vus.push(String(c.id))
+      p.persistentData.putString('camp_vu', vus.join(','))
       const hostile = campHostile(p, c.f, c.rancune || [])
       p.tell(TR('camp.spotted', TR('faction.' + c.f), Math.round(d), direction(c.x - p.x, c.z - p.z)).color(DUNE_CAMPS[c.f].color))
       if (hostile) s.runCommandSilent(`execute as ${p.username} at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.6 1`)

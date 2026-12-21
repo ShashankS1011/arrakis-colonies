@@ -17,7 +17,7 @@
 	#   HARD - Temperature and Thirst can kill the player.
 	# Any other value will default to HARD.
 	#Allowed Values: PEACEFUL, EASY, NORMAL, HARD
-	"Temperature Difficulty Mode" = "HARD"
+	"Temperature Difficulty Mode" = "NORMAL"
 
 	[core.advanced]
 		# How often player temperature, thirst, body damage and health is regularly synced between the client and server, in ticks.
@@ -94,13 +94,13 @@
 		# Temperature immunity period in ticks while the player is immune to temperature effects after death.
 		# Default: 1800
 		# Range: 0 ~ 100000
-		"Temperature Immunity On Death Time" = 1800
+		"Temperature Immunity On Death Time" = 3600
 		# If enabled, players will be immune to temperature effects on first spawn in a world.
 		"Temperature Immunity On First Spawn Enabled" = true
 		# Temperature immunity period in ticks while the player is immune to temperature effects on first spawn.
 		# Default: 1800
 		# Range: 0 ~ 100000
-		"Temperature Immunity On First Spawn Time" = 1800
+		"Temperature Immunity On First Spawn Time" = 12000
 
 	[temperature.secondary_effects]
 		# If enabled, players will also receive other effects from their current temperature state.

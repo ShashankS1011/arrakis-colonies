@@ -134,7 +134,7 @@ hash = "dc6d083c544160f306009b5ef831c147394c8f7e8bcccc29a8a6e23000e5d69d"
 
 [[files]]
 file = "config/legendarysurvivaloverhaul-common.toml"
-hash = "e949d353c84f525f774916090b93c84185eb89ede3381b0e22bd8f6c41f5f998"
+hash = "ffbbfcb7f084447cf319d91b9e92c468dbce6c3db68ce36496cc17d5c19d458f"
 
 [[files]]
 file = "config/minecolonies-common.toml"
@@ -12858,7 +12858,7 @@ hash = "3614a5f08289702c8c3628736c1af9ec7918cb457343488ec07ed43ed81f0c07"
 
 [[files]]
 file = "kubejs/server_scripts/dune_camps.js"
-hash = "34bdb81ecba8f81e3d24f3c5d64b9dd381a299de144a911943ca73a0b8af4aff"
+hash = "83ea3e4dbf1d0d2d49b6fea14f8f8c09409b4529198e3af8b52da52ca9986382"
 
 [[files]]
 file = "kubejs/server_scripts/dune_colonies.js"
