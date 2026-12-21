@@ -12786,7 +12786,7 @@ hash = "d8d7e458d14f9e66479aca7072e9234e8656da0bb2f2f2054461a039761c64b7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_bug.js"
-hash = "fe2164e0b08db634bc7ef2cabdcd32b9a2e7ff6ba6e5e34c1236e4194ba11d2c"
+hash = "3614a5f08289702c8c3628736c1af9ec7918cb457343488ec07ed43ed81f0c07"
 
 [[files]]
 file = "kubejs/server_scripts/dune_camps.js"
@@ -12830,7 +12830,7 @@ hash = "b8367a9c5e844e7b93e6108da6f748dfba2c417057d4f8eb714b00569d57c13b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_survival.js"
-hash = "e46acf12d33b3a0dea8a5911b5ba4eb77774fa31ee63b63cfe1f08d1c7ef5c3a"
+hash = "c666bfe3cc7a482ee628b28f6b462094b0a5ba220ba224e821642305cf446ea3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_terrain.js"
@@ -12838,7 +12838,7 @@ hash = "efe46fef39d0728ff91d98ce9a87a333e318fe184f67d257a86572e62e33fbed"
 
 [[files]]
 file = "kubejs/server_scripts/dune_tirs.js"
-hash = "8b71a257bcbe580746be2ccd955771f12bc7864b743def094b4f77f6423c39fe"
+hash = "34f30e53cb55f220d5bcdb3d5a0cf0f8d7e126e3593c159e8a0c800b6441c094"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voix.js"
@@ -12846,7 +12846,7 @@ hash = "9bdc033e5e100cbaa171bfb6a0a4c848cac0cc119c5c1cc43cab1f3b68faf930"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voyages.js"
-hash = "2c02b60d4abbe36b318fa8dc718d452455dc0f088d9eda358442cd9196e0d7a2"
+hash = "9c50b52617eb27c0aa78e0b6283da77f5aa59516f57d632b2cba5e572247ca15"
 
 [[files]]
 file = "kubejs/server_scripts/dune_welcome.js"

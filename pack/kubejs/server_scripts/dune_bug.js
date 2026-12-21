@@ -33,8 +33,8 @@ function bugUrl(description, env) {
   let desc = description
   let url = ''
   do {
-    const title = '[bug] ' + (desc.length > 70 ? desc.substring(0, 70) + '...' : desc)
-    const body = [
+    let title = '[bug] ' + (desc.length > 70 ? desc.substring(0, 70) + '...' : desc)
+    let body = [
       '### What happened', desc, '',
       '### How to reproduce', '', '',
       '### Environment',

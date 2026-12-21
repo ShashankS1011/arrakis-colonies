@@ -12,7 +12,7 @@ try { AttachmentUtil = Java.loadClass('sfiomn.legendarysurvivaloverhaul.util.Att
 
 function hydrate(player, amount) {
   try {
-    const t = AttachmentUtil.getThirstAttachment(player)
+    let t = AttachmentUtil.getThirstAttachment(player)
     t.setHydrationLevel(Math.min(20, t.getHydrationLevel() + amount))
     t.setDirty()
     return true
@@ -99,7 +99,7 @@ function sandRhythm(p, t) {
   if (dist < 0.5) n = -2
   else if (p.isCrouching()) n = -1
   else {
-    const ang = Math.atan2(dz, dx)
+    let ang = Math.atan2(dz, dx)
     let turn = st.ang == null ? 0 : Math.abs(ang - st.ang)
     if (turn > Math.PI) turn = 2 * Math.PI - turn
     st.ang = ang
@@ -130,7 +130,7 @@ ServerEvents.tick(e => {
       if (!p.isCrouching()) p.potionEffects.add('minecraft:mining_fatigue', 30, 0, false, false)
     } else if (id == 'dune:drum_sand' && !p.isCrouching()) {
       p.level.playSound(null, p.block.pos, 'minecraft:block.note_block.basedrum', 'blocks', 2, 0.5)
-      const k = String(p.uuid)
+      let k = String(p.uuid)
       if (!drumCd[k] || t - drumCd[k] > 1200) {
         drumCd[k] = t
         p.tell(TR('surv.drum').color('red'))
@@ -154,9 +154,9 @@ ServerEvents.tick(e => {
 
     // The desert shifts: patches of drum sand or soft sand near players
     if (onSand(p) && Math.random() < 1 / 12) {
-      const a = Math.random() * Math.PI * 2, d = 12 + Math.random() * 16
-      const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
-      const b = Math.random() < 0.5 ? 'dune:drum_sand' : 'dune:soft_sand'
+      let a = Math.random() * Math.PI * 2, d = 12 + Math.random() * 16
+      let x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
+      let b = Math.random() < 0.5 ? 'dune:drum_sand' : 'dune:soft_sand'
       p.server.runCommandSilent(`execute in ${p.level.dimension} positioned ${x} ${Math.floor(p.y)} ${z} run fill ~-3 ~-3 ~-3 ~3 ~1 ~3 ${b} replace minecraft:sand`)
     }
   })

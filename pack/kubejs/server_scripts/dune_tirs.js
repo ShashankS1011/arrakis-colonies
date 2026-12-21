@@ -17,7 +17,7 @@ Object.keys(FUSILS).forEach(id => ItemEvents.rightClicked(id, e => {
   const arme = FUSILS[id]
   if (p.isSpectator() || p.getCooldowns().isOnCooldown(e.item.item)) return
   if (!p.isCreative()) {
-    const munition = Item.of(arme.munition)
+    let munition = Item.of(arme.munition)
     if (p.inventory.countItem(munition.item) < 1) {
       p.setStatusMessage(TR('tir.sans_munition', Text.translate(munition.descriptionId)).color('red'))
       return

@@ -91,7 +91,7 @@ function dvBuild(server, key, x, z) {
   if (ok) {
     run(`kill @e[type=minecraft:text_display,tag=dune_port_label,x=${x},y=${y + 4},z=${z - 4},distance=..6]`)
     run(`summon minecraft:text_display ${x + 0.5} ${y + 3.6} ${z - 3.5} {Tags:["dune_port_label"],billboard:"center",text:'${TJ('voyage.booth', 'gold')}'}`)
-    const d = server.persistentData
+    let d = server.persistentData
     d.putBoolean(`dune_port_${key}`, true)
     d.putInt(`dune_port_${key}_x`, x)
     d.putInt(`dune_port_${key}_y`, y)
