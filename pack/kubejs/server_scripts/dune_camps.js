@@ -142,6 +142,7 @@ const coffre = items => 'chest[facing=north]{Items:[' +
 
 // Commands are relative to the centre placed on the surface: nothing may cover the centre column
 // before the last command, or the surface (and everything after it) would move up.
+const CampHeightmap = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const campCommandes = (s, dim, x, z) => {
   const at = `execute in ${dim} positioned ${x} 320 ${z} positioned over motion_blocking_no_leaves run `
   return c => s.runCommandSilent(at + c)
@@ -154,10 +155,20 @@ const campMurs = (r, a, b, c, d, y1, y2, bloc) => {
   r(`fill ~${c} ~${y1} ~${b} ~${c} ~${y2} ~${d} ${bloc}`)
 }
 
+// Ground under the platform where the terrain drops: each layer a little wider, so no edge floats
+const CAMP_SOIL = { 'dune:arrakis': 'sandstone', 'dune:caladan': 'dirt', 'dune:giedi_prime': 'blackstone', 'dune:kaitain': 'stone' }
+const campSocle = (r, dim) => {
+  for (let i = 2; i <= 9; i++) {
+    let l = 7 + Math.floor((i - 1) / 2)
+    r(`fill ~-${l} ~-${i} ~-${l} ~${l} ~-${i} ~${l} ${CAMP_SOIL[dim] || 'stone'} replace #minecraft:air`)
+  }
+}
+
 const construireCamp = (s, dim, x, z, id, f) => {
   const k = DUNE_CAMPS[f], r = campCommandes(s, dim, x, z)
   r('fill ~-8 ~ ~-8 ~8 ~6 ~8 air')
   r(`fill ~-7 ~-1 ~-7 ~7 ~-1 ~7 ${k.floor}`)
+  campSocle(r, dim)
   campMurs(r, -7, -7, 7, 7, 0, 0, k.wall)                 // palisade
   r('fill ~-1 ~ ~-7 ~1 ~ ~-7 air')                        // north entrance
   ;[[-7, -7], [7, -7], [-7, 7], [7, 7]].forEach(([a, b]) => {
@@ -204,6 +215,7 @@ const construireChapitre = (s, dim, x, z, id) => {
   const k = DUNE_CAMPS.bene_gesserit, r = campCommandes(s, dim, x, z)
   r('fill ~-7 ~ ~-7 ~7 ~7 ~8 air')
   r('fill ~-6 ~-1 ~-6 ~6 ~-1 ~7 polished_andesite')
+  campSocle(r, dim)
   campMurs(r, -5, 1, 5, 7, 0, 3, 'deepslate_bricks')
   r('fill ~-5 ~4 ~1 ~5 ~4 ~7 deepslate_tiles')
   r('fill ~-3 ~5 ~3 ~3 ~5 ~5 deepslate_tile_slab')
@@ -235,12 +247,33 @@ const campAuHasard = p => {
   return sac[Math.floor(Math.random() * sac.length)]
 }
 
+// Height difference under the camp, on a 5 x 5 grid
+const campRelief = (level, x, z) => {
+  let bas = 999, haut = -999
+  for (let i = -8; i <= 8; i += 4) for (let j = -8; j <= 8; j += 4) {
+    let y = Number(level.getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, x + i, z + j))
+    if (y < bas) bas = y
+    if (y > haut) haut = y
+  }
+  return haut - bas
+}
+// The flattest of 12 random spots 60 to 120 blocks away
+const campPlat = p => {
+  let mieux = null, relief = 999
+  for (let n = 0; n < 12; n++) {
+    let a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 60
+    let x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
+    let h = campRelief(p.level, x, z)
+    if (h < relief) { relief = h; mieux = [x, z] }
+  }
+  return mieux
+}
+
 // One attempt at a random spot. Kept apart from the loop: Rhino refuses a const declared twice in a loop body.
 const essayerCamp = (p, force, camps, f) => {
   const s = p.server
   const dim = String(p.level.dimension)
-  const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 60
-  const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
+  const lieu = campPlat(p), x = lieu[0], z = lieu[1]
   if (!force && camps.some(c => c.dim == dim && Math.hypot(c.x - x, c.z - z) < CAMP.ecart)) return null
   // no other player nearby
   if (joueurs(s).some(q => String(q.level.dimension) == dim && Math.hypot(q.x - x, q.z - z) < 55)) return null
