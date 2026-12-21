@@ -116,6 +116,7 @@ ServerEvents.recipes(e => {
   make('nether_wart', 'minecraft:nether_wart', [spice, '#minecraft:sand', 'minecraft:wheat_seeds'])
   make('soul_sand', '4x minecraft:soul_sand', ['4x #minecraft:sand', spice])
   make('clay_ball', '4x minecraft:clay_ball', ['2x #minecraft:sand', '2x minecraft:dirt', 'minecraft:water_bucket'])
+  make('water_bucket', 'minecraft:water_bucket', ['minecraft:bucket', '4x minecraft:packed_ice'])
   smelt('quartz', 'minecraft:quartz', 'minecraft:diorite')
   smelt('leather', 'minecraft:leather', 'minecraft:rotten_flesh')
 })

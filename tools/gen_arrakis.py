@@ -3,7 +3,7 @@ import json, sys, os
 out = sys.argv[1]; ns = "dune"
 def w(p, d):
     f = os.path.join(out, "data", p); os.makedirs(os.path.dirname(f), exist_ok=True)
-    json.dump(d, open(f, "w"), indent=2)
+    json.dump(d, open(f, "w", newline="\n"), indent=1)
 json.dump({"pack": {"pack_format": 48, "description": "Dune - Arrakis"}}, open(os.path.join(out, "pack.mcmeta"), "w"))
 BIOMES = {  # name: (temperature, sky, fog, (temp, humidity, continentalness, erosion))
  "deep_desert": (2.0, 0xE8B070, 0xD9A066, (1.0, -1.0, 0.6, 0.0)),
@@ -15,7 +15,14 @@ BIOMES = {  # name: (temperature, sky, fog, (temp, humidity, continentalness, er
 ORES = ["minecraft:ore_coal_upper", "minecraft:ore_coal_lower", "minecraft:ore_iron_upper", "minecraft:ore_iron_middle", "minecraft:ore_iron_small",
   "minecraft:ore_copper", "minecraft:ore_gold", "minecraft:ore_gold_lower", "minecraft:ore_redstone", "minecraft:ore_redstone_lower",
   "minecraft:ore_lapis", "minecraft:ore_lapis_buried", "minecraft:ore_diamond", "minecraft:ore_diamond_buried", "minecraft:ore_diamond_large",
-  "minecraft:ore_emerald", "minecraft:ore_tuff", "minecraft:ore_andesite_lower", "minecraft:ore_granite_lower", "minecraft:ore_diorite_lower"]
+  "minecraft:ore_emerald", "minecraft:ore_tuff", "minecraft:ore_andesite_lower", "minecraft:ore_granite_lower", "minecraft:ore_diorite_lower", "dune:ore_buried_ice"]
+# buried ice: the only water of the open desert, deep in the rock (quest c07/d_brush)
+w(f"{ns}/worldgen/configured_feature/ore_buried_ice.json", {"type": "minecraft:ore", "config": {"size": 10, "discard_chance_on_air_exposure": 0.0, "targets": [
+  {"target": {"predicate_type": "minecraft:tag_match", "tag": f"minecraft:{t}_ore_replaceables"}, "state": {"Name": "minecraft:packed_ice"}} for t in ("stone", "deepslate")]}})
+w(f"{ns}/worldgen/placed_feature/ore_buried_ice.json", {"feature": f"{ns}:ore_buried_ice", "placement": [
+  {"type": "minecraft:count", "count": 3}, {"type": "minecraft:in_square"},
+  {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform", "min_inclusive": {"above_bottom": 5}, "max_inclusive": {"absolute": 16}}},
+  {"type": "minecraft:biome"}]})
 FEATURES = [[], [], ["minecraft:forest_rock"], [], [], [], ORES, [], [], [], []]
 for b, (t, sky, fog, _) in BIOMES.items():
     w(f"{ns}/worldgen/biome/{b}.json", {"has_precipitation": b == "polar_cap", "temperature": t, "downfall": 0.0,

@@ -12414,11 +12414,11 @@ hash = "439da2c67a323a2ddda17678bbf2dffef30680dfe3c6cdd5f05f473e4a6e0fcc"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/deep_desert.json"
-hash = "5cda41130d7901dbdfe2150d5f070ad1384930c232389f76371f01ad37f01b96"
+hash = "7fc315c784456b5cd44ab3cbbee3b22d3fba14f17613e0a150d9866c093e668c"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/erg.json"
-hash = "89e7f9c062e2f78a441f5b94e6d44cdd5d3646c608d461e4be27d9cd27ca3e8f"
+hash = "216e400d78f759f049914c187912dbc9821f2f5ad0f221842433744f217b1390"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/giedi_crags.json"
@@ -12450,15 +12450,19 @@ hash = "db54549e3ef6f7086734d12263273b7620a5dae087bcfb241a15b10155cb169b"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/polar_cap.json"
-hash = "ff8c7bb095ae68ac5465deaaf1485da8361e046c97db65dcac9991cd22ef7af0"
+hash = "6717b67387dc15ebf7bd14691d269b7d4bef063e4e8533203e2fd83ce20c8f2b"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/salt_flats.json"
-hash = "e9b9877246315012dcb3c03958b90408405567139e193cff373242cb387955f4"
+hash = "891517d37a821fc52d33434f9e5cfa95af037d423644cf3cbfe5fa00fd9f9763"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/shield_wall.json"
-hash = "5f6b4a7225630129beca0d25a4d8a75728357f2566a6ebabba63306af9203912"
+hash = "f23b8a99e328263065d7494567f89e566f7a6622f51157e25cf9a6970b574277"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/configured_feature/ore_buried_ice.json"
+hash = "43d1b1205b2ab0ac4fd1c6f9f6e418917e280a9b04b4e4b317a34a462f735903"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/arrakis.json"
@@ -12475,6 +12479,10 @@ hash = "b24199b4cdfff8efe08f14d486461ff57d25d26b021cd5e589fd35cb6e666e4f"
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/kaitain.json"
 hash = "36f80e035712dcebb71c1927602f6f1db254ad856466dafb78078e284e23218f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/placed_feature/ore_buried_ice.json"
+hash = "9065172e83491716592d45394b3a3d1fbdf65141726d48ce37771903208b0ad7"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/processor_list/fremen.json"
@@ -12874,7 +12882,7 @@ hash = "a5935a8f4a94dcb8bd0278bb9ab3230d471e5a1aa094cf5f803b77ec6e40eefb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_immersion.js"
-hash = "546ffca087b4bb8705c577e653310a3fe700feb22111fce69818c7a2aed56682"
+hash = "43247d3e9b3b9b1487b9a8cf178f3ccdd0ff77f0a6d24a16d65dd51e56817b6a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"
