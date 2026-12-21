@@ -10,13 +10,41 @@ const LAMES = {
   'minecolonies:shieldmaiden': 'dune:lame_sardaukar', 'minecolonies:campshieldmaiden': 'dune:lame_sardaukar',
   'minecolonies:norsemenchief': 'dune:lame_sardaukar', 'minecolonies:campnorsemenchief': 'dune:lame_sardaukar'
 }
+// Camp raiders of another House: tag the summon with the House name. The script then marks the custom name
+// (style insertion, synced to clients) so dune-pillards draws that House's soldier, and arms it with its blade.
+const PILLARDS_MAISONS = {
+  atreides: { dossier: 'atreides', metier: 'knight', lame: 'dune:lame_atreides', nom: 'entity.dune.pillard_atreides' },
+  fremen: { dossier: 'fremen', metier: 'knight', lame: 'dune:lame_crys', nom: 'entity.dune.pillard_fremen' },
+  smugglers: { dossier: 'contrebande', metier: 'citizen', lame: 'dune:lame_contrebande', nom: 'entity.dune.pillard_smugglers' },
+  corrino: { dossier: 'corrino', metier: 'guardsardaukar', lame: 'dune:lame_sardaukar', nom: 'entity.dune.pillard_corrino' }
+}
 let pillardsTick = 0
+
+const pillardMaison = ent => {
+  const tags = ent.getTags()
+  return Object.keys(PILLARDS_MAISONS).find(m => tags.contains(m))
+}
+
+const pillardMarquer = (ent, maison, type) => {
+  const actuel = ent.getCustomName()
+  if (actuel != null && String(actuel.getStyle().getInsertion() || '').indexOf('dune:') == 0) return
+  const m = PILLARDS_MAISONS[maison]
+  const archer = type.indexOf('archer') >= 0 && maison != 'corrino'
+  const nom = actuel != null ? actuel.copy() : Component.translatable(m.nom)
+  ent.setCustomName(nom.insertion('dune:' + m.dossier + '/' + (archer ? 'archer' : m.metier)))
+}
 
 ServerEvents.tick(event => {
   if (pillardsTick++ % 20 != 0) return
   event.server.getAllLevels().forEach(niveau => niveau.getAllEntities().forEach(ent => {
     const type = String(ent.type)
-    const lame = LAMES[type]
+    let lame = LAMES[type]
+    if (!lame && type.indexOf('minecolonies:camparcher') != 0) return
+    const maison = pillardMaison(ent)
+    if (maison) {
+      pillardMarquer(ent, maison, type)
+      if (lame) lame = PILLARDS_MAISONS[maison].lame
+    }
     if (!lame) return
     if (String(ent.getItemBySlot('mainhand').id) != lame) ent.setItemSlot('mainhand', Item.of(lame))
     if (OFFICIERS.indexOf(type) < 0) return

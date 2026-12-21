@@ -42,6 +42,13 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
 
     /** Texture d'un PNJ, ou null s'il garde son apparence normale. */
     private static ResourceLocation texture(LivingEntity e) {
+        // House marker set by dune_pillards.js on camp raiders: name style insertion "dune:<house>/<job>" (synced to clients)
+        String marque = marque(e);
+        if (marque != null) {
+            String job = marque.substring(marque.indexOf('/') + 1);
+            int v = Math.floorMod(e.getUUID().hashCode() >> 3, 4);
+            return charger("minecolonies:" + marque.substring(5) + "male1" + (job.equals("guardsardaukar") ? "" : "_" + "abdw".charAt(v)));
+        }
         var t = e.getType();
         boolean husk = t == EntityType.HUSK;
         if (!husk && t != EntityType.VILLAGER && t != EntityType.WANDERING_TRADER || e.getCustomName() == null) return null;
@@ -50,7 +57,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         String cle;
         if (husk) {
             if (!nom.contains("sardaukar")) return null;
-            cle = "dune_pillards:corrino/guardsardaukarmale1";
+            cle = "minecolonies:corrino/guardsardaukarmale1";
         } else {
             String m = nom.contains("fremen") ? "fremen" : nom.contains("atréide") ? "atreides"
                 : nom.contains("harkonnen") ? "harkonnen" : nom.contains("contreband") ? "contrebande"
@@ -61,6 +68,17 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
             String metier = nom.contains("naib") || nom.contains("intendant") || rev ? "noble" : garde ? "knight" : "citizen";
             cle = "minecolonies:" + m + "/" + metier + "male" + (garde ? 1 : 1 + h % 3) + "_" + "abdw".charAt(h / 6);
         }
+        return charger(cle);
+    }
+
+    private static String marque(LivingEntity e) {
+        var n = e.getCustomName();
+        if (!(e instanceof Mob) || n == null) return null;
+        String i = n.getStyle().getInsertion();
+        return i != null && i.matches("dune:[a-z]+/[a-z]+") ? i : null;
+    }
+
+    private static ResourceLocation charger(String cle) {
         return TEXTURES.computeIfAbsent(cle, k -> {
             var id = ResourceLocation.parse(k.replace(":", ":textures/entity/citizen/") + ".png");
             if (Minecraft.getInstance().getResourceManager().getResource(id).isPresent()) return Optional.of(id);
@@ -72,7 +90,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
     @Override
     public ResourceLocation getTextureLocation(Mob e) {
         var t = texture(e);
-        return t == null ? DunePillards.id("textures/entity/citizen/corrino/guardsardaukarmale1.png") : t;
+        return t == null ? ResourceLocation.parse("minecolonies:textures/entity/citizen/corrino/guardsardaukarmale1.png") : t;
     }
 
     static void avant(RenderLivingEvent.Pre<?, ?> ev) {
@@ -96,7 +114,9 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         // tireurs : le serveur garde l'arc (l'IA en depend), le joueur voit un fusil
         if (tireur(e) && ev.getRenderer().getModel() instanceof HumanoidModel<?> m) {
             if (e.getMainHandItem().getItem() instanceof BowItem) {
-                boolean harko = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().contains("barbarian");
+                String maison = marque(e);
+                boolean harko = maison != null ? maison.startsWith("dune:harkonnen/")
+                    : BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().contains("barbarian");
                 var fusil = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("dune", harko ? "fusil_harkonnen" : "fusil_lasgun"));
                 e.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(fusil));
             }

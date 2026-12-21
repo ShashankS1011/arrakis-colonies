@@ -22,5 +22,9 @@
   "item.dune.bene_gesserit_helmet": "贝尼·杰瑟里特头盔",
   "item.dune.bene_gesserit_chestplate": "贝尼·杰瑟里特胸甲",
   "item.dune.bene_gesserit_leggings": "贝尼·杰瑟里特护腿",
-  "item.dune.bene_gesserit_boots": "贝尼·杰瑟里特靴子"
+  "item.dune.bene_gesserit_boots": "贝尼·杰瑟里特靴子",
+  "entity.dune.pillard_atreides": "厄崔迪士兵",
+  "entity.dune.pillard_fremen": "弗雷曼战士",
+  "entity.dune.pillard_smugglers": "走私者",
+  "entity.dune.pillard_corrino": "萨督卡"
 }

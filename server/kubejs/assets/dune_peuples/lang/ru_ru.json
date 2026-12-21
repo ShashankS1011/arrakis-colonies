@@ -22,5 +22,9 @@
   "item.dune.bene_gesserit_helmet": "Шлем Бене Гессерит",
   "item.dune.bene_gesserit_chestplate": "Нагрудник Бене Гессерит",
   "item.dune.bene_gesserit_leggings": "Поножи Бене Гессерит",
-  "item.dune.bene_gesserit_boots": "Ботинки Бене Гессерит"
+  "item.dune.bene_gesserit_boots": "Ботинки Бене Гессерит",
+  "entity.dune.pillard_atreides": "Солдат Атрейдесов",
+  "entity.dune.pillard_fremen": "Воин-фримен",
+  "entity.dune.pillard_smugglers": "Контрабандист",
+  "entity.dune.pillard_corrino": "Сардаукар"
 }

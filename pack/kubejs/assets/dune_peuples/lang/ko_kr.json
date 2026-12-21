@@ -22,5 +22,9 @@
   "item.dune.bene_gesserit_helmet": "베네 게세리트 투구",
   "item.dune.bene_gesserit_chestplate": "베네 게세리트 흉갑",
   "item.dune.bene_gesserit_leggings": "베네 게세리트 각반",
-  "item.dune.bene_gesserit_boots": "베네 게세리트 부츠"
+  "item.dune.bene_gesserit_boots": "베네 게세리트 부츠",
+  "entity.dune.pillard_atreides": "아트레이데스 병사",
+  "entity.dune.pillard_fremen": "프레멘 전사",
+  "entity.dune.pillard_smugglers": "밀수업자",
+  "entity.dune.pillard_corrino": "사다우카"
 }

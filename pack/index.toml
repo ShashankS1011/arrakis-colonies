@@ -1122,47 +1122,47 @@ hash = "f5b69538133398e9fe1cd82e8af5da2789720cd3a49721c9e64a389570ff4d0e"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/de_de.json"
-hash = "61530c5bb23b92994753ff316fc75e5350c20a48b41f5be3357cf4cdff139250"
+hash = "e1fc2c706539ee61f94061fbdb46e820b16403ee53fb66441e4209425b97acb4"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/en_us.json"
-hash = "832a862f53d61407cf854c3ad111022351dd4297e4c116af3836e2815c3d91dd"
+hash = "01a7d0329386f210ad43f7b675dde0fbc0ebc47630a4be8eea2ec4a8d5641920"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/es_es.json"
-hash = "b63e826daa716b08c6ee2a08d9f516c03f93bdb758c040a8f9bc8b07314acc86"
+hash = "6d10d8946aa91562948b5c460d5ac36c1a91439cf923886dd4f9ddcf4aa02aa2"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/fr_fr.json"
-hash = "bdd871611ba568558990f6d0e0b4b91261c28b87ed75af1e2e1e802838bc826f"
+hash = "c96f4995075fbd7d8b467ec6a44d41ed0270632ae91f27a2fa1a7bb92b116411"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/it_it.json"
-hash = "e0f80b849198adc33578afab9d97aff5724710711429a1714e719838d918ecfb"
+hash = "9903091214a130273f4ed71a1db106dc7c4e521e1b556b47c959d05cf2922fe4"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/ja_jp.json"
-hash = "8279cbdd9353be168f6766349283e0707ee4c60328fa4eb47a4616d642255973"
+hash = "f8b99edeec1f56b4ae991822e9a62785e09a5a5396d28d62c661e8021aa8fbcd"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/ko_kr.json"
-hash = "498b371d925933ac070c1028acb5230f1a983d8dc8e9c1ac997c06684df37de6"
+hash = "20cbb631cabd794f671d7cae00fcb656ed764bc256cfe273ef8bb78035ee6207"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/pl_pl.json"
-hash = "7f2a6fe8ea5179123545b21bcacbabddeda84fb25da5e368b1ed1e955a4125f8"
+hash = "14aa231fa255ec985f05f88c0bc5e3caa1db83ac062c93778425f9b11f3fef82"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/pt_br.json"
-hash = "615a40c05bef0ac98446479dbcd5ff6ba3523cd962675b17ca41da616951db76"
+hash = "0bb193f79e6ef13f13d6256f33220c048032732879158a9499ba4344fde6cd06"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/ru_ru.json"
-hash = "a2818cdb1ff56a50796acf6f3e462ac161763b4ee2af588b6b019b5925ea34a0"
+hash = "48fd1f304847b1510b78f1a44ac1f10ee37c66d5903d25dd45843573e6fedff6"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/zh_cn.json"
-hash = "75933b0ee530d48c11d847b6c43a9cc4aaa4c93c238971a6dfd24c19ee5f03d9"
+hash = "19284c725cf7ebde23ac91b5a51c3231dc8f4124bc76d7817155bb7f8fe0a8ac"
 
 [[files]]
 file = "kubejs/assets/minecolonies/lang/en_us.json"
@@ -7509,6 +7509,10 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/glassblowerma
 hash = "9e418f402dc2769157b481f155bff09b0d736f6128f8a55abf7ff1f46dd66e28"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/guardsardaukarmale1.png"
+hash = "32e9b2b8430f0931d581247a7c09fe72d9a52302a2897c3e8728149abaaa4cee"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/healerfemale1_a.png"
 hash = "31c0d07dae033327525a439ec5bf82b628b422ff878e58ede034ce7c7ff8dce9"
 
@@ -11990,11 +11994,11 @@ hash = "bc445b9478a276084f9919c88f7a7c504117ee20979c553b4dcfda58f3099178"
 
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"
-hash = "0763f2287dbd0292c5e337dff6109239aa24f25097c78c61658e265bbc520415"
+hash = "8f890f0635f26968fdd85bad873f30181eddfbdd10bfc4a0f22a06105fd6eeed"
 
 [[files]]
 file = "kubejs/server_scripts/dune_pillards.js"
-hash = "5ba5dc11d3213c9ce031fabc3b02309c564124ce04594568585f2f0af35ada5c"
+hash = "260dc0e00d7b96fe19603b8466190f7669daa2f9672782bcd33557ab92e9a40b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_raids.js"

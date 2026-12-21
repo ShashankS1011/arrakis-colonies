@@ -22,5 +22,9 @@
   "item.dune.bene_gesserit_helmet": "Hełm Bene Gesserit",
   "item.dune.bene_gesserit_chestplate": "Napierśnik Bene Gesserit",
   "item.dune.bene_gesserit_leggings": "Nogawice Bene Gesserit",
-  "item.dune.bene_gesserit_boots": "Buty Bene Gesserit"
+  "item.dune.bene_gesserit_boots": "Buty Bene Gesserit",
+  "entity.dune.pillard_atreides": "Żołnierz Atrydów",
+  "entity.dune.pillard_fremen": "Wojownik fremeński",
+  "entity.dune.pillard_smugglers": "Przemytnik",
+  "entity.dune.pillard_corrino": "Sardaukar"
 }

@@ -22,5 +22,9 @@
   "item.dune.bene_gesserit_helmet": "Casque Bene Gesserit",
   "item.dune.bene_gesserit_chestplate": "Plastron Bene Gesserit",
   "item.dune.bene_gesserit_leggings": "Jambières Bene Gesserit",
-  "item.dune.bene_gesserit_boots": "Bottes Bene Gesserit"
+  "item.dune.bene_gesserit_boots": "Bottes Bene Gesserit",
+  "entity.dune.pillard_atreides": "Soldat Atréides",
+  "entity.dune.pillard_fremen": "Guerrier Fremen",
+  "entity.dune.pillard_smugglers": "Contrebandier",
+  "entity.dune.pillard_corrino": "Sardaukar"
 }

@@ -22,5 +22,9 @@
   "item.dune.bene_gesserit_helmet": "ベネ・ゲセリットのヘルメット",
   "item.dune.bene_gesserit_chestplate": "ベネ・ゲセリットのチェストプレート",
   "item.dune.bene_gesserit_leggings": "ベネ・ゲセリットのレギンス",
-  "item.dune.bene_gesserit_boots": "ベネ・ゲセリットのブーツ"
+  "item.dune.bene_gesserit_boots": "ベネ・ゲセリットのブーツ",
+  "entity.dune.pillard_atreides": "アトレイデス兵",
+  "entity.dune.pillard_fremen": "フレメンの戦士",
+  "entity.dune.pillard_smugglers": "密輸業者",
+  "entity.dune.pillard_corrino": "サルダウカー"
 }
