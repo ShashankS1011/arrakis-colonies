@@ -5,7 +5,7 @@ Usage : python gen_structures.py <datapack_root>"""
 import json, os, sys, random
 from nbtlib import File, Compound, List, Int, String, Double
 
-root = sys.argv[1] if len(sys.argv) > 1 else 'datapacks/arrakis'
+root = sys.argv[1] if len(sys.argv) > 1 else 'server/kubejs'
 D = f'{root}/data/dune'
 rnd = random.Random(7)
 

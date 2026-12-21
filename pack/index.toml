@@ -12093,6 +12093,22 @@ file = "kubejs/data/dune/dimension_type/kaitain.json"
 hash = "9c954ea1ee7019fdb0cf9c92d431e32ddbbbd3d9b8c95b67b39cda90992ca45c"
 
 [[files]]
+file = "kubejs/data/dune/loot_table/chests/harkonnen.json"
+hash = "4142a157032b0b8c8c2d19bf3baa7a1ab285ad41acb0ff6b012b8890af4c84c3"
+
+[[files]]
+file = "kubejs/data/dune/loot_table/chests/harkonnen_capitaine.json"
+hash = "97367d26fe9f6d8f9de752456432c057eec7967af29d7b94890f9af82a2b5153"
+
+[[files]]
+file = "kubejs/data/dune/loot_table/chests/harkonnen_epice.json"
+hash = "b3ad6d81b1aa51d80d11d8db71c6c05bb0449363c27e64ec10cdf5a652409915"
+
+[[files]]
+file = "kubejs/data/dune/loot_table/chests/sietch.json"
+hash = "64f7f67408f6e5d3ba7482692cb18b61c8e8435bc44a6daa32cba617c0b0d18d"
+
+[[files]]
 file = "kubejs/data/dune/loot_table/entities/sardaukar.json"
 hash = "19cf218b34a723fb6bdc4038009415f37005c88fb1f3ebd4632dbe7178616f63"
 
@@ -12209,8 +12225,24 @@ file = "kubejs/data/dune/structure/carryall.nbt"
 hash = "860c997f9e411d1a4a9463121b2de3d8f810336c33b498db0cf4c6e1ae2b34fc"
 
 [[files]]
+file = "kubejs/data/dune/structure/carryall_wreck.nbt"
+hash = "e3f6c2640a193a642646ac375406973f22a56a0f9096e35726c20aefbc5b4181"
+
+[[files]]
+file = "kubejs/data/dune/structure/harkonnen_fort.nbt"
+hash = "12253c08e16869d1101bce58b4f18a5b5edc2cbf46939ca7c959c3b585129352"
+
+[[files]]
 file = "kubejs/data/dune/structure/ornithopter.nbt"
 hash = "1d06efe7280d214669e43ab6b4e9d2d50f0c58b9c5cb5a42cdfaa2656647aa11"
+
+[[files]]
+file = "kubejs/data/dune/structure/ornithopter_atreides.nbt"
+hash = "8a512581b3f96f25598e9709715a9ca591dc8eeaa00e72e3009f90a202de1895"
+
+[[files]]
+file = "kubejs/data/dune/structure/ornithopter_harkonnen.nbt"
+hash = "1b78c608f48ddb1ca24e9aa2e6f8d5282e96a3b5325e578879997575d68b6602"
 
 [[files]]
 file = "kubejs/data/dune/structure/ship_atreides.nbt"
@@ -12233,12 +12265,32 @@ file = "kubejs/data/dune/structure/ship_smugglers.nbt"
 hash = "3a6a33542d1b60eec7a24859d1400f7524dc7d86a355c4fe234f4fce75fbe7a4"
 
 [[files]]
+file = "kubejs/data/dune/structure/sietch.nbt"
+hash = "593c8a0ff605957e1b47124c85c96f6f4f392e257067009d24880de94f2bf907"
+
+[[files]]
 file = "kubejs/data/dune/structure/spaceport.nbt"
 hash = "aba8a1994b5602fc26aa4eb8fe08ae068511212b30288aba64ec8ff0d54b1534"
 
 [[files]]
 file = "kubejs/data/dune/structure/spice_harvester.nbt"
 hash = "38e6d167efd886fb765d422b2b003540b3b07eb2802e3575059fee4842fe7a70"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/fremen_village.json"
+hash = "edd339574b5b5cc99a5ce11fb535aaf33f31a399d252e06c4f818be046d98c4d"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/harkonnen_fort.json"
+hash = "f0e67793b0ac9fd467f8db6dc70ef06926cfbd3af1d8106d270785be9e491654"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/harvester_wreck.json"
+hash = "0c359d954472f9ff8f45e2e39e44aea2338ae875aa359b6fc2bdc207bccc2ec1"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/sietch.json"
+hash = "45f2e3a4ff0bc054ef8b36e25728c4af015ddd0852e54ef2954ef48ea1bb16a1"
 
 [[files]]
 file = "kubejs/data/dune/weapon_attributes/lame_atreides.json"
@@ -12290,11 +12342,11 @@ hash = "439da2c67a323a2ddda17678bbf2dffef30680dfe3c6cdd5f05f473e4a6e0fcc"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/deep_desert.json"
-hash = "4a6cc47029aa6717ace56e835bfa1a0c7c3d353f4a1e48c5491233a4e6877cea"
+hash = "5cda41130d7901dbdfe2150d5f070ad1384930c232389f76371f01ad37f01b96"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/erg.json"
-hash = "fb14619891708ab9b191417c443fea719a02879126bd97fd3bb320ff7c76f3ed"
+hash = "89e7f9c062e2f78a441f5b94e6d44cdd5d3646c608d461e4be27d9cd27ca3e8f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/giedi_crags.json"
@@ -12326,19 +12378,19 @@ hash = "db54549e3ef6f7086734d12263273b7620a5dae087bcfb241a15b10155cb169b"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/polar_cap.json"
-hash = "7b9556a468f6f90b0da31b0d1f94d666214724b7528cbb2b61ad288de2d1957d"
+hash = "ff8c7bb095ae68ac5465deaaf1485da8361e046c97db65dcac9991cd22ef7af0"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/salt_flats.json"
-hash = "56d798a13074f9150e6a10c004c40dcfbbfe35214daa089cde034ce21320bcd1"
+hash = "e9b9877246315012dcb3c03958b90408405567139e193cff373242cb387955f4"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/shield_wall.json"
-hash = "de23097af3e75f83bb78d12e0f5664d6830c9040a0d730770618f8721d23e716"
+hash = "5f6b4a7225630129beca0d25a4d8a75728357f2566a6ebabba63306af9203912"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/arrakis.json"
-hash = "b91c9498a2745f5c2442b9c7f7ce8255db3873480e922ca9d8c44e861e0f1c92"
+hash = "d7b1666002603531738fafa5f985a922eab99ef5c80dbe8982077f1621f86784"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/caladan.json"
@@ -12351,6 +12403,86 @@ hash = "b24199b4cdfff8efe08f14d486461ff57d25d26b021cd5e589fd35cb6e666e4f"
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/kaitain.json"
 hash = "36f80e035712dcebb71c1927602f6f1db254ad856466dafb78078e284e23218f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/processor_list/fremen.json"
+hash = "9845cf9480a53ab08a52681e288e9903a9a5696eb2ce4eb04f44e5d091003fad"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/processor_list/fremen_farm_desert.json"
+hash = "cd1c1fbe35fcd47e0dde0128e4e73ee08a5e3d779da39120e1e855215b3c808c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/processor_list/fremen_zombie_desert.json"
+hash = "cbee508bdda0005e6c880c59433982fd5211dc61a280b2d57ab57cbe38e5ad34"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/carryall_drop.json"
+hash = "7ab01db810252a52470958587ae09668df31f024a1c57382481c19edcc778325"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/crashed_ornithopter.json"
+hash = "8a5c77f22675dbb7beccc1997fb6d9b4de4bbde85bcc10f0bf0e47291fe854fe"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/fremen_village.json"
+hash = "011a1730bdf3dded991969e9569c1a547a6490207f73347ff14f14c42e4ac3f1"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/harkonnen_fort.json"
+hash = "4bd7cb2c4dab7c3392d84c9fb285614b65f314b1da007ff9953988c01c68b7a1"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/harvester_wreck.json"
+hash = "c58ccf504fc9e4509728e8a176a8888334c16ec53c8aae1884bbfbd65ef91899"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/sietch.json"
+hash = "52f434c325e7c1cfdf4223e58188cc004b9cb3854b4c89b5876bd191d0c3beb6"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/carryall_drop.json"
+hash = "cd81a687c6dd395fefd0e82aefccb920d607565c0eae5b36ad0024aa61b0748d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/crashed_ornithopter.json"
+hash = "2ef31152a135021c274b929898d234e1d5aced897ef44e1d85eb5e8fe8c125ab"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/fremen_village.json"
+hash = "c25a3f521fd71c2131916bd9c55b900c93eb7ee5ac61697538c9bcd4b8670588"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/harkonnen_fort.json"
+hash = "0d3d6cdc2a4b3e2913ef1a389b80a0eeed8cc166dc70e74cb060a5c1fe015b1a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/harvester_wreck.json"
+hash = "1de9320f5d937843fb15a482d193d8771389ef61940dbb5ad55cd08e57f459cc"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/sietch.json"
+hash = "e8d2b42f2988ec496b104ce61b075069f7bcf243616ac36af1174dd4e7d9982d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/carryall_drop/start.json"
+hash = "ccca20a18e7cb7b053b71eb4e44ed30db7e27df8b636b4adfc8fcbfae5274d1a"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/crashed_ornithopter/start.json"
+hash = "94946899b560a65e1b84eb4af134ae9d952efe6e829dcea7e13112b814c149af"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/harkonnen_fort/start.json"
+hash = "2b44842901a050dc1b92578c61a1fbcc62ce16e542777d2491525218c7155e72"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/harvester_wreck/start.json"
+hash = "b838ab50dcfd954f5004e126a6d87eb72ba1c194f8557770cee876cbdf15a92f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/sietch/start.json"
+hash = "d2af905044128be0e3ff48136398801d32854c026028faf9da355b574a7c6710"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/atreides_officer.npc.snbt"
@@ -12555,6 +12687,34 @@ hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 [[files]]
 file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/woodland_mansion.json"
 hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/template_pool/village/desert/camel.json"
+hash = "543024d3f088b4d69678150ef37cca6c3b88c61ac5cee2b4a79372cdf4737b6c"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/template_pool/village/desert/decor.json"
+hash = "3cd14bfe7ca3a419f0aed1278cd7da174d686f8fde5e75d125d12291bbb0f1dc"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/template_pool/village/desert/houses.json"
+hash = "28288c8b73a9c04b09f04dc5770ba24e0dfd476cb2f45ad619b22d6e95adcfeb"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/template_pool/village/desert/streets.json"
+hash = "dc9430755f3de89b186e75f5264e62fd9f63bf5802f6470b6d8537899d2c139a"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/template_pool/village/desert/terminators.json"
+hash = "6bff6682a62060e5719bf68daf1f9a9499a4a50971a6cff77226f378d43d0f92"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/template_pool/village/desert/town_centers.json"
+hash = "6903d4857b9dc3f782fda22233174e3154bac412b681d7e918a1d39dc68695e3"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/template_pool/village/desert/villagers.json"
+hash = "9f07f8b88ffdc7b8e2603089bc23b04bc134c89a73c7416027984c6fa1afd9d2"
 
 [[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_flora.json"
