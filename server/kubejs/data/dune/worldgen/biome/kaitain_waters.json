@@ -1,0 +1,71 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.8,
+ "downfall": 0.5,
+ "effects": {
+  "sky_color": 7977215,
+  "fog_color": 14214911,
+  "water_color": 4175576,
+  "water_fog_color": 674406,
+  "mood_sound": {
+   "block_search_extent": 8,
+   "offset": 2.0,
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000
+  },
+  "grass_color": 7981402,
+  "foliage_color": 6274890
+ },
+ "spawners": {
+  "water_ambient": [
+   {
+    "type": "minecraft:salmon",
+    "weight": 10,
+    "minCount": 1,
+    "maxCount": 5
+   },
+   {
+    "type": "minecraft:tropical_fish",
+    "weight": 8,
+    "minCount": 3,
+    "maxCount": 6
+   }
+  ]
+ },
+ "spawn_costs": {},
+ "carvers": {
+  "air": [
+   "minecraft:cave",
+   "minecraft:cave_extra_underground",
+   "minecraft:canyon"
+  ]
+ },
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "minecraft:spring_water",
+   "minecraft:spring_lava"
+  ],
+  [
+   "minecraft:glow_lichen",
+   "minecraft:trees_water",
+   "minecraft:flower_default",
+   "minecraft:patch_grass_badlands",
+   "minecraft:brown_mushroom_normal",
+   "minecraft:red_mushroom_normal",
+   "minecraft:patch_sugar_cane",
+   "minecraft:patch_pumpkin",
+   "minecraft:seagrass_river"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ]
+}

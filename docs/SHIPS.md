@@ -1,0 +1,45 @@
+# Ships: what flies where
+
+## Rule of the setting
+
+Only the Spacing Guild crosses space. Airships and other contraptions fly inside one planet and
+stay behind when their owner takes passage. The House frigates and the Guild shuttle parked on the
+spaceports are scenery: static blocks, not flyable.
+
+## Guild travel
+
+- Every planet has one spaceport. Right-click the lodestone terminal of the Guild booth.
+- Pay in Solari or spice. Arrakis 30 / 12, Caladan 40 / 16, Giedi Prime 40 / 16, Kaitain 80 / 32.
+- Ten seconds of boarding; players within 16 blocks of the terminal can join and pay their own fare.
+  Combat, riding, leaving the booth or missing funds cancels the passage. Nothing is charged before
+  departure.
+- Stranded without money: the terminal offers a free passage back to Arrakis (30 seconds, not in
+  combat). `/dune_voyage rescue` does the same from anywhere on another planet.
+
+## Building your own airship (Create Aeronautics 1.3.3, Sable 2.0.6)
+
+Notes read from the shipped jars (block names and in-game Ponder texts); not flight-tested here.
+Hold the Ponder key (W) on any of these blocks for the animated tutorial.
+
+1. Build the hull, then select it with Super Glue or Honey Glue (Honey Glue avoids unwanted links).
+2. Place a Physics Assembler, hold right-click and pull its lever: the glued blocks become a
+   physics contraption you can walk on. Blocks have different weights.
+3. Lift, pick one or combine:
+   - Balloon: envelope blocks enclosing an airtight volume, fed by a Hot Air Burner (redstone
+     powered) or a Steam Vent (needs a boiler). Burner lift weakens with altitude.
+   - Levitite: keeps a contraption afloat but cannot make it climb on its own.
+   - Gyroscopic Propeller Bearing: helicopter style, keeps the rotor upright.
+4. Thrust: a Propeller Bearing with at least two sail-like blocks (more sails, more thrust) or a
+   Smart / Andesite / Wooden Propeller. Reversing rotation reverses thrust.
+5. Controls: Steering Wheel (precise rotation), Throttle Lever (analog redstone), Altitude Sensor,
+   Gimbal and Velocity sensors.
+6. Extras: Docking Connectors (two lock together), Rope Winch, and the bundled Offroad wheels and
+   bores for ground vehicles.
+
+## Limits
+
+- Do not try to carry a contraption to another planet: the Guild only takes people and what is in
+  their inventory. Dismount before boarding.
+- Park away from the spaceport pad. Blocks inside it are protected from breaking.
+- Operators: `/dune_voyage <planet> [player]` (free, instant), `/dune_voyage port <planet>`,
+  `/dune_voyage port <planet> here` (rebuild the spaceport around you).

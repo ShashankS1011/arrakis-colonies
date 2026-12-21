@@ -9,7 +9,7 @@ def parse(b):
     n=m.group(1) if ':' in m.group(1) else 'minecraft:'+m.group(1)
     return n,props
 groups={'ornithopter':(-20,20),'spice_harvester':(20,50),'carryall':(50,90)}
-out='datapacks/arrakis/data/dune/structure'; os.makedirs(out,exist_ok=True)
+out='server/kubejs/data/dune/structure'; os.makedirs(out,exist_ok=True)
 for name,(a,b) in groups.items():
     vs={k:v for k,v in bv.V.items() if a<=k[0]<b}
     mn=[min(k[i] for k in vs) for i in range(3)]; mx=[max(k[i] for k in vs) for i in range(3)]

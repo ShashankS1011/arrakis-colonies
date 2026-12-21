@@ -39,8 +39,13 @@ function sendToArrakis(server, p) {
   if (String(p.level.dimension) === 'dune:arrakis') return
   const y = crashSite(server)
   const x = 2 + Math.floor(Math.random() * 6), z = 8 + Math.floor(Math.random() * 4)
-  server.runCommandSilent(`execute in dune:arrakis run tp ${p.username} ${x} ${y + 1} ${z} 180 0`)
-  server.runCommandSilent(`execute in dune:arrakis run spawnpoint ${p.username} ${x} ${y + 1} ${z}`)
+  // height of the column actually used: the dune there can be higher than at the wreck
+  const lvl = server.getLevel('dune:arrakis')
+  lvl.getChunk(x >> 4, z >> 4)
+  const top = lvl.getHeight(Heightmap.MOTION_BLOCKING, x, z)
+  const h = top > lvl.getMinBuildHeight() ? top : y + 1
+  server.runCommandSilent(`execute in dune:arrakis run tp ${p.username} ${x + 0.5} ${h} ${z + 0.5} 180 0`)
+  server.runCommandSilent(`execute in dune:arrakis run spawnpoint ${p.username} ${x} ${h} ${z}`)
 }
 PlayerEvents.respawned(e => { if (String(e.player.level.dimension) === 'minecraft:overworld') sendToArrakis(e.server, e.player) })
 
