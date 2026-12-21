@@ -65,7 +65,7 @@ const HUMANOIDS = ['minecraft:zombie', 'minecraft:husk', 'minecraft:villager', '
 EntityEvents.death(e => {
   const killer = e.source.player
   if (!killer) return
-  if (!HUMANOIDS.includes(String(e.entity.type))) return
+  if (!HUMANOIDS.includes(String(e.entity.type)) && !/^minecolonies:.*(barbarian|norsemen|shieldmaiden)/.test(String(e.entity.type))) return
   if (Math.random() < 0.35) {
     e.entity.block.popItem(Item.of('dune:literjon'))
     killer.setStatusMessage(TR('surv.water_return').color('aqua'))
@@ -180,20 +180,25 @@ ServerEvents.tick(e => {
 
   // Spice eruption: every 5 min, near a random player on sand
   if (t % 6000 == 0) {
-    const list = e.server.players.filter(p => onSand(p) && !p.isSpectator())
-    if (list.length == 0) return
-    const p = list[Math.floor(Math.random() * list.length)]
-    const a = Math.random() * Math.PI * 2, d = 20 + Math.random() * 20
-    const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
-    const dim = p.level.dimension
-    const cmd = c => e.server.runCommandSilent(`execute in ${dim} positioned ${x} ${Math.floor(p.y)} ${z} run ${c}`)
-    cmd('fill ~-2 ~-3 ~-2 ~2 ~ ~2 dunemm:spice_sand replace #minecraft:sand')
-    cmd('particle minecraft:campfire_cosy_smoke ~ ~1 ~ 1.5 3 1.5 0.02 120 force')
-    cmd('playsound minecraft:entity.generic.explode block @a[distance=..80] ~ ~ ~ 2 0.6')
-    e.server.tell(TR('surv.eruption', p.username, x, z).color('gold'))
-    e.server.scheduleInTicks(1200, () => callWorm(p, 30))
+    eruptionEpice(e)
   }
 })
+
+// In its own function: Rhino refuses to redeclare a block const on the 2nd pass
+function eruptionEpice(e) {
+  const list = e.server.players.filter(p => onSand(p) && !p.isSpectator())
+  if (list.length == 0) return
+  const p = list[Math.floor(Math.random() * list.length)]
+  const a = Math.random() * Math.PI * 2, d = 20 + Math.random() * 20
+  const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
+  const dim = p.level.dimension
+  const cmd = c => e.server.runCommandSilent(`execute in ${dim} positioned ${x} ${Math.floor(p.y)} ${z} run ${c}`)
+  cmd('fill ~-2 ~-3 ~-2 ~2 ~ ~2 dunemm:spice_sand replace #minecraft:sand')
+  cmd('particle minecraft:campfire_cosy_smoke ~ ~1 ~ 1.5 3 1.5 0.02 120 force')
+  cmd('playsound minecraft:entity.generic.explode block @a[distance=..80] ~ ~ ~ 2 0.6')
+  e.server.tell(TR('surv.eruption', p.username, x, z).color('gold'))
+  e.server.scheduleInTicks(1200, () => callWorm(p, 30))
+}
 
 // ---------- Maker hooks: mount and steer the worm ----------
 // The worm mod has no mount: we seat the player on the head (worm_head_segment)

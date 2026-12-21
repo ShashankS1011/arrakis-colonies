@@ -7,6 +7,30 @@ StartupEvents.registry('item', e => {
     .food(f => f.nutrition(1).saturation(0.5).alwaysEdible())
   e.create('dune:maker_hook').displayName('Maker Hook').maxStackSize(1)
   e.create('dune:thumper').displayName('Thumper').maxStackSize(16)
+
+  // House flags: great mast, carried standard, pennant (3D rendering by the dune_pillards mod)
+  const maisons = { harkonnen: 'Harkonnen', atreides: 'Atreides', fremen: 'Fremen', corrino: 'Corrino', contrebande: 'Smuggler' }
+  Object.keys(maisons).forEach(m => {
+    e.create('dune:mat_' + m).displayName(maisons[m] + ' Flagpole').maxStackSize(16)
+    e.create('dune:etendard_' + m).displayName(maisons[m] + ' War Standard').maxStackSize(1)
+    e.create('dune:fanion_' + m).displayName(maisons[m] + ' Pennant').maxStackSize(16)
+  })
+
+  // Blades: [name, tier, damage, speed, durability]
+  const lames = {
+    lame_harkonnen: ['Harkonnen Cleaver', 'iron', 5, -2.8, 700],
+    lame_sardaukar: ['Sardaukar Blade', 'diamond', 4, -2.4, 1200],
+    lame_atreides: ['Atreides Saber', 'iron', 4, -2.3, 800],
+    lame_kindjal: ['Kindjal', 'iron', 2, -1.8, 500],
+    lame_crys: ['Crysknife', 'diamond', 3, -1.7, 1500],
+    lame_contrebande: ['Smuggler Cutlass', 'iron', 3, -2.4, 450]
+  }
+  Object.keys(lames).forEach(n => {
+    const l = lames[n]
+    e.create('dune:' + n, 'sword').displayName(l[0]).tier(l[1]).attackDamageBaseline(l[2]).speedBaseline(l[3]).maxDamage(l[4])
+  })
+  e.create('dune:fusil_maula').displayName('Maula Pistol').maxStackSize(1)
+  e.create('dune:fusil_lasgun').displayName('Lasgun').maxStackSize(1)
 })
 
 // Wind trap: camp block, condenses water (logic in server_scripts/dune_survival.js)

@@ -1,6 +1,6 @@
 // The Voice (Bene Gesserit): Pufferfish skill "The Voice" -> dune_voix tag.
 // The player looks at a target (player or creature, 12 blocks) and speaks the order in chat.
-// Voice chat (Simple Voice Chat) is for roleplay; the chat triggers the effect.
+// Triggered by chat, or by voice (Simple Voice Chat + dune_voix server mod / Vosk -> /dune_voix_ordre).
 const VOIX_PORTEE = 12, VOIX_RECHARGE = 1200 // ticks
 const VOIX_ORDRES = [
   { mots: ['arrete', 'stop', 'immobile', 'halte', 'freeze', 'halt'], id: 'stop', fn: (c, t) => {
@@ -48,28 +48,52 @@ function cibleVisee(p) {
   return best
 }
 
-PlayerEvents.chat(e => {
-  const p = e.player
-  if (!p.tags.contains('dune_voix')) return
-  const msg = ' ' + normalise(e.message) + ' '
-  const ordre = VOIX_ORDRES.find(o => o.mots.some(m => msg.includes(' ' + m + ' ')))
-  if (!ordre) return
+function trouveOrdre(texte) {
+  const msg = ' ' + normalise(texte) + ' '
+  return VOIX_ORDRES.find(o => o.mots.some(m => msg.includes(' ' + m + ' ')))
+}
+
+// Shared chat / voice logic (dune_voix mod -> /dune_voix_ordre)
+function lancerVoix(p, ordre) {
   const data = p.persistentData, now = p.level.time
   if (now - (data.getLong('voix_t') || 0) < VOIX_RECHARGE) {
     p.tell(TR('voice.not_ready', Math.ceil((VOIX_RECHARGE - (now - data.getLong('voix_t'))) / 20)).color('gray'))
-    return
+    return 0
   }
   const t = cibleVisee(p)
-  if (!t) return
+  if (!t) return 0
   data.putLong('voix_t', now)
   p.level.playSound(null, p.x, p.y, p.z, 'minecraft:entity.warden.sonic_charge', 'players', 0.6, 1.6)
   if (t.player && t.tags.contains('dune_voix')) {
     t.tell(TR('voice.resisted_target', p.username).color('gold'))
     p.tell(TR('voice.resists', t.username).color('red'))
-    return
+    return 0
   }
   ordre.fn(p, t)
   t.level.spawnParticles('minecraft:enchant', true, t.x, t.y + 1, t.z, 0.4, 0.8, 0.4, 40, 0.5)
   if (t.player) t.tell(TR('voice.command', TR('voice.' + ordre.id)).color('dark_purple'))
   p.tell(TR('voice.cast', TR('voice.' + ordre.id), t.displayName).color('light_purple'))
+  return 1
+}
+
+PlayerEvents.chat(e => {
+  const p = e.player
+  if (!p.tags.contains('dune_voix')) return
+  const ordre = trouveOrdre(e.message)
+  if (ordre) lancerVoix(p, ordre)
+})
+
+// /dune_voix_ordre <player> <order> (op 2): called by the dune_voix server mod (Vosk speech recognition)
+ServerEvents.commandRegistry(e => {
+  const { commands: Commands, arguments: Arguments } = e
+  e.register(Commands.literal('dune_voix_ordre')
+    .requires(s => s.hasPermission(2))
+    .then(Commands.argument('joueur', Arguments.PLAYER.create(e))
+      .then(Commands.argument('ordre', Arguments.STRING.create(e))
+        .executes(ctx => {
+          const p = Arguments.PLAYER.getResult(ctx, 'joueur')
+          const ordre = trouveOrdre(Arguments.STRING.getResult(ctx, 'ordre'))
+          if (!ordre || !p.tags.contains('dune_voix')) return 0
+          return lancerVoix(p, ordre)
+        }))))
 })

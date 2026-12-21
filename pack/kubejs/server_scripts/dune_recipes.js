@@ -16,3 +16,24 @@ ServerEvents.recipes(e => {
   e.shaped('3x dune:water_ring', [' C ', 'C C', ' C '], { C: 'minecraft:copper_ingot' })
   e.shapeless('dune:literjon', ['minecraft:glass_bottle', 'dunemm:plastic_fibers'])
 })
+
+// House weapons and flags
+ServerEvents.recipes(e => {
+  const P = 'dune:plasteel_sheet', F = 'minecraft:iron_ingot', B = 'minecraft:stick', C = 'minecraft:leather'
+  const O = 'minecraft:gold_ingot', K = 'minecraft:copper_ingot'
+  e.shaped('dune:lame_harkonnen', ['PP', 'PP', 'NB'], { P: P, N: 'minecraft:black_dye', B: B })
+  e.shaped('dune:lame_sardaukar', [' P ', ' P ', 'OBO'], { P: P, O: O, B: B })
+  e.shaped('dune:lame_atreides', [' P ', ' P ', 'VBK'], { P: P, V: 'minecraft:green_dye', K: K, B: B })
+  e.shaped('dune:lame_kindjal', ['P', 'C', 'B'], { P: P, C: C, B: B })
+  e.shaped('dune:lame_crys', ['D', 'D', 'C'], { D: 'dunemm:wormteeth', C: C })
+  e.shaped('dune:lame_contrebande', [' F', 'FF', 'BC'], { F: F, B: B, C: C })
+  e.shaped('dune:fusil_maula', ['PPK', 'CRB'], { P: P, K: K, C: C, R: 'minecraft:redstone', B: B })
+  e.shaped('dune:fusil_lasgun', ['PPG', 'QRP', 'C  '], { P: P, G: 'minecraft:glass_pane', Q: 'minecraft:diamond', R: 'minecraft:redstone_block', C: C })
+  const laines = { harkonnen: ['black', 'red'], atreides: ['green', 'white'], fremen: ['orange', 'brown'], corrino: ['purple', 'yellow'], contrebande: ['gray', 'cyan'] }
+  Object.keys(laines).forEach(m => {
+    const L = 'minecraft:' + laines[m][0] + '_wool', T = 'minecraft:' + laines[m][1] + '_dye'
+    e.shaped('dune:fanion_' + m, ['LT', 'L '], { L: L, T: T })
+    e.shaped('dune:etendard_' + m, ['BLL', 'BTL', 'B  '], { B: B, L: L, T: T })
+    e.shaped('dune:mat_' + m, ['FLL', 'FTL', 'F  '], { F: F, L: L, T: T })
+  })
+})

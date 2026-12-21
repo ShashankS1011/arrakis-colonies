@@ -516,6 +516,11 @@ hash = "aad33740ad909e25fb947cf20a6e7547ff000678061478caa8cc1fa8946d2a68"
 metafile = true
 
 [[files]]
+file = "mods/dune-minecraft-mod.pw.toml"
+hash = "ff03cc33bdc172e1181dffc6dbc29ea8512c221f62c7c1534cb59237cc94b045"
+metafile = true
+
+[[files]]
 file = "mods/easy-npc-config-ui.pw.toml"
 hash = "8179c59863e65157aa2e58f74bbb649f6bd1d6e60fd462bfd24a61ae8cca388e"
 metafile = true

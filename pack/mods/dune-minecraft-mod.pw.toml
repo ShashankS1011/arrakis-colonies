@@ -1,0 +1,13 @@
+name = "DuneCraft"
+filename = "dunemm-1.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "8c35abd6b32e2ddeb94f903816f2c9e189cae921"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7192768
+project-id = 1370785

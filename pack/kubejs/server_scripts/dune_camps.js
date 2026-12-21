@@ -1,3 +1,5 @@
+// The model rolls a random vanilla armour: we remove it, the relief outfit replaces it (protection as an attribute).
+const VIDER = ['head', 'chest', 'legs', 'feet']
 // Harkonnen camps: appear in the desert 60-120 blocks from a player,
 // palisade + tents + spice chest, 3-5 TaCZ NPC soldiers + a captain.
 // Test: /dune_camp [player]   (op, forces a camp near the player, no roll and no sand check)
@@ -54,7 +56,7 @@ const construire = (s, dim, x, z, id) => {
     r(`fill ~${ox} ~ ~${oz} ~${ox} ~1 ~${oz} air`)
   })
   r('setblock ~ ~ ~ campfire')
-  r('setblock ~-5 ~ ~5 red_banner')
+  r('setblock ~-5 ~ ~5 white_banner[rotation=8]{patterns:[{pattern:"dune:maison_harkonnen_toile",color:"white"}]}')
   r('setblock ~-3 ~ ~5 barrel')
   r('setblock ~4 ~ ~4 chest[facing=north]{Items:[' + [
     `{Slot:0b,id:"dunemm:spice",count:${8 + Math.floor(Math.random() * 17)}}`,
@@ -72,18 +74,17 @@ const construire = (s, dim, x, z, id) => {
   for (let i = 0; i < n; i++) {
     const [a, b] = pos[i]
     r(`summon tacznpcs:npc ~${a} ~ ~${b} {CustomName:'{"text":"Harkonnen","color":"red"}',Tags:["harkonnen","dune_camp","${tag}"],` +
-      `templateId:"illagers",PersistenceRequired:1b}`)
+      `template:"harkonnen",PersistenceRequired:1b,attributes:[{id:"minecraft:generic.armor",base:6d}]}`)
   }
   r(`summon tacznpcs:npc ~4 ~ ~5 {CustomName:'{"translate":"dune.npc.harkonnen_captain","color":"dark_red","bold":true}',` +
-    `Tags:["harkonnen","dune_camp","harkonnen_capitaine","${tag}"],templateId:"illagers",PersistenceRequired:1b,` +
-    `attributes:[{id:"minecraft:generic.max_health",base:60d},{id:"minecraft:generic.armor",base:8d}],Health:60f}`)
+    `Tags:["harkonnen","dune_camp","harkonnen_capitaine","${tag}"],template:"harkonnen_capitaine",PersistenceRequired:1b,` +
+    `attributes:[{id:"minecraft:generic.max_health",base:60d},{id:"minecraft:generic.armor",base:14d}],Health:60f}`)
   // gear afterwards: the "illagers" model draws its weapon on the 1st tick, so we replace it afterwards
   s.scheduleInTicks(5, () => {
     s.runCommandSilent(`execute as @e[tag=${tag},tag=!harkonnen_capitaine] run item replace entity @s weapon.mainhand with ${gun('tacz:ak47')}`)
     s.runCommandSilent(`execute as @e[tag=${tag},tag=!harkonnen_capitaine,limit=2,sort=random] run item replace entity @s weapon.mainhand with ${gun(ARMES[2 + Math.floor(Math.random() * 4)])}`)
     s.runCommandSilent(`execute as @e[tag=${tag},tag=harkonnen_capitaine] run item replace entity @s weapon.mainhand with ${gun(ARME_CAPITAINE)}`)
-    s.runCommandSilent(`execute as @e[tag=${tag}] run item replace entity @s armor.head with minecraft:leather_helmet[minecraft:dyed_color={rgb:3355443}]`)
-    s.runCommandSilent(`execute as @e[tag=${tag},tag=harkonnen_capitaine] run item replace entity @s armor.chest with minecraft:iron_chestplate`)
+    VIDER.forEach(c => s.runCommandSilent(`execute as @e[tag=${tag}] run item replace entity @s armor.${c} with minecraft:air`))
   })
   return n
 }
@@ -163,4 +164,39 @@ ServerEvents.commandRegistry(e => {
       c.source.sendSystemMessage((l.length ? Text.of(l.map(k => `${k.id} ${k.dim} ${k.x} ${k.z}`).join('\n')) : TR('camp.admin_none')))
       return l.length
     }))
+})
+
+// Worldgen structures (sietch, fortress): the "dune_spawn" markers become NPCs when a player approaches.
+const HARK = (extra, tags, modele) => `summon tacznpcs:npc ~ ~ ~ {CustomName:'${extra}',Tags:["harkonnen","dune_camp","dune_struct_new"${tags}],template:"${modele}",PersistenceRequired:1b`
+const FREM = (nom, prof) => `summon minecraft:villager ~ ~ ~ {CustomName:'${nom}',Tags:["fremen"],PersistenceRequired:1b,` +
+  `VillagerData:{profession:"minecraft:${prof}",type:"minecraft:desert",level:3}}`
+ServerEvents.tick(e => {
+  const s = e.server
+  if (s.tickCount % 40 != 20) return
+  let neuf = false
+  s.players.forEach(p => {
+    const at = `execute at ${p.username} as @e[type=marker,distance=..48,tag=`
+    if (s.runCommandSilent(`${at}dune_spawn,limit=1] run return 1`) <= 0) return
+    neuf = s.runCommandSilent(`${at}harkonnen_g] at @s run ${HARK('{"text":"Harkonnen","color":"red"}', '', 'harkonnen')},attributes:[{id:"minecraft:generic.armor",base:6d}]}`) > 0 || neuf
+    neuf = s.runCommandSilent(`${at}harkonnen_capitaine] at @s run ${HARK('{"translate":"dune.npc.harkonnen_captain","color":"dark_red","bold":true}', ',"harkonnen_capitaine"', 'harkonnen_capitaine')},` +
+      `attributes:[{id:"minecraft:generic.max_health",base:60d},{id:"minecraft:generic.armor",base:14d}],Health:60f}`) > 0 || neuf
+    s.runCommandSilent(`${at}fremen_chef] at @s run ${FREM('{"translate":"dune.npc.fremen_naib","color":"gold"}', 'cartographer')}`)
+    s.runCommandSilent(`${at}fremen_g] at @s run ${FREM('{"text":"Fremen","color":"gold"}', 'leatherworker')}`)
+    if (s.runCommandSilent(`${at}fremen_chef] run return 1`) > 0)
+      p.tell(TR('camp.sietch').color('gold'))
+    if (s.runCommandSilent(`${at}harkonnen_capitaine] run return 1`) > 0) {
+      p.tell(TR('camp.fortress').color('red'))
+      s.runCommandSilent(`execute as ${p.username} at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.8`)
+    }
+    s.runCommandSilent(`${at}dune_spawn] run kill @s`)
+  })
+  if (!neuf) return
+  s.scheduleInTicks(5, () => {
+    const t = 'tag=dune_struct_new'
+    s.runCommandSilent(`execute as @e[${t},tag=!harkonnen_capitaine] run item replace entity @s weapon.mainhand with ${gun('tacz:ak47')}`)
+    s.runCommandSilent(`execute as @e[${t},tag=!harkonnen_capitaine,limit=2,sort=random] run item replace entity @s weapon.mainhand with ${gun(ARMES[2 + Math.floor(Math.random() * 4)])}`)
+    s.runCommandSilent(`execute as @e[${t},tag=harkonnen_capitaine] run item replace entity @s weapon.mainhand with ${gun(ARME_CAPITAINE)}`)
+    VIDER.forEach(c => s.runCommandSilent(`execute as @e[${t}] run item replace entity @s armor.${c} with minecraft:air`))
+    s.runCommandSilent(`tag @e[${t}] remove dune_struct_new`)
+  })
 })

@@ -24,12 +24,17 @@ function addRep(p, n, why, f) {
 // several factions at once: { fremen: 1, atreides: 1, harkonnen: -1 }
 function addReps(p, m, why) { for (const f in m) addRep(p, m[f], why, f) }
 
-const HARKONNEN = ['minecraft:pillager', 'minecraft:vindicator', 'minecraft:evoker']
+const HARKONNEN = ['minecraft:pillager', 'minecraft:vindicator', 'minecraft:evoker',
+  'minecolonies:barbarian', 'minecolonies:archerbarbarian', 'minecolonies:chiefbarbarian',
+  'minecolonies:campbarbarian', 'minecolonies:camparcherbarbarian', 'minecolonies:campchiefbarbarian']
+// MineColonies norse raiders, re-dressed as Sardaukar
+const SARDAUKAR = ['minecolonies:shieldmaiden', 'minecolonies:norsemenarcher', 'minecolonies:norsemenchief',
+  'minecolonies:campshieldmaiden', 'minecolonies:campnorsemenarcher', 'minecolonies:campnorsemenchief']
 // Solaris on enemies
 EntityEvents.death(e => {
   if (!e.source.player) return
   const id = String(e.entity.type)
-  const n = HARKONNEN.includes(id) ? 1 + Math.floor(Math.random() * 3) : id == 'minecraft:husk' ? 2 + Math.floor(Math.random() * 4) : 0
+  const n = HARKONNEN.includes(id) ? 1 + Math.floor(Math.random() * 3) : (id == 'minecraft:husk' || SARDAUKAR.includes(id)) ? 2 + Math.floor(Math.random() * 4) : 0
   if (n > 0) e.entity.block.popItem(Item.of('dune:solari', n))
 })
 EntityEvents.death(e => {
@@ -38,7 +43,7 @@ EntityEvents.death(e => {
   const ent = e.entity, id = String(ent.type)
   if (ent.tags.contains('dune_camp')) addReps(p, getFaction(p) == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'camp_soldier')
   else if (HARKONNEN.includes(id)) addReps(p, getFaction(p) == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'harkonnen')
-  else if (id == 'minecraft:husk' && (ent.tags.contains('sardaukar') || String(ent.name.string).includes('Sardaukar'))) addReps(p, { fremen: 3, atreides: 2, harkonnen: -1 }, 'sardaukar')
+  else if (SARDAUKAR.includes(id) || (id == 'minecraft:husk' && (ent.tags.contains('sardaukar') || String(ent.name.string).includes('Sardaukar')))) addReps(p, { fremen: 3, atreides: 2, harkonnen: -1 }, 'sardaukar')
   else if (ent.tags.contains('fremen')) addReps(p, { fremen: -50, harkonnen: 5 }, 'fremen_murdered')
   else if (ent.tags.contains('atreides')) addReps(p, { atreides: -50, harkonnen: 5 }, 'atreides_murdered')
   else if (ent.tags.contains('harkonnen')) addReps(p, { harkonnen: -50, atreides: 3, fremen: 2 }, 'harkonnen_murdered')
@@ -64,7 +69,8 @@ ItemEvents.rightClicked('patchouli:guide_book', e => {
   for (const f in REP) {
     const r = getRep(p, f)
     const next = REP[f].rangs.slice().reverse().find(([m]) => m > r)
-    p.tell((next ? TR('rep.line_next', TR('faction.' + f), r, TR(rankKey(r, f)), TR('rank.' + f + '.' + REP[f].rangs.indexOf(next)), next[0]) : TR('rep.line', TR('faction.' + f), r, TR(rankKey(r, f)))).color(REP[f].couleur))
+    p.tell((next ? TR('rep.line_next', TR('faction.' + f), r, TR(rankKey(r, f)), TR('rank.' + f + '.' + REP[f].rangs.indexOf(next)), next[0])
+                 : TR('rep.line', TR('faction.' + f), r, TR(rankKey(r, f)))).color(REP[f].couleur))
   }
   landsraadInfo(p)
   e.cancel()
@@ -118,9 +124,9 @@ ServerEvents.tick(e => {
 // The quest reward runs /dune_serment <player> <faction>. Only one oath per player:
 // a second oath is cancelled and the quest is reset.
 const FACTIONS = {
-  fremen:    { couleur: 'gold', rep: { fremen: 15, atreides: 5, harkonnen: -30 }, },
-  atreides:  { couleur: 'green', rep: { fremen: 5, atreides: 15, harkonnen: -30 }, },
-  harkonnen: { couleur: 'red', rep: { fremen: -50, atreides: -30, harkonnen: 15 }, }
+  fremen:    { couleur: 'gold', rep: { fremen: 15, atreides: 5, harkonnen: -30 }, },
+  atreides:  { couleur: 'green', rep: { fremen: 5, atreides: 15, harkonnen: -30 }, },
+  harkonnen: { couleur: 'red', rep: { fremen: -50, atreides: -30, harkonnen: 15 }, }
 }
 const QUEST_IDS = { fremen: 'D867B5A10F2B4686', atreides: '35335908BEAF13D9', harkonnen: 'F8436BEFD3854A62' } // = hid('c00s','o_<faction>') in build_quests.py
 const getFaction = p => String(p.persistentData.getString('faction'))
@@ -215,8 +221,8 @@ EntityEvents.death(e => {
   const p = e.source.player
   if (!p) return
   const id = String(e.entity.type)
-  if (['minecraft:pillager', 'minecraft:vindicator', 'minecraft:evoker'].includes(id)) lrAdd(p, 'harkonnen', 1)
-  else if (id == 'minecraft:husk') lrAdd(p, 'sardaukar', 1)
+  if (HARKONNEN.includes(id)) lrAdd(p, 'harkonnen', 1)
+  else if (id == 'minecraft:husk' || SARDAUKAR.includes(id)) lrAdd(p, 'sardaukar', 1)
 })
 BlockEvents.broken('dunemm:spice_sand', e => { if (e.player) lrAdd(e.player, 'epice', 1) })
 
