@@ -159,6 +159,14 @@ The pack is a packwiz pack (`pack/pack.toml`: Minecraft 1.21.1, NeoForge 21.1.26
 
 If a step fails, open an issue: that is the most useful report you can make.
 
+## Reporting a bug
+
+In game, type `/bug` followed by what happened, then click the link in chat. Your browser opens a new GitHub issue already filled in with your description, the pack, Minecraft and NeoForge versions, the dimension and the type of server. Read it, then submit it with your own GitHub account. `/bug coords <what happened>` also adds your position.
+
+Issues are public: do not write names or personal data. The pack contains no GitHub token and sends nothing by itself.
+
+No GitHub account? Tell us on [Discord](https://discord.gg/n4HpGjGFJe).
+
 ## Helping
 
 [![What we are looking for: join the Discord](docs/img/discord_wanted.png)](https://discord.gg/n4HpGjGFJe)

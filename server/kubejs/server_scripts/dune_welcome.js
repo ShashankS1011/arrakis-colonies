@@ -4,6 +4,7 @@ function showGuide(p) {
   p.tell(TR('welcome.header').color('gold'))
   p.tell(TR('welcome.guide').color('yellow'))
   p.tell(TR('welcome.oath').color('gold'))
+  p.tell(TR('bug.hint').color('gray'))
 }
 
 // Crash site: ornithopter wreck + debris, built once at (0,0) on Arrakis

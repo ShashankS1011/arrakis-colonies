@@ -256,5 +256,11 @@
   "item.dune.fusil_lasgun": "레이저총",
   "block.dune.windtrap": "윈드트랩",
   "dune.guide.name": "아라키스 안내서",
-  "dune.guide.landing": "스파이스를 지배하는 자가 우주를 지배한다.$(br2)이 안내서는 아라키스에서 살아남는 법을 알려 줍니다. 모든 명령어를 대신합니다."
+  "dune.guide.landing": "스파이스를 지배하는 자가 우주를 지배한다.$(br2)이 안내서는 아라키스에서 살아남는 법을 알려 줍니다. 모든 명령어를 대신합니다.",
+  "dune.bug.hint": "Found a bug? Type /bug followed by what happened.",
+  "dune.bug.usage": "Report a bug: /bug <what happened>. Add your position with /bug coords <what happened>.",
+  "dune.bug.public": "Bug reports are public on GitHub. Read the page before you submit it and do not add names or personal data.",
+  "dune.bug.link": "[Click here to open your bug report]",
+  "dune.bug.discord": "No GitHub account? Tell us on Discord instead (click).",
+  "dune.bug.hover": "Opens in your web browser"
 }
