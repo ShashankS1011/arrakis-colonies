@@ -1,12 +1,29 @@
-// Reputation of the three factions (Fremen, Atreides, Harkonnen) + merchant caravans
+// Reputation of the six factions, oaths, merchant caravans
 const REP = {
   fremen:    { couleur: 'gold',
                rangs: [[50], [25], [10], [0], [-100]] },
   atreides:  { couleur: 'green',
                rangs: [[50], [25], [10], [0], [-100]] },
   harkonnen: { couleur: 'red',
+               rangs: [[50], [25], [10], [0], [-100]] },
+  corrino:   { couleur: 'yellow',
+               rangs: [[50], [25], [10], [0], [-100]] },
+  smugglers: { couleur: 'dark_aqua',
+               rangs: [[50], [25], [10], [0], [-100]] },
+  bene_gesserit: { couleur: 'light_purple',
                rangs: [[50], [25], [10], [0], [-100]] }
 }
+// Who stands with whom. Allies are welcome in each other's camps, enemies are attacked there.
+const DUNE_SIDES = {
+  fremen:    { allies: ['atreides'], enemies: ['harkonnen', 'corrino'] },
+  atreides:  { allies: ['fremen'], enemies: ['harkonnen', 'corrino'] },
+  harkonnen: { allies: ['corrino'], enemies: ['atreides', 'fremen', 'smugglers'] },
+  corrino:   { allies: ['harkonnen'], enemies: ['atreides', 'fremen', 'smugglers'] },
+  smugglers: { allies: [], enemies: ['harkonnen', 'corrino'] },
+  bene_gesserit: { allies: [], enemies: [] }
+}
+// true when a player sworn to "mine" is at home with faction f
+const duneIsFriend = (mine, f) => mine == f || (mine != '' && DUNE_SIDES[f] != null && DUNE_SIDES[f].allies.indexOf(mine) >= 0)
 // rank = index (0 best .. 4 worst) so changes compare cleanly; names come from the lang files
 const rank = (r, f) => REP[f || 'fremen'].rangs.findIndex(([m]) => r >= m)
 const rankKey = (r, f) => 'rank.' + (f || 'fremen') + '.' + rank(r, f)
@@ -41,13 +58,34 @@ EntityEvents.death(e => {
   const p = e.source.player
   if (!p) return
   const ent = e.entity, id = String(ent.type)
-  if (ent.tags.contains('dune_camp')) addReps(p, getFaction(p) == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'camp_soldier')
-  else if (HARKONNEN.includes(id)) addReps(p, getFaction(p) == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'harkonnen')
-  else if (SARDAUKAR.includes(id) || (id == 'minecraft:husk' && (ent.tags.contains('sardaukar') || String(ent.name.string).includes('Sardaukar')))) addReps(p, { fremen: 3, atreides: 2, harkonnen: -1 }, 'sardaukar')
+  const mine = getFaction(p)
+  const camp = duneCampOf(ent)
+  if (camp) addReps(p, duneKillRep(mine, camp), camp == 'harkonnen' ? 'camp_soldier' : 'guard_slain')
+  else if (HARKONNEN.includes(id)) addReps(p, mine == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'harkonnen')
+  else if (SARDAUKAR.includes(id) || (id == 'minecraft:husk' && (ent.tags.contains('sardaukar') || String(ent.name.string).includes('Sardaukar')))) addReps(p, mine == 'corrino' ? { corrino: -3 } : { fremen: 3, atreides: 2, harkonnen: -1, corrino: -1 }, 'sardaukar')
   else if (ent.tags.contains('fremen')) addReps(p, { fremen: -50, harkonnen: 5 }, 'fremen_murdered')
   else if (ent.tags.contains('atreides')) addReps(p, { atreides: -50, harkonnen: 5 }, 'atreides_murdered')
   else if (ent.tags.contains('harkonnen')) addReps(p, { harkonnen: -50, atreides: 3, fremen: 2 }, 'harkonnen_murdered')
+  else if (ent.tags.contains('bene_gesserit')) addReps(p, { bene_gesserit: -50, atreides: -5, corrino: -5 }, 'sister_murdered')
+  else if (ent.tags.contains('smugglers')) addReps(p, { smugglers: -50 }, 'member_murdered')
+  else if (ent.tags.contains('corrino')) addReps(p, { corrino: -50, atreides: 3 }, 'member_murdered')
 })
+
+// Which faction's camp a guard belongs to ('' when it is not a camp guard).
+// Guards of older saves and of worldgen fortresses only carry dune_camp: they are Harkonnen.
+function duneCampOf(ent) {
+  if (!ent.tags.contains('dune_camp')) return ''
+  const f = Object.keys(DUNE_SIDES).find(k => ent.tags.contains('camp_' + k))
+  return f || 'harkonnen'
+}
+// Reputation change for killing a guard of faction f
+function duneKillRep(mine, f) {
+  const m = {}
+  if (duneIsFriend(mine, f)) { m[f] = -3; return m }
+  m[f] = -1
+  DUNE_SIDES[f].enemies.forEach(x => { if (x != f) m[x] = 1 })
+  return m
+}
 
 // The maker hook: riding the worm pleases the Fremen
 ItemEvents.rightClicked('dune:maker_hook', e => {
@@ -80,6 +118,11 @@ ItemEvents.rightClicked('patchouli:guide_book', e => {
 function offers(f, r) {
   const o = (bc, sid, sc, uses) => `{buy:{id:"dunemm:spice",count:${bc}},sell:{id:"${sid}",count:${sc}},maxUses:${uses},rewardExp:0b}`
   const list = [o(4, 'dune:solari', 10, 32), `{buy:{id:"dune:solari",count:12},sell:{id:"dunemm:spice",count:4},maxUses:32,rewardExp:0b}`]
+  // Off-world imports: nothing of this grows or lies under the sand of Arrakis
+  list.push(o(2, 'minecraft:andesite', 16, 32), o(3, 'create:zinc_ingot', 4, 32), o(3, 'minecraft:copper_ingot', 8, 32), o(4, 'minecraft:iron_ingot', 4, 32),
+    o(3, 'dunemm:plastic_fibers', 4, 32), o(6, 'dunemm:plasteel_ingot', 2, 32), o(2, 'minecraft:cactus', 4, 16),
+    o(2, 'dunemm:mesquite_sapling', 2, 16), o(3, 'dunemm:mesquite_planks', 16, 32),
+    o(2, 'minecraft:coal', 6, 32), o(3, 'minecraft:stripped_oak_log', 8, 32), o(3, 'minecraft:leather', 4, 32), o(16, 'minecraft:diamond', 1, 16), o(24, 'create:blaze_burner', 1, 4), o(12, 'dunemm:wormteeth', 1, 8))
   if (f == 'fremen') {
     list.push(o(3, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 16), o(8, 'dune:literjon', 1, 8), o(4, 'dunemm:farmsand', 4, 8))
     if (r >= 10) list.push(o(16, 'dune:maker_hook', 1, 2), o(12, 'sandworm_mod:thumper', 1, 2))
@@ -90,6 +133,21 @@ function offers(f, r) {
     if (r >= 10) list.push(o(14, 'minecraft:shield', 1, 2), o(10, 'minecraft:spyglass', 1, 2))
     if (r >= 25) list.push(o(24, 'dune:holtzman_shield', 1, 1))
     if (r >= 50) list.push(o(40, 'dune:fusil_lasgun', 1, 1))
+  } else if (f == 'corrino') {
+    list.push(o(5, 'minecraft:golden_carrot', 6, 16), o(8, 'dune:plasteel_sheet', 3, 8))
+    if (r >= 10) list.push(o(12, 'dune:lame_sardaukar', 1, 2))
+    if (r >= 25) list.push(o(24, 'dune:holtzman_shield', 1, 1))
+    if (r >= 50) list.push(o(40, 'dune:fusil_lasgun', 1, 1))
+  } else if (f == 'smugglers') {
+    list.push(o(4, 'minecraft:gunpowder', 6, 16), o(5, 'create:brass_ingot', 4, 16), o(10, 'minecraft:ender_pearl', 1, 8))
+    if (r >= 10) list.push(o(10, 'dune:lame_contrebande', 1, 2), o(12, 'dune:fusil_maula', 1, 2))
+    if (r >= 25) list.push(o(20, 'dunemm:spice_fuel', 16, 8))
+    if (r >= 50) list.push(o(48, 'minecraft:elytra', 1, 1))
+  } else if (f == 'bene_gesserit') {
+    list.push(o(3, 'legendarysurvivaloverhaul:purified_water_bottle', 3, 16), o(6, 'minecraft:honey_bottle', 3, 8), o(8, 'minecraft:golden_apple', 1, 8))
+    if (r >= 10) list.push(o(10, 'dune:literjon', 1, 4), o(14, 'minecraft:experience_bottle', 8, 8))
+    if (r >= 25) list.push(o(24, 'dunemm:crysknife', 1, 1))
+    if (r >= 50) list.push(o(40, 'minecraft:totem_of_undying', 1, 1))
   } else {
     list.push(o(3, 'minecraft:cooked_beef', 4, 16), o(5, 'minecraft:iron_ingot', 4, 8), o(6, 'minecraft:iron_nugget', 24, 8))
     if (r >= 10) list.push(o(12, 'dune:fusil_pistolet_harkonnen', 1, 2), o(10, 'minecraft:tnt', 2, 4))
@@ -124,11 +182,18 @@ ServerEvents.tick(e => {
 // The quest reward runs /dune_serment <player> <faction>. Only one oath per player:
 // a second oath is cancelled and the quest is reset.
 const FACTIONS = {
-  fremen:    { couleur: 'gold', rep: { fremen: 15, atreides: 5, harkonnen: -30 }, },
-  atreides:  { couleur: 'green', rep: { fremen: 5, atreides: 15, harkonnen: -30 }, },
-  harkonnen: { couleur: 'red', rep: { fremen: -50, atreides: -30, harkonnen: 15 }, }
+  fremen:    { couleur: 'gold', rep: { fremen: 15, atreides: 5, harkonnen: -30, corrino: -20, smugglers: 5, bene_gesserit: 0 } },
+  atreides:  { couleur: 'green', rep: { fremen: 5, atreides: 15, harkonnen: -30, corrino: -10, smugglers: 5, bene_gesserit: 5 } },
+  harkonnen: { couleur: 'red', rep: { fremen: -50, atreides: -30, harkonnen: 15, corrino: 5, smugglers: -10, bene_gesserit: 0 } },
+  corrino:   { couleur: 'yellow', rep: { fremen: -30, atreides: -10, harkonnen: 5, corrino: 15, smugglers: -30, bene_gesserit: 5 } },
+  smugglers: { couleur: 'dark_aqua', rep: { fremen: 5, atreides: 0, harkonnen: -10, corrino: -30, smugglers: 15, bene_gesserit: 0 } },
+  bene_gesserit: { couleur: 'light_purple', rep: { fremen: 5, atreides: 5, harkonnen: 0, corrino: 5, smugglers: 0, bene_gesserit: 15 } }
 }
-const QUEST_IDS = { fremen: 'D867B5A10F2B4686', atreides: '35335908BEAF13D9', harkonnen: 'F8436BEFD3854A62' } // = hid('c00s','o_<faction>') in build_quests.py
+// Quest ids of chapter "The oath" (c00s/o_<faction>), see tools/build_quests.py
+const QUEST_IDS = {
+  fremen: '26F659912D7A1040', atreides: '35335908BEAF13D9', harkonnen: '63857FF6B1E52720',
+  corrino: '46C23584AD4D3127', smugglers: '771A6DE31AE81305', bene_gesserit: '11BB28ACE300213D'
+}
 const getFaction = p => String(p.persistentData.getString('faction'))
 
 function serment(p, f) {
