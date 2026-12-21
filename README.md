@@ -129,7 +129,7 @@ The pack is assembled from general mods. What does not belong to the setting is 
 - Generic dimensions, portals, vanilla villages and dungeons, vanilla raids, wandering traders, phantoms and off-theme mobs are blocked. Blocked resources have a spice-based recipe.
 - Ad Astra rockets only reach the Dune worlds. Cataclysm only serves the ancient desert quest.
 - Waystones, Balm, Create Diesel Generators and Stylecolonies are removed.
-- Still open: MineColonies raider and building styles, custom biomes for the home worlds, packwiz entries for our own jars.
+- Still open: MineColonies building styles, and our own jars, which must be published or approved on CurseForge. Release files are built by `tools/build_release.py`.
 
 ## What is in this repository
 
@@ -143,14 +143,32 @@ It contains no Minecraft files, no third-party mod jars, no film or game images 
 
 ## Installing
 
-The pack is a packwiz pack (`pack/pack.toml`: Minecraft 1.21.1, NeoForge 21.1.268, Java 21). There is no packaged release yet.
+The pack is in early beta. Until the first release is approved on CurseForge, you can only build it yourself (see below).
 
-1. Install Java 21 and a launcher such as Prism Launcher, with a NeoForge 21.1.268 instance.
-2. Add the packwiz installer as a pre-launch command, pointing to the pack URL: [TO COMPLETE: public URL of `pack.toml`]
-3. Some mods forbid third-party download and must be fetched by hand once: packwiz-installer tells you which.
-4. Server: install NeoForge 21.1.268, run packwiz-installer in server mode, start the server. [TO COMPLETE: tested on a clean machine?]
+### Players
+
+1. In the CurseForge App, search for **Arrakis Colonies** and install it (available once the project is approved).
+2. Set the memory for the pack to about 8192 MB.
+3. Press Play and create a new world: you arrive on Arrakis with a guide book.
+
+To play together, open your world to LAN, or join a dedicated server running the same pack version.
+
+### Server owners
+
+1. Install Java 21.
+2. Download the server pack of the release (listed under the additional files on CurseForge) and unzip it into an empty folder.
+3. DuneCraft is All Rights Reserved: download `dunemm` 1.1.0 from [its CurseForge page](https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod) into the `mods` folder.
+4. Read the Minecraft EULA, then set `eula=true` in `eula.txt`.
+5. Run `start.bat` (Windows) or `sh start.sh` (Linux). The first run downloads the mods, checks their hashes and installs NeoForge 21.1.268.
+6. Memory is set in `user_jvm_args.txt` (4 to 8 GB by default). Open TCP port 25565, and UDP port 24454 for voice chat.
 
 If a step fails, open an issue: that is the most useful report you can make.
+
+### Building the release files
+
+`python tools/build_release.py --out <folder outside the repo>` builds and checks the CurseForge zip and the server pack. It needs Python 3.11+ and takes our compiled jars with `--jar`. The publication steps are in [docs/curseforge/README.md](docs/curseforge/README.md).
+
+For development, `pack/pack.toml` is a regular [packwiz](https://packwiz.infra.link/) pack. A plain packwiz install does not include our own jars or the Arrakis dimensions data pack.
 
 ## Reporting a bug
 

@@ -11,3 +11,7 @@ hash = "48324b0cdc4b8e102590db1b532abc40346f3c4366b394480be592eee2ec1233faa7bf50
 [update.modrinth]
 mod-id = "En8uHTOK"
 version = "ePi58Pcx"
+
+[update.curseforge]
+file-id = 8402817
+project-id = 979809
