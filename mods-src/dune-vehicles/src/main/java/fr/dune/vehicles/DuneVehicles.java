@@ -1,0 +1,93 @@
+package fr.dune.vehicles;
+
+import java.util.EnumMap;
+import java.util.Map;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+@Mod(DuneVehicles.MODID)
+public final class DuneVehicles {
+    public static final String MODID = "dune_vehicles";
+
+    public static final TagKey<Item> FUEL = TagKey.create(Registries.ITEM, id("fuel"));
+    public static final TagKey<Item> REPAIR = TagKey.create(Registries.ITEM, id("repair"));
+    public static final TagKey<Block> SAND = TagKey.create(Registries.BLOCK, id("sand"));
+
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
+    private static final DeferredRegister<EntityType<?>> ENTITIES =
+            DeferredRegister.create(Registries.ENTITY_TYPE, MODID);
+    private static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+
+    private static final Map<VehicleKind, DeferredHolder<EntityType<?>, EntityType<VehicleEntity>>> TYPES =
+            new EnumMap<>(VehicleKind.class);
+    private static final Map<VehicleKind, DeferredItem<VehicleItem>> VEHICLE_ITEMS = new EnumMap<>(VehicleKind.class);
+
+    static {
+        for (VehicleKind kind : VehicleKind.values()) {
+            TYPES.put(kind, ENTITIES.register(kind.id, () -> EntityType.Builder
+                    .<VehicleEntity>of((type, level) -> new VehicleEntity(type, level, kind), MobCategory.MISC)
+                    .sized(kind.width, kind.height)
+                    .clientTrackingRange(10)
+                    .updateInterval(1)
+                    .build(kind.id)));
+            VEHICLE_ITEMS.put(kind, ITEMS.register(kind.id,
+                    () -> new VehicleItem(kind, new Item.Properties().stacksTo(1).fireResistant())));
+        }
+        TABS.register("vehicles", () -> CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.dune_vehicles"))
+                .icon(() -> new ItemStack(item(VehicleKind.ORNITHOPTER)))
+                .displayItems((params, out) -> {
+                    out.accept(item(VehicleKind.SANDBIKE));
+                    out.accept(item(VehicleKind.BUGGY));
+                    for (int variant = 0; variant < VehicleEntity.VARIANTS.length; variant++) {
+                        ItemStack stack = new ItemStack(item(VehicleKind.ORNITHOPTER));
+                        if (variant > 0) {
+                            stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(variant));
+                        }
+                        out.accept(stack);
+                    }
+                })
+                .build());
+    }
+
+    public DuneVehicles(IEventBus modBus) {
+        ITEMS.register(modBus);
+        ENTITIES.register(modBus);
+        TABS.register(modBus);
+        NeoForge.EVENT_BUS.addListener((LivingFallEvent event) -> {
+            if (event.getEntity().getVehicle() instanceof VehicleEntity) {
+                event.setCanceled(true);
+            }
+        });
+    }
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    }
+
+    public static EntityType<VehicleEntity> type(VehicleKind kind) {
+        return TYPES.get(kind).get();
+    }
+
+    public static VehicleItem item(VehicleKind kind) {
+        return VEHICLE_ITEMS.get(kind).get();
+    }
+}

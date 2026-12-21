@@ -1,0 +1,343 @@
+"""Generates the dune_vehicles mod assets (models, textures, icons, data, lang) and previews.
+
+Usage: python tools/vehicles_mod_assets.py [preview_dir]
+"""
+import json, math, os, sys
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vehicles_mod_models as vm
+from vehicles_mod_data import write_data
+
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mods-src', 'dune-vehicles')
+RES = os.path.join(ROOT, 'src', 'main', 'resources')
+ASSETS = os.path.join(RES, 'assets', 'dune_vehicles')
+
+VARIANTS = {
+    'neutral': {'hull': (158, 142, 114), 'accent': (101, 94, 82), 'membrane': (196, 190, 170)},
+    'harkonnen': {'hull': (52, 50, 54), 'accent': (128, 46, 34), 'membrane': (140, 116, 112)},
+    'atreides': {'hull': (58, 92, 66), 'accent': (188, 174, 128), 'membrane': (170, 196, 168)},
+    'smugglers': {'hull': (170, 112, 62), 'accent': (54, 108, 112), 'membrane': (206, 178, 140)},
+}
+BASE = {
+    'sandbike': {'hull': (176, 130, 72), 'accent': (110, 72, 44)},
+    'buggy': {'hull': (170, 150, 108), 'accent': (130, 82, 48)},
+}
+FIXED = {'dark': (58, 52, 46), 'metal': (112, 112, 116), 'engine': (82, 76, 72), 'tire': (44, 40, 38),
+         'seat': (92, 58, 38), 'cloth': (146, 120, 84), 'lamp': (255, 224, 150), 'eye': (232, 150, 46),
+         'glass': (150, 200, 214)}
+
+
+def size_px(cube):
+    # box UV uses the floored integer size, like the game
+    return [int(math.floor(s)) for s in cube['size']]
+
+
+def pack_uv(model, width=256):
+    cubes = [c for b in model.bones for c in b['cubes']]
+    x = y = row = 0
+    for c in sorted(cubes, key=lambda c: -(size_px(c)[1] + size_px(c)[2])):
+        dx, dy, dz = size_px(c)
+        w, h = 2 * dz + 2 * dx + 1, dz + dy + 1
+        if x + w > width:
+            x, y, row = 0, y + row, 0
+        c['uv'] = [x, y]
+        x, row = x + w, max(row, h)
+    height = 64
+    while height < y + row:
+        height *= 2
+    return width, height
+
+
+def faces_uv(c):
+    """Texture rectangles (u, v, w, h) of the six faces, named in friendly directions."""
+    u, v = c['uv']
+    dx, dy, dz = size_px(c)
+    return {'top': (u + dz, v, dx, dz), 'bottom': (u + dz + dx, v, dx, dz),
+            'right': (u, v + dz, dz, dy), 'front': (u + dz, v + dz, dx, dy),
+            'left': (u + dz + dx, v + dz, dz, dy), 'back': (u + 2 * dz + dx, v + dz, dx, dy)}
+
+
+def noise(rng, h, w, amp):
+    return rng.integers(-amp, amp + 1, (h, w, 1))
+
+
+def paint_face(rng, mat, face, w, h, pal):
+    color = np.array(pal.get(mat, FIXED.get(mat, (255, 0, 255))), float)
+    img = np.zeros((h, w, 4))
+    img[..., :3] = color
+    img[..., 3] = 255
+    yy, xx = np.mgrid[0:h, 0:w]
+    shade = {'top': 1.12, 'bottom': 0.72, 'front': 1.0, 'back': 0.9, 'right': 0.96, 'left': 0.96}[face]
+    img[..., :3] *= shade
+    img[..., :3] += noise(rng, h, w, 6)
+    edge = (xx == 0) | (yy == 0) | (xx == w - 1) | (yy == h - 1)
+    if mat in ('hull', 'accent'):
+        if min(w, h) >= 3:
+            img[..., :3][edge] *= 0.78
+        if w > 10:
+            img[:, w // 2, :3] *= 0.82
+        if h > 6 and face not in ('top', 'bottom'):
+            img[h - 2, 1:w - 1, :3] *= 0.86
+            img[1, 1:w - 1, :3] *= 1.1
+        if w >= 6 and h >= 5:
+            for px, py in ((2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3)):
+                img[py, px, :3] *= 1.28
+        # sand wear along the bottom edge
+        if face not in ('top', 'bottom') and h >= 4:
+            m = (yy >= h - 2) & (rng.random((h, w)) < 0.25)
+            img[..., :3][m] = img[..., :3][m] * 0.6 + np.array((196, 164, 108)) * 0.4
+    elif mat == 'metal':
+        img[..., :3][edge] *= 0.75
+        img[..., :3][(yy == 1) & ~edge] *= 1.3
+    elif mat == 'dark':
+        img[..., :3][edge] *= 0.8
+        img[..., :3][(xx % 4 == 2) & (yy % 4 == 2)] *= 1.35
+    elif mat == 'engine':
+        img[..., :3][yy % 3 == 0] *= 0.6
+        img[..., :3][yy % 3 == 1] *= 1.18
+    elif mat == 'tire':
+        tread = (yy % 3 == 0) if face in ('front', 'back') else (xx % 3 == 0) if face in ('top', 'bottom') else edge
+        img[..., :3][tread] *= 1.6
+    elif mat == 'seat':
+        img[..., :3][edge] *= 0.72
+        img[..., :3][((xx == 1) | (xx == w - 2)) & (yy % 2 == 0)] *= 1.5
+    elif mat == 'cloth':
+        img[..., :3][(xx + yy) % 2 == 0] *= 0.94
+        if w > 4:
+            img[:, [1, w - 2], :3] *= 0.7
+        if h > 3:
+            img[h // 2, :, :3] *= 0.76
+    elif mat == 'lamp':
+        img[..., :3] = color
+        if min(w, h) > 2:
+            img[..., :3][edge] = (150, 110, 60)
+    elif mat == 'eye':
+        img[..., :3][(xx + yy) % 2 == 0] *= 0.8
+        img[0, 0, :3] = (255, 236, 190)
+    elif mat == 'glass':
+        img[..., :3] = color
+        img[..., 3] = 90
+        img[..., 3][(xx + yy) % 9 == 3] = 150
+        img[..., :3][edge] = (88, 84, 80)
+        img[..., 3][edge] = 255
+    return img
+
+
+def paint_membrane(mat, w, h, pal):
+    """Wing and tail planes, drawn with row 0 at the front and column 0 at the left."""
+    img = np.zeros((h, w, 4))
+    yy, xx = np.mgrid[0:h, 0:w]
+    color = np.array(pal['membrane'], float)
+    vein = np.array(pal['accent'], float) * 0.75
+    img[..., :3] = color
+    img[..., 3] = 175
+    span = (xx + 0.5) / w          # 0 at the friendly left end of the plane
+    chord = (yy + 0.5) / h         # 0 at the front (leading edge)
+    if mat in ('wing_l', 'tip_l'):
+        span = 1 - span            # span now runs from root to tip on both sides
+    ribs = np.zeros((h, w), bool)
+    for k, s in enumerate((0.0, 0.34, 0.67, 1.0)):
+        ribs |= np.abs(span - s + 0.14 * chord) * w < 0.7
+    ribs |= np.abs(chord - 0.45 - 0.2 * span) * h < 0.6
+    img[..., :3][ribs] = vein
+    img[..., 3][ribs] = 235
+    img[0, :, :3] = vein
+    img[0, :, 3] = 255
+    if mat.startswith('tip'):
+        limit = np.sqrt(np.clip(1 - span ** 2.6, 0, 1)) * 0.92 + 0.08
+    else:
+        limit = 0.80 + 0.2 * np.clip(span * 3, 0, 1)
+    outside = chord > limit
+    rim = ~outside & (chord > limit - 1.4 / h)
+    img[..., :3][rim] = vein
+    img[..., 3][rim] = 235
+    img[..., 3][outside] = 0
+    return img
+
+
+def paint(model, size, pal, seed):
+    tw, th = size
+    tex = np.zeros((th, tw, 4))
+    for b in model.bones:
+        for c in b['cubes']:
+            rng = np.random.default_rng(seed + c['uv'][0] * 977 + c['uv'][1])
+            mat = c['mat']
+            for face, (u, v, w, h) in faces_uv(c).items():
+                if w <= 0 or h <= 0:
+                    continue
+                if mat in ('wing_r', 'wing_l', 'tip_r', 'tip_l', 'fin', 'fan'):
+                    if mat == 'fin':
+                        if face != 'right':
+                            continue
+                        img = paint_membrane('tip_r', w, h, pal)[::-1, ::-1]
+                    elif face != 'top':
+                        continue   # the two faces of a flat plane coincide: keep only one painted
+                    elif mat == 'fan':
+                        img = np.concatenate([paint_membrane('tip_r', w // 2, h, pal)[:, ::-1],
+                                              paint_membrane('tip_r', w - w // 2, h, pal)], axis=1)[:, ::-1]
+                    else:
+                        img = paint_membrane(mat, w, h, pal)
+                    if mat != 'fin':
+                        img = img[::-1, ::-1]   # the game shows the top face with its front at the last row
+                else:
+                    img = paint_face(rng, mat, face, w, h, pal)
+                tex[v:v + h, u:u + w] = img
+    return Image.fromarray(np.clip(tex, 0, 255).astype(np.uint8), 'RGBA')
+
+
+# ---------------------------------------------------------------- preview renderer
+def rot_matrix(rx, ry, rz):
+    cx, sx, cy, sy, cz, sz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
+    X = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
+    Y = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+    Z = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    return Z @ Y @ X
+
+
+def quads(model, rots):
+    bones = {b['name']: b for b in model.bones}
+    out = []
+    for b in model.bones:
+        chain, cur = [], b
+        while cur:
+            chain.append(cur)
+            cur = bones.get(cur['parent'])
+        for c in b['cubes']:
+            (r0, u0, f0), (w, h, l) = c['min'], c['size']
+            r1, u1, f1 = r0 + w, u0 + h, f0 + l
+            rects = faces_uv(c)
+            # corners in texture order (u0,v0) (u1,v0) (u1,v1) (u0,v1), matching the game's ModelPart box UV
+            corners = {
+                'top': [(r1, u1, f0), (r0, u1, f0), (r0, u1, f1), (r1, u1, f1)],
+                'bottom': [(r1, u0, f0), (r0, u0, f0), (r0, u0, f1), (r1, u0, f1)],
+                'front': [(r1, u1, f1), (r0, u1, f1), (r0, u0, f1), (r1, u0, f1)],
+                'back': [(r0, u1, f0), (r1, u1, f0), (r1, u0, f0), (r0, u0, f0)],
+                'right': [(r1, u1, f0), (r1, u1, f1), (r1, u0, f1), (r1, u0, f0)],
+                'left': [(r0, u1, f1), (r0, u1, f0), (r0, u0, f0), (r0, u0, f1)],
+            }
+            for face, pts in corners.items():
+                u, v, tw, th = rects[face]
+                if tw <= 0 or th <= 0:
+                    continue
+                p = np.array(pts, float)
+                for bb in chain:
+                    piv = np.array(bb['pivot'], float)
+                    rot = rots.get(bb['name'], bb['rot'])
+                    p = (p - piv) @ rot_matrix(*rot).T + piv
+                out.append((p, (u, v, tw, th)))
+    return out
+
+
+def render(qs, tex, yaw, pitch, size=600, scale=None, bg=(214, 188, 140, 255)):
+    t = np.asarray(tex, float)
+    cam = rot_matrix(math.radians(pitch), 0, 0) @ rot_matrix(0, math.radians(yaw), 0)
+    pts = [(p @ cam.T, uv) for p, uv in qs]
+    allp = np.concatenate([p for p, _ in pts])
+    lo, hi = allp.min(0), allp.max(0)
+    if scale is None:
+        scale = (size - 12) / max(hi[0] - lo[0], hi[1] - lo[1])
+    mid = (lo + hi) / 2
+    color = np.zeros((size, size, 4))
+    color[:] = bg
+    depth = np.full((size, size), -1e18)
+    faces = []
+    for p, uv in pts:
+        # camera looks along -z of camera space (larger z = closer)
+        s = np.stack([(p[:, 0] - mid[0]) * scale + size / 2, size / 2 - (p[:, 1] - mid[1]) * scale, p[:, 2]], 1)
+        faces.append((s, uv))
+    faces.sort(key=lambda f: f[0][:, 2].mean())
+    for s, (u, v, tw, th) in faces:
+        st = np.array([(0, 0), (tw, 0), (tw, th), (0, th)], float)
+        for tri in ((0, 1, 2), (0, 2, 3)):
+            a, b, c = s[list(tri)]
+            det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+            if abs(det) < 1e-6:
+                continue
+            x0, x1 = max(int(min(a[0], b[0], c[0])), 0), min(int(max(a[0], b[0], c[0])) + 2, size)
+            y0, y1 = max(int(min(a[1], b[1], c[1])), 0), min(int(max(a[1], b[1], c[1])) + 2, size)
+            if x0 >= x1 or y0 >= y1:
+                continue
+            ys, xs = np.mgrid[y0:y1, x0:x1] + 0.5
+            w1 = ((xs - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (ys - a[1])) / det
+            w2 = ((b[0] - a[0]) * (ys - a[1]) - (xs - a[0]) * (b[1] - a[1])) / det
+            w0 = 1 - w1 - w2
+            inside = (w0 >= -1e-4) & (w1 >= -1e-4) & (w2 >= -1e-4)
+            z = w0 * a[2] + w1 * b[2] + w2 * c[2]
+            ta, tb, tc = st[list(tri)]
+            tu = np.clip((w0 * ta[0] + w1 * tb[0] + w2 * tc[0]).astype(int), 0, tw - 1) + u
+            tv = np.clip((w0 * ta[1] + w1 * tb[1] + w2 * tc[1]).astype(int), 0, th - 1) + v
+            texel = t[tv, tu]
+            m = inside & (z > depth[y0:y1, x0:x1] + 1e-6) & (texel[..., 3] > 8)
+            al = texel[..., 3:4] / 255
+            sub = color[y0:y1, x0:x1]
+            blend = sub.copy()
+            blend[..., :3] = texel[..., :3] * al[..., 0:1] + sub[..., :3] * (1 - al)
+            blend[..., 3] = np.maximum(sub[..., 3], texel[..., 3])
+            sub[m] = blend[m]
+            opaque = m & (texel[..., 3] > 200)
+            depth[y0:y1, x0:x1][opaque] = z[opaque]
+    return Image.fromarray(np.clip(color, 0, 255).astype(np.uint8), 'RGBA')
+
+
+def icon(model, name, tex):
+    rots = vm.pose(name, name == 'ornithopter', 1.2)
+    big = render(quads(model, rots), tex, 140 if name == 'ornithopter' else 125, 28, size=256, bg=(0, 0, 0, 0))
+    small = np.array(big.resize((30, 30), Image.LANCZOS))
+    out = np.zeros((32, 32, 4), np.uint8)
+    out[1:31, 1:31] = small
+    solid = out[..., 3] > 90
+    out[..., 3] = np.where(solid, 255, 0)
+    grown = solid.copy()
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        grown |= np.roll(np.roll(solid, dx, 1), dy, 0)
+    out[grown & ~solid] = (40, 28, 20, 255)
+    return Image.fromarray(out, 'RGBA')
+
+
+def save_json(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+        f.write('\n')
+
+
+def main():
+    preview = sys.argv[1] if len(sys.argv) > 1 else None
+    for d in ('textures/entity', 'textures/item'):
+        os.makedirs(os.path.join(ASSETS, d), exist_ok=True)
+    for name, build in vm.MODELS.items():
+        model = build()
+        size = pack_uv(model)
+        save_json(os.path.join(ASSETS, 'vehicle_models', name + '.json'),
+                  {'texture': size, 'bones': model.bones})
+        variants = list(VARIANTS) if name == 'ornithopter' else ['']
+        for i, variant in enumerate(variants):
+            pal = VARIANTS[variant] if variant else dict(VARIANTS['neutral'], **BASE[name])
+            tex = paint(model, size, pal, 7)
+            suffix = '_' + variant if i else ''
+            tex.save(os.path.join(ASSETS, 'textures', 'entity', name + suffix + '.png'))
+            ic = icon(model, name, tex)
+            ic.save(os.path.join(ASSETS, 'textures', 'item', name + suffix + '.png'))
+            if preview:
+                shots = []
+                if name == 'ornithopter':
+                    views = [(True, 140, 24), (True, 180, 90), (False, 90, 4), (False, 140, 22)]
+                    if i:
+                        views = views[:1]
+                else:
+                    views = [(False, 140, 22), (False, 90, 0), (False, 0, 5), (False, 40, 35)]
+                for flying, yaw, pitch in views:
+                    shots.append(render(quads(model, vm.pose(name, flying, 1.0)), tex, yaw, pitch, size=600))
+                sheet = Image.new('RGBA', (600 * len(shots), 600))
+                for k, s in enumerate(shots):
+                    sheet.paste(s, (600 * k, 0))
+                os.makedirs(preview, exist_ok=True)
+                sheet.save(os.path.join(preview, name + suffix + '.png'))
+        print(name, 'texture', size, 'cubes', sum(len(b['cubes']) for b in model.bones))
+    write_data(RES, save_json, list(VARIANTS))
+
+
+if __name__ == '__main__':
+    main()

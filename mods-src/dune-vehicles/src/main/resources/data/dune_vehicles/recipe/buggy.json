@@ -1,0 +1,40 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "create"
+  },
+  {
+   "type": "neoforge:item_exists",
+   "item": "dune:plasteel_sheet"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PCP",
+  "PEP",
+  "WIW"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:chest"
+  },
+  "P": {
+   "item": "dune:plasteel_sheet"
+  },
+  "I": {
+   "tag": "c:ingots/iron"
+  },
+  "E": {
+   "item": "create:precision_mechanism"
+  },
+  "W": {
+   "item": "minecraft:dried_kelp_block"
+  }
+ },
+ "result": {
+  "id": "dune_vehicles:buggy",
+  "count": 1
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "replace": false,
+ "values": [
+  "#minecraft:sand",
+  {
+   "id": "dunemm:spice_sand",
+   "required": false
+  },
+  {
+   "id": "dunemm:rocksand",
+   "required": false
+  }
+ ]
+}

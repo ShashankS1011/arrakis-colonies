@@ -1,0 +1,26 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "dune_vehicles:item/ornithopter"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 1
+   },
+   "model": "dune_vehicles:item/ornithopter_harkonnen"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 2
+   },
+   "model": "dune_vehicles:item/ornithopter_atreides"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3
+   },
+   "model": "dune_vehicles:item/ornithopter_smugglers"
+  }
+ ]
+}

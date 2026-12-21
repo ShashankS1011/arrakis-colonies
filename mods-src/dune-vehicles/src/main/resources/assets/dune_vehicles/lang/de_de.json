@@ -1,0 +1,21 @@
+{
+ "item.dune_vehicles.sandbike": "Sandbike",
+ "item.dune_vehicles.buggy": "Dünenbuggy",
+ "item.dune_vehicles.ornithopter": "Ornithopter",
+ "entity.dune_vehicles.sandbike": "Sandbike",
+ "entity.dune_vehicles.buggy": "Dünenbuggy",
+ "entity.dune_vehicles.ornithopter": "Ornithopter",
+ "itemGroup.dune_vehicles": "Arrakis-Fahrzeuge",
+ "hud.dune_vehicles.fuel": "Treibstoff %s%%",
+ "hud.dune_vehicles.speed": "%s km/h",
+ "hud.dune_vehicles.hull": "Rumpf %s%%",
+ "hud.dune_vehicles.no_fuel": "Kein Treibstoff: Rechtsklick mit Kohle, Lohenstaub oder Spice",
+ "hud.dune_vehicles.flight_help": "%s: steigen, %s: sinken",
+ "message.dune_vehicles.fuel": "Treibstoff: %s%%",
+ "tooltip.dune_vehicles.fuel": "Treibstoff: %s%%",
+ "tooltip.dune_vehicles.use": "Auf dem Boden benutzen, um es abzustellen. Zerschlagen, um es aufzuheben.",
+ "variant.dune_vehicles.neutral": "Neutral",
+ "variant.dune_vehicles.harkonnen": "Harkonnen",
+ "variant.dune_vehicles.atreides": "Atreides",
+ "variant.dune_vehicles.smugglers": "Schmuggler"
+}
