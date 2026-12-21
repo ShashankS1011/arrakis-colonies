@@ -122,21 +122,14 @@ Random faces: each citizen gets a variant from its UUID. We have 4 so far and ar
 ![Banners](docs/img/drapeaux.png)
 ![Weapons](docs/img/armes.png)
 
-## What must change in the pack
+## Off-theme content
 
-The pack was assembled from general mods, so many items do not belong to the setting. The full per-mod audit is in [docs/MOD_AUDIT.md](docs/MOD_AUDIT.md) (66 mods). Main findings, not yet applied:
+The pack is assembled from general mods. What does not belong to the setting is now blocked; details and the remaining points are in [docs/MOD_AUDIT.md](docs/MOD_AUDIT.md).
 
-- **Two competing Arrakis dimensions**: `dunemm:arrakis` next to `dune:arrakis`. Its ores (diamond, emerald) bypass the spice and water economy. Keep one.
-- **Ad Astra** has no disabled planets: Moon, Mars, Venus, Mercury and Glacio are reachable, with off-theme mobs. Restrict it to our worlds.
-- **Cataclysm**: about a hundred fantasy mobs and 15 structures. Remove or hide.
-- **TaCZ** (modern firearms) has been removed: the pack has its own dart guns and lasguns.
-- **MineColonies**: raiders are pirates, pharaohs, amazons and norsemen, and the 13 Stylecolonies styles are fantasy or non-Dune. Replace by House raiders and Dune styles.
-- **Waystones** (free teleport) and **Diesel Generators** (oil) conflict with the economy. Remove or rework.
-- **Packaging**: our own jars (`dunemm`, `dune-pillards`, `dune-guide`) have no packwiz entry, so a packwiz install loses them. Two mods have duplicate version entries.
-- **Home worlds** use vanilla biomes, so villages, pillagers and Cataclysm structures can appear there.
-- **Missing for the vision**: Create Aeronautics and Dimensional Sable are not installed yet (tracked in the issues). Ad Astra already covers oxygen, rockets and planets, to be reconciled with them.
-
-Unverified points are marked as such in the audit. All of this is tracked as issues in the project board.
+- Generic dimensions, portals, vanilla villages and dungeons, vanilla raids, wandering traders, phantoms and off-theme mobs are blocked. Blocked resources have a spice-based recipe.
+- Ad Astra rockets only reach the Dune worlds. Cataclysm only serves the ancient desert quest.
+- Waystones, Balm, Create Diesel Generators and Stylecolonies are removed.
+- Still open: MineColonies raider and building styles, custom biomes for the home worlds, packwiz entries for our own jars.
 
 ## What is in this repository
 
