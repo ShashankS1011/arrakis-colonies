@@ -3,9 +3,7 @@
 	default_quest_shape: ""
 	filename: "cf_atreides"
 	group: ""
-	icon: {
-		id: "dune:holtzman_shield"
-	}
+	icon: { id: "dune:holtzman_shield" }
 	id: "6ADD8CC0DB0289A8"
 	images: [ ]
 	order_index: 10
@@ -14,175 +12,131 @@
 		{
 			dependencies: ["35335908BEAF13D9"]
 			id: "3C16BA786A2E6E41"
-			rewards: [{
-				count: 4
-				id: "62C05C1BAA9579E1"
-				item: {
-					count: 1
-					id: "dunemm:plasteel_ingot"
-				}
-				type: "item"
-			}]
+			rewards: [
+				{ count: 4, id: "62C05C1BAA9579E1", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
+			]
 			tasks: [
-				{
-					id: "00E5F412E7A82E51"
-					item: { count: 1, id: "dunemm:arrakis_sandstone" }
-					type: "item"
-				}
-				{
-					id: "29784B3CE3FD86E4"
-					item: { count: 1, id: "dunemm:mesquite_planks" }
-					type: "item"
-				}
+				{ count: 128L, id: "00E5F412E7A82E51", item: { count: 1, id: "minecraft:smooth_sandstone" }, type: "item" }
+				{ count: 64L, id: "29784B3CE3FD86E4", item: { count: 1, id: "dunemm:mesquite_planks" }, type: "item" }
 			]
 			x: 0.0d
 			y: 0.0d
 		}
 		{
+			dependencies: ["3C16BA786A2E6E41"]
 			id: "524461CDE1B45518"
-			rewards: [{
-				id: "12D3DB595BB130C1"
-				item: {
-					count: 1
-					id: "dunemm:maula_pistol"
-				}
-				type: "item"
-			}]
+			rewards: [
+				{ id: "12D3DB595BB130C1", item: { count: 1, id: "dunemm:maula_pistol" }, type: "item" }
+			]
 			tasks: [
-				{
-					id: "77561A98A0A5C2D4"
-					item: { count: 1, id: "dune:holtzman_shield" }
-					type: "item"
-				}
-				{
-					id: "394E0EFA8D1C11DE"
-					item: { count: 1, id: "dunemm:plasteel_sword" }
-					type: "item"
-				}
+				{ id: "77561A98A0A5C2D4", item: { count: 1, id: "dune:holtzman_shield" }, type: "item" }
+				{ id: "394E0EFA8D1C11DE", item: { count: 1, id: "dunemm:plasteel_sword" }, type: "item" }
 			]
 			x: 2.0d
 			y: 0.0d
 		}
 		{
+			dependencies: ["524461CDE1B45518"]
 			id: "1E6E21707B191CDB"
-			rewards: [{
-				count: 16
-				id: "3DA97F180E3DBB75"
-				item: {
-					count: 1
-					id: "dunemm:spiced_ration"
-				}
-				type: "item"
-			}]
-			tasks: [{
-				entity: "minecraft:pillager"
-				id: "5359CAA77DD15DD8"
-				type: "kill"
-				value: 15L
-			}]
+			rewards: [
+				{ count: 16, id: "3DA97F180E3DBB75", item: { count: 1, id: "dunemm:spiced_ration" }, type: "item" }
+			]
+			tasks: [
+				{ entity: "minecolonies:camparcherbarbarian", id: "5359CAA77DD15DD8", type: "kill", value: 6L }
+			]
 			x: 4.0d
 			y: -1.0d
 		}
 		{
+			dependencies: ["524461CDE1B45518"]
 			id: "3777A45EDA08D365"
 			rewards: [
-				{
-					command: "/dune_rep {p} 15"
-					id: "1B9C5B4A080C73ED"
-					permission_level: 2
-					silent: true
-					type: "command"
-				}
-				{
-					id: "58AE4AAD98CD08C9"
-					item: {
-						count: 1
-						id: "sandworm_mod:thumper"
-					}
-					type: "item"
-				}
+				{ command: "/dune_rep {p} 15 fremen", id: "1B9C5B4A080C73ED", permission_level: 2, silent: true, type: "command" }
+				{ id: "58AE4AAD98CD08C9", item: { count: 1, id: "sandworm_mod:thumper" }, type: "item" }
 			]
-			tasks: [{
-				id: "7FBD2966F0DDC365"
-				item: { count: 1, id: "dune:literjon" }
-				type: "item"
-			}]
+			tasks: [
+				{ consume_items: true, count: 8L, id: "7FBD2966F0DDC365", item: { count: 1, id: "dune:literjon" }, type: "item" }
+			]
 			x: 4.0d
 			y: 1.0d
 		}
 		{
-			dependencies: ["3777A45EDA08D365"]
+			dependencies: ["1E6E21707B191CDB", "3777A45EDA08D365"]
 			id: "04F5C5CAE47AF635"
-			rewards: [{
-				id: "54C785EA0D9FD944"
-				item: {
-					count: 1
-					id: "dunemm:plasteel_chestplate"
-				}
-				type: "item"
-			}]
+			rewards: [
+				{ id: "54C785EA0D9FD944", item: { count: 1, id: "dunemm:plasteel_chestplate" }, type: "item" }
+			]
 			tasks: [
-				{
-					entity: "minecraft:vindicator"
-					id: "307E79229317A532"
-					type: "kill"
-					value: 10L
-				}
-				{
-					entity: "minecraft:evoker"
-					id: "131CCB7F8B42AD36"
-					type: "kill"
-					value: 2L
-				}
+				{ entity: "minecolonies:campbarbarian", id: "307E79229317A532", type: "kill", value: 10L }
+				{ entity: "minecolonies:campshieldmaiden", id: "131CCB7F8B42AD36", type: "kill", value: 5L }
 			]
 			x: 6.0d
 			y: 0.0d
 		}
 		{
+			dependencies: ["04F5C5CAE47AF635"]
 			id: "3C07A87C090885C8"
-			rewards: [{
-				count: 4
-				id: "564A1793BFE3D4AC"
-				item: {
-					count: 1
-					id: "dunemm:spice_block"
-				}
-				type: "item"
-			}]
-			tasks: [{
-				id: "668DE7C1517F5F59"
-				item: { count: 1, id: "dunemm:litany_of_overworld" }
-				type: "item"
-			}]
+			rewards: [
+				{ count: 4, id: "564A1793BFE3D4AC", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+			]
+			tasks: [
+				{ id: "668DE7C1517F5F59", item: { count: 1, id: "minecraft:lectern" }, type: "item" }
+				{ count: 4L, id: "779A260BD5494172", item: { count: 1, id: "minecraft:bookshelf" }, type: "item" }
+			]
 			x: 8.0d
 			y: -1.0d
 		}
 		{
+			dependencies: ["04F5C5CAE47AF635"]
 			id: "796F2F3377672667"
 			rewards: [
-				{
-					count: 16
-					id: "1EBB292FB36D7FB2"
-					item: {
-						count: 1
-						id: "dunemm:spice_fuel"
-					}
-					type: "item"
-				}
-				{
-					command: "/dune_rep {p} 10"
-					id: "15256AEEEE5ACDA2"
-					permission_level: 2
-					silent: true
-					type: "command"
-				}
+				{ count: 16, id: "1EBB292FB36D7FB2", item: { count: 1, id: "dunemm:spice_fuel" }, type: "item" }
+				{ command: "/dune_rep {p} 10 fremen", id: "15256AEEEE5ACDA2", permission_level: 2, silent: true, type: "command" }
 			]
-			tasks: [{
-				id: "12E06FBD8328DD3D"
-				item: { count: 1, id: "aeronautics:smart_propeller" }
-				type: "item"
-			}]
+			tasks: [
+				{ count: 4L, id: "12E06FBD8328DD3D", item: { count: 1, id: "aeronautics:smart_propeller" }, type: "item" }
+			]
 			x: 8.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["796F2F3377672667"]
+			id: "195FB436B09F267B"
+			rewards: [
+				{ count: 16, id: "6AFBD9282CAF79A2", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 fremen", id: "302C7CDF1FDE6928", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ id: "02ADF45EF6AAF407", type: "checkmark" }
+			]
+			x: 10.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["796F2F3377672667"]
+			id: "5150DF55B07BFDEB"
+			rewards: [
+				{ count: 48, id: "6BB122195471A261", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 10 atreides", id: "74B9C87BDCA6A4FC", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ entity: "minecolonies:campchiefbarbarian", id: "2DA6F6CCD16B24B0", type: "kill", value: 1L }
+			]
+			x: 10.0d
+			y: 1.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["5150DF55B07BFDEB"]
+			id: "51565A6BAA8BEAD1"
+			rewards: [
+				{ count: 16, id: "21586F3555F96A21", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 3 atreides", id: "756D9A5CEFC07995", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ consume_items: true, count: 64L, id: "2B697AECEA79DE2F", item: { count: 1, id: "dunemm:spice" }, type: "item" }
+			]
+			x: 12.0d
 			y: 1.0d
 		}
 	]

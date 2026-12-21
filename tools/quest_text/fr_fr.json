@@ -1,0 +1,461 @@
+{
+ "c00": "Le crash",
+ "c00/wake": [
+  "Les survivants",
+  "Votre frégate s'est écrasée sur Arrakis. Restez ensemble : sur Dune, on survit en groupe. Ramassez du sable pour vous repérer."
+ ],
+ "c00/tools": [
+  "Outils de fortune",
+  "Fabriquez une pioche en fer. Arrakis n'a pas de minerai : le fer vient de l'épave, des caravanes et des camps de guerre."
+ ],
+ "c00/shade": [
+  "À l'abri du soleil",
+  "Le soleil tue. Ramassez du grès et bâtissez un abri contre la roche : le sable libre appartient au ver."
+ ],
+ "c00/wood": [
+  "La première cache",
+  "Posez le premier coffre de l'équipe. Ici sera votre base : stockez l'eau, le fer et l'épice, et construisez autour."
+ ],
+ "c00s": "Le serment",
+ "c00s/o_info": [
+  "Six voies",
+  "Six puissances se disputent Arrakis. Jurez fidélité à UNE seule : votre serment ouvre son histoire et ferme les autres. Fremen, Atréides, Harkonnen, Corrino, Contrebandiers ou Bene Gesserit."
+ ],
+ "c00s/o_fremen": [
+  "Serment : les Fremen",
+  "Le peuple libre du désert. Stilgar, naib du sietch Tabr, garde le secret de l'eau et de Shai-Hulud. Les Fremen attendent le Lisan al-Gaib, celui qui changera Arrakis. Vous commencez comme Ami du sietch (+15)."
+ ],
+ "c00s/o_atreides": [
+  "Serment : Maison Atréides",
+  "Le duc Leto a reçu Arrakis de l'Empereur : un cadeau empoisonné. Avec Thufir Hawat, Gurney Halleck et Duncan Idaho, tenez Arrakeen et gagnez la confiance des Fremen."
+ ],
+ "c00s/o_harkonnen": [
+  "Serment : Maison Harkonnen",
+  "Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice à tout prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus."
+ ],
+ "c00s/o_corrino": [
+  "Serment : la maison Corrino",
+  "L'empereur Padishah règne par la peur de ses Sardaukar. Servez le trône du Lion d'or et que l'épice coule. Les Harkonnen sont alliés ; Atréides, Fremen et Contrebandiers sont ennemis."
+ ],
+ "c00s/o_smugglers": [
+  "Serment : les Contrebandiers",
+  "Marchands d'eau et passeurs d'épice des pôles et des creux, dans la lignée d'Esmar Tuek. Aucune bannière, seulement le profit et un code. Les Harkonnen et l'Empereur veulent vos têtes."
+ ],
+ "c00s/o_bene_gesserit": [
+  "Serment : le Bene Gesserit",
+  "La Communauté des sœurs travaille depuis des générations à une lignée et a semé des légendes chez le peuple du désert. Pas d'ennemis, pas de guerre ouverte : patience, voix et poison."
+ ],
+ "c01": "L'eau, c'est la vie",
+ "c01/literjon": [
+  "Le literjon",
+  "Chaque goutte compte. Remplissez votre premier literjon."
+ ],
+ "c01/cactus": [
+  "Rosée et cactus",
+  "Pas d'eau libre sur Arrakis. Les cactus en rendent un peu : obtenez les premières boutures auprès des caravanes ou des camps, puis cultivez-les."
+ ],
+ "c01/windtrap": [
+  "Le piège à vent",
+  "Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."
+ ],
+ "c01/still": [
+  "L'eau récupérée",
+  "Chaque goutte qui quitte un corps peut revenir à la tribu. Gardez une réserve de fioles pour l'eau récupérée."
+ ],
+ "c01/suit": [
+  "Distille",
+  "Le distille recycle l'eau du corps. Équipez toute l'équipe."
+ ],
+ "c02": "Le premier camp",
+ "c02/alloy": [
+  "Alliage d'andésite",
+  "Les premières machines du camp. Partagez le travail : un mineur, un bâtisseur."
+ ],
+ "c02/press": [
+  "Presse mécanique",
+  "Le fondement de toute l'industrie Create."
+ ],
+ "c02/pump": [
+  "Pompe et réservoir",
+  "Acheminez l'eau du piège à vent vers les cultures."
+ ],
+ "c02/farm": [
+  "Ferme de sable",
+  "Le sable fertile permet de cultiver loin des oasis."
+ ],
+ "c02/brass": [
+  "Laiton",
+  "Débloque l'automatisation avancée."
+ ],
+ "c03": "Acier et plastacier",
+ "c03/iron": [
+  "Fer de récupération",
+  "Aucun minerai sous le sable. Commercez avec les caravanes, attaquez les camps de guerre et dépouillez l'épave jusqu'à avoir un bon stock de fer."
+ ],
+ "c03/plasteel": [
+  "Plastacier",
+  "Le métal de l'Imperium. Raffinez le minerai en groupe, cela prend du temps."
+ ],
+ "c03/armor": [
+  "Armure de plastacier",
+  "Pour le combattant de l'équipe."
+ ],
+ "c03/shield": [
+  "Bouclier Holtzman",
+  "Arrête les projectiles rapides, pas la lame lente. Et ne l'allumez jamais près d'un laser."
+ ],
+ "c04": "L'épice",
+ "c04/thumper": [
+  "Le marteleur",
+  "Le ver suit les vibrations. Un marteleur l'attire loin de vous."
+ ],
+ "c04/spice": [
+  "Première récolte",
+  "Une éruption d'épice attire toujours le ver. Un guetteur, quelques récolteurs, et partez avant son arrivée."
+ ],
+ "c04/fuel": [
+  "Carburant d'épice",
+  "L'épice alimente tout l'Imperium."
+ ],
+ "c04/teeth": [
+  "Les dents du ver",
+  "La preuve de Shai-Hulud. Les caravanes transportent parfois des dents de ver : surveillez leur étal et achetez-en une."
+ ],
+ "c04/hook": [
+  "Les crochets de faiseur",
+  "L'ultime épreuve fremen : chevaucher le ver."
+ ],
+ "c045": "Le tribut de l'Empereur",
+ "c045/decree": [
+  "Le décret impérial",
+  "L'Empereur exige l'épice d'Arrakis. Chaque livraison de tribut remet la taxe impériale à zéro : trois jours sans tribut et les Sardaukar débarquent. Livrez-la à la Guilde spatiale : en échange, elle vend ses schémas. Pas de schéma, pas de technologie avancée. L'épice livrée est consommée."
+ ],
+ "c045/s_orni": [
+  "Schéma : Ornithoptère",
+  "Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé."
+ ],
+ "c045/s_harv": [
+  "Schéma : Moissonneuse",
+  "Débloque la roue de coupe et le roulement de forage (déployeur sur une foreuse ou un roulement mécanique)."
+ ],
+ "c045/s_carry": [
+  "Schéma : Porteur",
+  "Débloque le brûleur réglable et le treuil (déployeur sur un brûleur à blaze ou une poulie à corde)."
+ ],
+ "c045/quota1": [
+  "La faveur de l'Empereur",
+  "Les schémas sont achetés : la Guilde vous fait confiance. Il vous faudra désormais la moissonneuse pour suivre les quotas."
+ ],
+ "c05": "Les machines de Dune",
+ "c05/orni": [
+  "Ornithoptère",
+  "Assemblez l'ornithoptère avec Create Aeronautics (plan dans le livre d'équipe). Un pilote, un passager."
+ ],
+ "c05/harv": [
+  "Moissonneuse",
+  "La moissonneuse récolte le sable d'épice sur ses chenilles. Un grand projet d'équipe."
+ ],
+ "c05/carry": [
+  "Le porteur",
+  "Quand le ver arrive, le porteur soulève la moissonneuse. Il faut deux joueurs : un qui récolte, un dans le ciel."
+ ],
+ "c06": "Au-delà d'Arrakis",
+ "c06/quota2": [
+  "Le grand convoi",
+  "Un quota digne d'une Grande Maison : moissonneuse, porteur et toute l'équipe dans le sable."
+ ],
+ "c06/s_guild": [
+  "Schéma : Licence de la Guilde",
+  "La Guilde ouvre ses routes : l'exportation intergalactique est débloquée. Le schéma permet de construire le moteur de fusée (déployeur sur un châssis de moteur)."
+ ],
+ "c06/export": [
+  "Exportation intergalactique",
+  "Contrat répétable : chaque cargaison d'épice expédiée hors-monde rapporte des matériaux de l'Imperium."
+ ],
+ "c06/rocket": [
+  "Le long voyage",
+  "Rejoignez les autres mondes de l'Imperium."
+ ],
+ "cf_fremen": "Fremen : la voie du désert",
+ "cf_fremen/tabr": [
+  "Sietch Tabr",
+  "Stilgar vous observe. Chez les Fremen, l'eau d'un homme appartient à la tribu. Apportez de l'eau au sietch."
+ ],
+ "cf_fremen/rings": [
+  "Anneaux d'eau",
+  "L'eau des morts devient anneaux, que les Fremen portent comme richesse. Forgez votre premier anneau."
+ ],
+ "cf_fremen/krys": [
+  "Le krys",
+  "La lame sacrée, taillée dans une dent de Shai-Hulud. Une lame fremen mise à nu doit goûter la vie avant d'être rengainée."
+ ],
+ "cf_fremen/raid": [
+  "Raid contre les Harkonnen",
+  "Les Harkonnen chassent les Fremen comme du gibier. Trouvez leur camp de guerre et frappez leurs soldats de nuit."
+ ],
+ "cf_fremen/ride": [
+  "Chevaucher Shai-Hulud",
+  "L'épreuve qui fait d'un garçon un homme : plantez un marteleur, attendez le Faiseur, fixez les crochets et chevauchez. Cochez cette quête quand toute l'équipe a chevauché."
+ ],
+ "cf_fremen/sardaukar": [
+  "La terreur de l'Empereur",
+  "Les Sardaukar ne portent pas leurs couleurs quand ils se battent pour le Baron. Trouvez un camp Corrino, abattez la garde et son commandant."
+ ],
+ "cf_fremen/kynes": [
+  "Le rêve de Kynes",
+  "Liet-Kynes, le planétologue, rêvait d'un Arrakis vert : pièges à vent, dunes plantées, eau cachée dans les bassins du sietch."
+ ],
+ "cf_fremen/muaddib": [
+  "Usul, Muad'Dib",
+  "L'Eau de Vie, poison d'épice transmuté par une Révérende Mère, ouvre la porte de la prescience. La tribu vous donne votre nom secret."
+ ],
+ "cf_fremen/contract": [
+  "Contrat : de l'eau pour le sietch",
+  "Répétable. Livrez huit literjons au sietch contre des Solari et de l'estime."
+ ],
+ "cf_atreides": "Atréides : le fief empoisonné",
+ "cf_atreides/arrakeen": [
+  "Arrakeen",
+  "Le duc Leto prend possession de la Résidence d'Arrakeen. Tout le monde sait que c'est un piège : dressez quand même les murs."
+ ],
+ "cf_atreides/gurney": [
+  "Les leçons de Gurney Halleck",
+  "Gurney chante mal la guerre et l'enseigne bien : le bouclier détourne le coup rapide, votre lame doit donc arriver avec patience. Apportez bouclier et épée."
+ ],
+ "cf_atreides/hawat": [
+  "Thufir Hawat, mentat",
+  "Le maître des assassins de la maison calcule des yeux ennemis autour de la Résidence. Faites taire les archers d'un camp harkonnen."
+ ],
+ "cf_atreides/duncan": [
+  "Duncan Idaho chez les Fremen",
+  "Le duc veut une alliance avec la puissance du désert. Duncan part vivre au sietch : offrez de l'eau aux Fremen."
+ ],
+ "cf_atreides/yueh": [
+  "La trahison de Yueh",
+  "Les boucliers de la maison tombent de l'intérieur. Des soldats harkonnen et des Sardaukar sous de fausses couleurs fondent sur Arrakeen. Brisez les uns et les autres."
+ ],
+ "cf_atreides/litany": [
+  "Les leçons de dame Jessica",
+  "Jessica apprend à son fils que la peur se regarde, s'endure et se laisse passer. Donnez-lui un lieu d'étude."
+ ],
+ "cf_atreides/orni": [
+  "Fuir dans le désert",
+  "Comme Paul et Jessica, fuyez en ornithoptère dans le désert profond et rejoignez les Fremen."
+ ],
+ "cf_atreides/allies": [
+  "La puissance du désert",
+  "Rendez visite en amis à un camp fremen et partagez un repas avec les Fedaykin. Cochez une fois parmi eux."
+ ],
+ "cf_atreides/stronghold": [
+  "Rendre coup pour coup au Baron",
+  "La maison Atréides ne se cache pas éternellement. Tuez le capitaine d'un camp harkonnen."
+ ],
+ "cf_atreides/contract": [
+  "Contrat : de l'épice pour la maison",
+  "Répétable. Les survivants ont besoin de fonds : livrez de l'épice contre des Solari."
+ ],
+ "cf_harkonnen": "Harkonnen : le poing du Baron",
+ "cf_harkonnen/carthag": [
+  "Carthag",
+  "Le baron Vladimir Harkonnen a repris Arrakis. Fondez Carthag : du fer, du fer, et encore du fer."
+ ],
+ "cf_harkonnen/rabban": [
+  "Rabban, la Bête",
+  "Glossu Rabban presse Arrakis pour le Baron. Extorquez l'épice, toute l'épice."
+ ],
+ "cf_harkonnen/piter": [
+  "Piter de Vries",
+  "Le mentat tordu du Baron veut en finir avec les contrebandiers qui vendent aux Fremen. Trouvez leur camp et abattez-les."
+ ],
+ "cf_harkonnen/purge": [
+  "La purge du désert",
+  "Le Baron veut des sietchs silencieux et ne demandera pas comment. Traquez les Fedaykin dans leurs camps."
+ ],
+ "cf_harkonnen/feyd": [
+  "Le trophée de Feyd-Rautha",
+  "Le neveu du Baron veut une victoire à montrer sur Giedi Prime. Abattez le capitaine d'un camp atréide."
+ ],
+ "cf_harkonnen/harrow": [
+  "Plus aucun Atréides",
+  "Des soldats du duc ont fui dans les sables. Traquez les lanciers de leurs camps."
+ ],
+ "cf_harkonnen/harv": [
+  "Les moissonneuses du Baron",
+  "Le rendement avant tout : la moissonneuse ne s'arrête jamais, même quand le ver arrive."
+ ],
+ "cf_harkonnen/giedi": [
+  "Giedi Prime",
+  "Envoyez le tribut au monde noir des Harkonnen. Le Baron récompense ceux qui livrent."
+ ],
+ "cf_harkonnen/contract": [
+  "Contrat : la part du Baron",
+  "Répétable. Livrez de l'épice et soyez payés en Solari, une fois que le Baron s'est servi."
+ ],
+ "cf_corrino": "Corrino : la main de l'Empereur",
+ "cf_corrino/salusa": [
+  "Forgés sur Salusa",
+  "La planète-prison fabrique les Sardaukar. Prenez en main la lame des soldats de l'Empereur."
+ ],
+ "cf_corrino/drill": [
+  "L'armure de la légion",
+  "Un Sardaukar n'est jamais pris au dépourvu. Donnez une cuirasse de plastacier à votre champion."
+ ],
+ "cf_corrino/ledger": [
+  "La part de l'Empereur",
+  "Le trône se paie en épice. Envoyez le tribut et tenez des comptes propres."
+ ],
+ "cf_corrino/mercy": [
+  "Une clémence discrète",
+  "La voie de la princesse Irulan : donnez de l'eau au peuple du désert et consignez ce que vous apprenez. Choisissez cette route, ou l'autre."
+ ],
+ "cf_corrino/iron": [
+  "L'ordre de fer",
+  "La voie de Shaddam : brisez les Fedaykin avant qu'ils ne découvrent leur force. Choisissez cette route, ou l'autre."
+ ],
+ "cf_corrino/desert": [
+  "Le problème Atréides",
+  "Les fidèles du duc tiennent encore des camps dans le désert. Détruisez leur garde et leur capitaine."
+ ],
+ "cf_corrino/throne": [
+  "Le trône du Lion d'or",
+  "Livrez un trésor d'épice. Qui tient l'épice se fait écouter même d'un Empereur."
+ ],
+ "cf_corrino/contract": [
+  "Contrat : la levée impériale",
+  "Répétable. De l'épice pour le trône, des Solari pour vous."
+ ],
+ "cf_smugglers": "Contrebandiers : l'eau et le silence",
+ "cf_smugglers/tuek": [
+  "Les conditions de Tuek",
+  "Esmar Tuek vend de l'eau et de la discrétion. Montez votre propre cache : des tonneaux, hors de vue."
+ ],
+ "cf_smugglers/run": [
+  "La première course",
+  "Faites passer un chargement d'épice sous le nez du décompte impérial et touchez votre paie."
+ ],
+ "cf_smugglers/water": [
+  "Le marchand d'eau",
+  "Un contrebandier à sec meurt riche. Faites des réserves d'eau pour l'équipage."
+ ],
+ "cf_smugglers/blade": [
+  "Jamais désarmé",
+  "Une lame pour le corps à corps et un pistolet maula pour le reste. Les marchés tournent mal."
+ ],
+ "cf_smugglers/raid": [
+  "Mauvaises créances",
+  "Les Harkonnen ont saisi une cargaison de la bande de Staban Tuek. Allez dans leur camp vous faire rembourser."
+ ],
+ "cf_smugglers/fremen": [
+  "Le pacte du sietch",
+  "Traitez avec les Fremen : des anneaux d'eau en gage de confiance, et ils vous laissent franchir leurs sables. Choisissez cette route, ou l'autre."
+ ],
+ "cf_smugglers/guild": [
+  "Le pot-de-vin à la Guilde",
+  "Traitez avec la Guilde : payez en épice et aucun satellite ne vous verra. Choisissez cette route, ou l'autre."
+ ],
+ "cf_smugglers/hoard": [
+  "Le magot caché",
+  "Montrez aux capitaines une bourse pleine. Ils ne suivent que qui peut payer."
+ ],
+ "cf_smugglers/contract": [
+  "Contrat : course de nuit",
+  "Répétable. L'épice part, les Solari rentrent, aucune question."
+ ],
+ "cf_bene_gesserit": "Bene Gesserit : le long dessein",
+ "cf_bene_gesserit/chapter": [
+  "La maison mère",
+  "Une Révérende Mère vous reçoit. Cochez quand l'équipe s'est réunie au calme pour entendre sa mission."
+ ],
+ "cf_bene_gesserit/litany": [
+  "La mémoire des sœurs",
+  "La Communauté n'oublie rien. Montez une petite archive avec un lutrin et des étagères."
+ ],
+ "cf_bene_gesserit/weirding": [
+  "La voie étrange",
+  "La maîtrise du corps avant celle de la lame. Puis portez quand même la lame."
+ ],
+ "cf_bene_gesserit/protectiva": [
+  "La Missionaria Protectiva",
+  "De vieilles légendes, semées avec soin, ouvrent les portes des sietchs. Allumez les lampes dont parle la prophétie."
+ ],
+ "cf_bene_gesserit/gom": [
+  "L'épreuve",
+  "Une aiguille à la gorge et la main dans la boîte : êtes-vous humain ? Tenez l'aiguille empoisonnée sans frémir."
+ ],
+ "cf_bene_gesserit/loyalty": [
+  "L'intérêt de la Communauté",
+  "L'ordre passe avant tout : assurez de l'épice aux Mères. Choisissez cette route, ou l'autre."
+ ],
+ "cf_bene_gesserit/heart": [
+  "Le choix de Jessica",
+  "L'amour contre le programme de sélection : rangez-vous avec le peuple du désert et donnez-lui de l'eau. Choisissez cette route, ou l'autre."
+ ],
+ "cf_bene_gesserit/agony": [
+  "L'agonie de l'épice",
+  "Transformez le poison en vous et éveillez la mémoire de celles qui vous précèdent. Apportez une grande masse d'épice."
+ ],
+ "cf_bene_gesserit/contract": [
+  "Contrat : la course de la Mère",
+  "Répétable. Une petite mesure d'épice, livrée sans bruit, payée en Solari."
+ ],
+ "c07": "Les secrets du grand désert",
+ "c07/d_eye": [
+  "Les bandes blanches",
+  "Sous le sable dorment des veines pâles de calcite, fond de mers disparues. Extrayez-en. Ce chapitre est facultatif."
+ ],
+ "c07/d_brush": [
+  "L'eau cachée",
+  "Très loin sous la surface, une vieille glace subsiste. Kynes aurait tout donné pour elle : remontez-en."
+ ],
+ "c07/d_neck": [
+  "La transe de l'épice",
+  "Réunissez une grande masse d'épice et que l'équipe la respire ensemble."
+ ],
+ "c07/d_boss": [
+  "Une nuit à découvert",
+  "Passez une nuit entière ensemble dans le grand désert, sans murs. Cochez à l'aube, si vous êtes tous encore en vie."
+ ],
+ "c07/d_relic": [
+  "Les morts sont de l'eau",
+  "Huit anneaux d'eau : chacun garde le souvenir de quelqu'un. Le désert ne rend rien, alors la tribu tient le compte."
+ ],
+ "c08": "Camps de guerre",
+ "c08/scout": [
+  "Reconnaissance",
+  "Chaque puissance a son camp, ses couleurs et sa garde. Emportez une longue-vue et surveillez le chat : les camps sont signalés à votre approche."
+ ],
+ "c08/clear": [
+  "Briser un camp",
+  "Choisissez un camp ennemi, battez sa garde et son capitaine, puis pillez-le. Cochez quand un camp est tombé."
+ ],
+ "c08/envoys": [
+  "Des amis dans le désert",
+  "Visitez le camp d'un allié : le capitaine partage eau et rations. Cochez après votre visite."
+ ],
+ "c09": "Les autres mondes",
+ "c09/depart": [
+  "Paquetage pour les étoiles",
+  "De l'eau et une boussole : personne ne part sans préparation. La Guilde transporte ceux qui ont sa licence."
+ ],
+ "c09/caladan": [
+  "Caladan",
+  "La pluie, la mer et les falaises vertes : le monde que les Atréides ont quitté. Posez-y le pied."
+ ],
+ "c09/giedi": [
+  "Giedi Prime",
+  "Ciel noir et fumées : le monde des Harkonnen. Posez-y le pied."
+ ],
+ "c09/home": [
+  "Retour à Dune",
+  "Rentrez et remplissez les soutes. Arrakis est le seul monde qui compte pour l'Imperium."
+ ],
+ "c10": "Le jugement du désert",
+ "c10/gather": [
+  "Le conseil",
+  "L'histoire de votre faction est dite. Réunissez toute l'équipe à la base et cochez ensemble."
+ ],
+ "c10/chronicle": [
+  "Qui contrôle l'épice",
+  "La livraison finale : une montagne d'épice venue de tous les mondes foulés. Arrakis retiendra vos noms."
+ ]
+}

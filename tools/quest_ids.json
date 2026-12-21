@@ -1,0 +1,637 @@
+{
+ "c00": "3B5DD82A1C756A44",
+ "c00/shade": {
+  "id": "2E0EE629F934FF61",
+  "rewards": [
+   "384B29F4D671972D"
+  ],
+  "tasks": [
+   "1798772A36147B2C"
+  ]
+ },
+ "c00/tools": {
+  "id": "6FD050087327BEE9",
+  "rewards": [
+   "14AB9D727A152F8C"
+  ],
+  "tasks": [
+   "6C5FDFD5D11EFC8C",
+   "18FF87ED0F68F749"
+  ]
+ },
+ "c00/wake": {
+  "id": "4BBDF8B95D80CDBA",
+  "rewards": [
+   "7FF9274F096363D3"
+  ],
+  "tasks": [
+   "76C4DEF561427BCE"
+  ]
+ },
+ "c00/wood": {
+  "id": "6BA6F925F3DA7668",
+  "rewards": [
+   "722047B05241B817"
+  ],
+  "tasks": [
+   "29FCD995DCE7AE3B",
+   "1986A4316F0ACDD1"
+  ]
+ },
+ "c00s": "354724E76B83927B",
+ "c00s/o_atreides": {
+  "id": "35335908BEAF13D9",
+  "rewards": [
+   "6E1A168A61C2FED4",
+   "75B40DD4052880AB"
+  ],
+  "tasks": [
+   "7045C28A35D8E81B"
+  ]
+ },
+ "c00s/o_fremen": {
+  "id": "26F659912D7A1040",
+  "rewards": [
+   "7A09675FEBD7F25B",
+   "031BB572BC8961FE"
+  ],
+  "tasks": [
+   "2A970FE2FAAFC0BC"
+  ]
+ },
+ "c00s/o_harkonnen": {
+  "id": "63857FF6B1E52720",
+  "rewards": [
+   "201A8C69B03818EA",
+   "47C60D8D80DB3352"
+  ],
+  "tasks": [
+   "39BF5B9B1A3A78EA"
+  ]
+ },
+ "c00s/o_info": {
+  "id": "52EC49A887FDB1B3",
+  "rewards": [],
+  "tasks": [
+   "3EE5CCA5BB4E0E74"
+  ]
+ },
+ "c01": "2E018DB27409472D",
+ "c01/cactus": {
+  "id": "124266623C1F95C4",
+  "rewards": [
+   "30604E6A312D0CC9"
+  ],
+  "tasks": [
+   "48E452842FB4E1FB"
+  ]
+ },
+ "c01/literjon": {
+  "id": "700B4778008F7649",
+  "rewards": [
+   "7EF95208E8422972"
+  ],
+  "tasks": [
+   "3F19D22550D2A2D3"
+  ]
+ },
+ "c01/still": {
+  "id": "01B9F9FE7723AE67",
+  "rewards": [
+   "131558E6C798DD78"
+  ],
+  "tasks": [
+   "320E18BC36994A7A"
+  ]
+ },
+ "c01/suit": {
+  "id": "4106348254AC6E83",
+  "rewards": [
+   "7AEDE4F32B459DF6"
+  ],
+  "tasks": [
+   "17BBEAF3ED0865DE",
+   "238FC9F9CC98FD69",
+   "2C42178C12928275",
+   "64F01ED792AF1A3B"
+  ]
+ },
+ "c01/windtrap": {
+  "id": "46A2113649BA3F89",
+  "rewards": [
+   "7E694A2FC938FC7A"
+  ],
+  "tasks": [
+   "7F9B794926E6C6B4"
+  ]
+ },
+ "c02": "7FFDF3A2223D8096",
+ "c02/alloy": {
+  "id": "04031629292ED53D",
+  "rewards": [
+   "5150B1F1A9891E54"
+  ],
+  "tasks": [
+   "2C90434C505B2CC5"
+  ]
+ },
+ "c02/brass": {
+  "id": "0D6B95299309870D",
+  "rewards": [
+   "5F5D0BFC62C3F059"
+  ],
+  "tasks": [
+   "3EE964FADCE87F64"
+  ]
+ },
+ "c02/farm": {
+  "id": "1246EF336B0CDF9B",
+  "rewards": [
+   "25D1E21B9381D132"
+  ],
+  "tasks": [
+   "5ABEA1CFF5189EDE"
+  ]
+ },
+ "c02/press": {
+  "id": "7FD12B09A3C27A69",
+  "rewards": [
+   "0E63DCFE11E34705"
+  ],
+  "tasks": [
+   "1AB96770C82AD2AF"
+  ]
+ },
+ "c02/pump": {
+  "id": "1231C0C63144D523",
+  "rewards": [
+   "7CB727AA27239A83"
+  ],
+  "tasks": [
+   "7F2EA3DD4CCBCBC3",
+   "71E4B7FBEC86BE34"
+  ]
+ },
+ "c03": "6AAE5B44BB1947E2",
+ "c03/armor": {
+  "id": "0B5E556A5D121624",
+  "rewards": [
+   "6056BFAEE26C9CA9"
+  ],
+  "tasks": [
+   "3CE6F322ADEDFB51"
+  ]
+ },
+ "c03/iron": {
+  "id": "1AF0534C4DDCF9E8",
+  "rewards": [
+   "461F0D7A36E31E58"
+  ],
+  "tasks": [
+   "369BBF19F293B953"
+  ]
+ },
+ "c03/plasteel": {
+  "id": "7430BDEA390E016B",
+  "rewards": [
+   "7E0BF04C1073CD9C"
+  ],
+  "tasks": [
+   "68A426F443D52E28"
+  ]
+ },
+ "c03/shield": {
+  "id": "1C571F1A6C925D18",
+  "rewards": [
+   "524331E017523F54"
+  ],
+  "tasks": [
+   "32FC5D2ED27EAE7A"
+  ]
+ },
+ "c04": "675F3E24D587BD33",
+ "c04/fuel": {
+  "id": "602E083BF31E7A25",
+  "rewards": [
+   "3B1AAAD869E70A4D"
+  ],
+  "tasks": [
+   "557F919303B1C207"
+  ]
+ },
+ "c04/hook": {
+  "id": "7D1570970CDE3302",
+  "rewards": [
+   "481EE9A4F8EC812A"
+  ],
+  "tasks": [
+   "5854D73F52EF2A16"
+  ]
+ },
+ "c04/spice": {
+  "id": "794853A4E5854B35",
+  "rewards": [
+   "06E7C1659BC687FB"
+  ],
+  "tasks": [
+   "32F014170390A100"
+  ]
+ },
+ "c04/teeth": {
+  "id": "783D684761EC5511",
+  "rewards": [
+   "69C70FA42068BA9F"
+  ],
+  "tasks": [
+   "10373E9D1ABF866E"
+  ]
+ },
+ "c04/thumper": {
+  "id": "4BA1C86E8D1278FA",
+  "rewards": [
+   "350EB142EEC4F293"
+  ],
+  "tasks": [
+   "1D0108BD7B35FA25"
+  ]
+ },
+ "c045": "1E9502C8EB7297D7",
+ "c045/decree": {
+  "id": "4BEA34C5B4157D43",
+  "rewards": [
+   "61ADF91BB386B745",
+   "4668767D9979EB71"
+  ],
+  "tasks": [
+   "51663835F13AC7ED"
+  ]
+ },
+ "c045/quota1": {
+  "id": "3F7644FB24B56E86",
+  "rewards": [
+   "18965574F3D49AEC",
+   "17228B2CD1939151"
+  ],
+  "tasks": [
+   "4C0D1531066105CC",
+   "5376E0F134584267",
+   "76ACB8034115E301"
+  ]
+ },
+ "c045/s_carry": {
+  "id": "7EEEF101901E719A",
+  "rewards": [
+   "7A6AA88659C7FE75"
+  ],
+  "tasks": [
+   "5479D6798BA23F7F"
+  ]
+ },
+ "c045/s_harv": {
+  "id": "6B54F8183AA8A2CA",
+  "rewards": [
+   "6A4A41158AD2382E"
+  ],
+  "tasks": [
+   "58E699753A644E95"
+  ]
+ },
+ "c045/s_orni": {
+  "id": "5221E0609FC927F2",
+  "rewards": [
+   "03AB66712F205CB6"
+  ],
+  "tasks": [
+   "73C27AA8AF5850EB"
+  ]
+ },
+ "c05": "49E8F76092D28E8E",
+ "c05/carry": {
+  "id": "4C0B0D9C67D8E9F0",
+  "rewards": [
+   "51CDC96815553D72"
+  ],
+  "tasks": [
+   "6EC9F33077D24053",
+   "5E0CEB0CC6F384F4"
+  ]
+ },
+ "c05/harv": {
+  "id": "2CF32AD678E85758",
+  "rewards": [
+   "2DC3A8CE94F7A799"
+  ],
+  "tasks": [
+   "46CA856D49C71C27",
+   "43920BF0104AF42E"
+  ]
+ },
+ "c05/orni": {
+  "id": "1F6A1C24986688C2",
+  "rewards": [
+   "47DF4433563AEF11"
+  ],
+  "tasks": [
+   "0BA668F12CE50517",
+   "6B85B08D83EC7C4E"
+  ]
+ },
+ "c06": "4310E3E7A5890265",
+ "c06/export": {
+  "id": "4090B42DAB67E5A2",
+  "rewards": [
+   "55DEBE55859B3C08",
+   "0623DDEDFADCC706",
+   "73C3E532625E127B",
+   "427365E5BB55F517"
+  ],
+  "tasks": [
+   "1060109A96A52A7B"
+  ]
+ },
+ "c06/quota2": {
+  "id": "7797C6A7EF09050C",
+  "rewards": [
+   "452EC24C91742A10",
+   "70A04E3E41778BC2"
+  ],
+  "tasks": [
+   "274076DBE009D1DD"
+  ]
+ },
+ "c06/rocket": {
+  "id": "551480956109B486",
+  "rewards": [
+   "79BAB0D0C81A643D"
+  ],
+  "tasks": [
+   "550504B7EE528425"
+  ]
+ },
+ "c06/s_guild": {
+  "id": "1CC93565678715DC",
+  "rewards": [
+   "29A733B04CD4CD37"
+  ],
+  "tasks": [
+   "7D5CFF45B23FB5E8",
+   "47852E41AA9E5062"
+  ]
+ },
+ "c07": "1C5BAD3F170DD163",
+ "c07/d_boss": {
+  "id": "31D8F4ED2DC1FAFE",
+  "rewards": [
+   "0FCB32F44D553C91",
+   "64A04EECA7644E80",
+   "06A8B7A21C093A66"
+  ],
+  "tasks": [
+   "0C2ADD5244B59B26"
+  ]
+ },
+ "c07/d_brush": {
+  "id": "6CDE29D3B9723201",
+  "rewards": [
+   "42228B22823BBB62"
+  ],
+  "tasks": [
+   "3DDD8A8ADCE33E3B"
+  ]
+ },
+ "c07/d_eye": {
+  "id": "6968BE64830C5B6D",
+  "rewards": [
+   "140283FC663C65F2",
+   "522CF16BFD59CD2D"
+  ],
+  "tasks": [
+   "084028A60D3EFDA4"
+  ]
+ },
+ "c07/d_neck": {
+  "id": "744BD355C84F3DB2",
+  "rewards": [
+   "31940025CBC27F36"
+  ],
+  "tasks": [
+   "6A2D7D103BBE4B19"
+  ]
+ },
+ "c07/d_relic": {
+  "id": "7F8E70B9B8C389CE",
+  "rewards": [
+   "405136268939E4FE",
+   "30BB390307ECDECE"
+  ],
+  "tasks": [
+   "58280964BB8876CB",
+   "6FFBFFDD40257E8B"
+  ]
+ },
+ "cf_atreides": "6ADD8CC0DB0289A8",
+ "cf_atreides/arrakeen": {
+  "id": "3C16BA786A2E6E41",
+  "rewards": [
+   "62C05C1BAA9579E1"
+  ],
+  "tasks": [
+   "00E5F412E7A82E51",
+   "29784B3CE3FD86E4"
+  ]
+ },
+ "cf_atreides/duncan": {
+  "id": "3777A45EDA08D365",
+  "rewards": [
+   "1B9C5B4A080C73ED",
+   "58AE4AAD98CD08C9"
+  ],
+  "tasks": [
+   "7FBD2966F0DDC365"
+  ]
+ },
+ "cf_atreides/gurney": {
+  "id": "524461CDE1B45518",
+  "rewards": [
+   "12D3DB595BB130C1"
+  ],
+  "tasks": [
+   "77561A98A0A5C2D4",
+   "394E0EFA8D1C11DE"
+  ]
+ },
+ "cf_atreides/hawat": {
+  "id": "1E6E21707B191CDB",
+  "rewards": [
+   "3DA97F180E3DBB75"
+  ],
+  "tasks": [
+   "5359CAA77DD15DD8"
+  ]
+ },
+ "cf_atreides/litany": {
+  "id": "3C07A87C090885C8",
+  "rewards": [
+   "564A1793BFE3D4AC"
+  ],
+  "tasks": [
+   "668DE7C1517F5F59"
+  ]
+ },
+ "cf_atreides/orni": {
+  "id": "796F2F3377672667",
+  "rewards": [
+   "1EBB292FB36D7FB2",
+   "15256AEEEE5ACDA2"
+  ],
+  "tasks": [
+   "12E06FBD8328DD3D"
+  ]
+ },
+ "cf_atreides/yueh": {
+  "id": "04F5C5CAE47AF635",
+  "rewards": [
+   "54C785EA0D9FD944"
+  ],
+  "tasks": [
+   "307E79229317A532",
+   "131CCB7F8B42AD36"
+  ]
+ },
+ "cf_fremen": "2AAA17A5D31BAF5E",
+ "cf_fremen/krys": {
+  "id": "7A9E5264B3593AC9",
+  "rewards": [
+   "3F3952F2B448D305",
+   "69FED4FD9F6016B2"
+  ],
+  "tasks": [
+   "577B4F5B0C7DD159"
+  ]
+ },
+ "cf_fremen/kynes": {
+  "id": "5826790906A50705",
+  "rewards": [
+   "3AD99D754D8F8F21"
+  ],
+  "tasks": [
+   "0C08D4AB75635200",
+   "2D2FAC813CEC3147",
+   "202E83A4BBB8D567"
+  ]
+ },
+ "cf_fremen/muaddib": {
+  "id": "12BB06B69539E688",
+  "rewards": [
+   "358572417E3CF38E",
+   "6F3DBDAF91BC302F"
+  ],
+  "tasks": [
+   "67134876516D1417"
+  ]
+ },
+ "cf_fremen/raid": {
+  "id": "5A4591F8A987D04A",
+  "rewards": [
+   "3C6DD93F8F7CFC9F",
+   "5C5216F2F43772D9"
+  ],
+  "tasks": [
+   "7BF6AA334B2892E3",
+   "4B18D6FA385E9904"
+  ]
+ },
+ "cf_fremen/ride": {
+  "id": "61923CE29F455CF7",
+  "rewards": [
+   "16237FCDE4B471BB",
+   "362078AEE2B7101A"
+  ],
+  "tasks": [
+   "3AC52B1D6173F90E"
+  ]
+ },
+ "cf_fremen/rings": {
+  "id": "25ED37DA386A1716",
+  "rewards": [
+   "65D6C59570920138"
+  ],
+  "tasks": [
+   "33FB4341F6106A3E"
+  ]
+ },
+ "cf_fremen/tabr": {
+  "id": "7ECC0A40F196DB86",
+  "rewards": [
+   "01654EB988669B65"
+  ],
+  "tasks": [
+   "3142B51849E3A983"
+  ]
+ },
+ "cf_harkonnen": "674E4FBBC1839779",
+ "cf_harkonnen/carthag": {
+  "id": "00FBE79AA2B45007",
+  "rewards": [
+   "3017B9DE1B1CA418"
+  ],
+  "tasks": [
+   "7F3CE54B325E9D57"
+  ]
+ },
+ "cf_harkonnen/feyd": {
+  "id": "20EDC41CD8F85DAF",
+  "rewards": [
+   "21884C3189C0BCF9"
+  ],
+  "tasks": [
+   "483469F24B5B0075"
+  ]
+ },
+ "cf_harkonnen/giedi": {
+  "id": "5A6784D946DCEEBC",
+  "rewards": [
+   "62F758EA9001CB21",
+   "751816C31D75CF27"
+  ],
+  "tasks": [
+   "6D5278E68F47911F"
+  ]
+ },
+ "cf_harkonnen/harv": {
+  "id": "23D0C1DE685A4008",
+  "rewards": [
+   "0D420A07CF432669"
+  ],
+  "tasks": [
+   "06970C19355A4A6D"
+  ]
+ },
+ "cf_harkonnen/piter": {
+  "id": "623632696D95576A",
+  "rewards": [
+   "6F131B3BC85CF552"
+  ],
+  "tasks": [
+   "6B8CC9C22807D16C"
+  ]
+ },
+ "cf_harkonnen/purge": {
+  "id": "25380D764051B8AB",
+  "rewards": [
+   "0722F914F390E535"
+  ],
+  "tasks": [
+   "01757198C5FE2CBD"
+  ]
+ },
+ "cf_harkonnen/rabban": {
+  "id": "22D0E7757C13A35C",
+  "rewards": [
+   "04B09EF655B707F4"
+  ],
+  "tasks": [
+   "390023AD6D423CB1"
+  ]
+ }
+}

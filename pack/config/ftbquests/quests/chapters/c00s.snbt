@@ -3,100 +3,99 @@
 	default_quest_shape: ""
 	filename: "c00s"
 	group: ""
-	icon: {
-		id: "dunemm:crysknife"
-	}
+	icon: { id: "dunemm:crysknife" }
 	id: "354724E76B83927B"
 	images: [ ]
 	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["6BA6F925F3DA7668"]
 			id: "52EC49A887FDB1B3"
-			tasks: [{
-				id: "3EE5CCA5BB4E0E74"
-				type: "checkmark"
-			}]
+			rewards: [ ]
+			tasks: [
+				{ id: "3EE5CCA5BB4E0E74", type: "checkmark" }
+			]
 			x: 0.0d
 			y: 0.0d
 		}
 		{
+			dependencies: ["52EC49A887FDB1B3"]
 			id: "26F659912D7A1040"
 			rewards: [
-				{
-					command: "/dune_serment {p} fremen"
-					id: "7A09675FEBD7F25B"
-					permission_level: 2
-					silent: true
-					type: "command"
-				}
-				{
-					id: "031BB572BC8961FE"
-					item: {
-						count: 1
-						id: "dune:literjon"
-					}
-					type: "item"
-				}
+				{ command: "/dune_serment {p} fremen", id: "7A09675FEBD7F25B", permission_level: 2, silent: true, type: "command" }
+				{ id: "031BB572BC8961FE", item: { count: 1, id: "dune:literjon" }, type: "item" }
 			]
-			tasks: [{
-				id: "2A970FE2FAAFC0BC"
-				type: "checkmark"
-			}]
+			tasks: [
+				{ id: "2A970FE2FAAFC0BC", type: "checkmark" }
+			]
 			x: 2.0d
-			y: -2.0d
+			y: -5.0d
 		}
 		{
+			dependencies: ["52EC49A887FDB1B3"]
 			id: "35335908BEAF13D9"
 			rewards: [
-				{
-					command: "/dune_serment {p} atreides"
-					id: "6E1A168A61C2FED4"
-					permission_level: 2
-					silent: true
-					type: "command"
-				}
-				{
-					id: "75B40DD4052880AB"
-					item: {
-						count: 1
-						id: "dunemm:plasteel_sword"
-					}
-					type: "item"
-				}
+				{ command: "/dune_serment {p} atreides", id: "6E1A168A61C2FED4", permission_level: 2, silent: true, type: "command" }
+				{ id: "75B40DD4052880AB", item: { count: 1, id: "dunemm:plasteel_sword" }, type: "item" }
 			]
-			tasks: [{
-				id: "7045C28A35D8E81B"
-				type: "checkmark"
-			}]
+			tasks: [
+				{ id: "7045C28A35D8E81B", type: "checkmark" }
+			]
 			x: 2.0d
-			y: 0.0d
+			y: -3.0d
 		}
 		{
+			dependencies: ["52EC49A887FDB1B3"]
 			id: "63857FF6B1E52720"
 			rewards: [
-				{
-					command: "/dune_serment {p} harkonnen"
-					id: "201A8C69B03818EA"
-					permission_level: 2
-					silent: true
-					type: "command"
-				}
-				{
-					id: "47C60D8D80DB3352"
-					item: {
-						count: 1
-						id: "dunemm:maula_pistol"
-					}
-					type: "item"
-				}
+				{ command: "/dune_serment {p} harkonnen", id: "201A8C69B03818EA", permission_level: 2, silent: true, type: "command" }
+				{ id: "47C60D8D80DB3352", item: { count: 1, id: "dunemm:maula_pistol" }, type: "item" }
 			]
-			tasks: [{
-				id: "39BF5B9B1A3A78EA"
-				type: "checkmark"
-			}]
+			tasks: [
+				{ id: "39BF5B9B1A3A78EA", type: "checkmark" }
+			]
 			x: 2.0d
-			y: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["52EC49A887FDB1B3"]
+			id: "46C23584AD4D3127"
+			rewards: [
+				{ command: "/dune_serment {p} corrino", id: "3DA95E8C4A1DCB99", permission_level: 2, silent: true, type: "command" }
+				{ id: "6511853F8CC35B74", item: { count: 1, id: "dune:lame_sardaukar" }, type: "item" }
+			]
+			tasks: [
+				{ id: "1A5C7FB0AC0A52AC", type: "checkmark" }
+			]
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["52EC49A887FDB1B3"]
+			id: "771A6DE31AE81305"
+			rewards: [
+				{ command: "/dune_serment {p} smugglers", id: "2E5D1F541527E6C1", permission_level: 2, silent: true, type: "command" }
+				{ id: "70574A601F71EDC0", item: { count: 1, id: "dune:lame_contrebande" }, type: "item" }
+			]
+			tasks: [
+				{ id: "4F094BA40E1C2C09", type: "checkmark" }
+			]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["52EC49A887FDB1B3"]
+			id: "11BB28ACE300213D"
+			rewards: [
+				{ command: "/dune_serment {p} bene_gesserit", id: "40936C7FD66047D2", permission_level: 2, silent: true, type: "command" }
+				{ id: "1E1307FEEF308BF7", item: { count: 1, id: "dune:lame_kindjal" }, type: "item" }
+			]
+			tasks: [
+				{ id: "36B0433D9BC0C7E7", type: "checkmark" }
+			]
+			x: 2.0d
+			y: 5.0d
 		}
 	]
 }

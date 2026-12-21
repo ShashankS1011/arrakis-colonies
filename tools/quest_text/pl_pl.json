@@ -1,0 +1,461 @@
+{
+ "c00": "Katastrofa",
+ "c00/wake": [
+  "Rozbitkowie",
+  "Twoja fregata rozbiła się na Arrakis. Trzymajcie się razem: na Diunie przeżywa się w grupie. Podnieś garść piasku, by się rozejrzeć."
+ ],
+ "c00/tools": [
+  "Prowizoryczne narzędzia",
+  "Zróbcie żelazny kilof. Arrakis nie ma rudy: żelazo pochodzi z wraku, od karawan i z obozów wojennych."
+ ],
+ "c00/shade": [
+  "Schronić się przed słońcem",
+  "Słońce zabija. Zbierzcie piaskowiec i zbudujcie schronienie przy skale: otwarty piasek należy do czerwia."
+ ],
+ "c00/wood": [
+  "Pierwsza skrytka",
+  "Postawcie pierwszą skrzynię drużyny. Tu będzie wasza baza: trzymajcie wodę, żelazo i przyprawę i budujcie wokół."
+ ],
+ "c00s": "Przysięga",
+ "c00s/o_info": [
+  "Sześć dróg",
+  "Sześć potęg walczy o Arrakis. Przysięgnijcie wierność TYLKO JEDNEJ: przysięga otwiera jej historię i zamyka pozostałe. Fremeni, Atrydzi, Harkonnenowie, Corrino, Przemytnicy albo Bene Gesserit."
+ ],
+ "c00s/o_fremen": [
+  "Przysięga: Fremeni",
+  "Wolny lud pustyni. Stilgar, naib Siczy Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremeni czekają na Lisan al-Gaiba, tego, który odmieni Arrakis. Zaczynasz jako Przyjaciel Siczy (+15)."
+ ],
+ "c00s/o_atreides": [
+  "Przysięga: Ród Atreidów",
+  "Książę Leto otrzymał Arrakis od Imperatora: zatruty dar. Z Thufirem Hawatem, Gurneyem Halleckiem i Duncanem Idaho utrzymaj Arrakeen i zdobądź zaufanie Fremenów."
+ ],
+ "c00s/o_harkonnen": [
+  "Przysięga: Ród Harkonnenów",
+  "Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą."
+ ],
+ "c00s/o_corrino": [
+  "Przysięga: ród Corrino",
+  "Padyszach Imperator rządzi strachem przed sardaukarami. Służcie Tronowi Złotego Lwa i niech przyprawa płynie. Harkonnenowie to sojusznicy; Atrydzi, Fremeni i Przemytnicy to wrogowie."
+ ],
+ "c00s/o_smugglers": [
+  "Przysięga: Przemytnicy",
+  "Handlarze wodą i przewoźnicy przyprawy z biegunów i niecek, w tradycji Esmara Tueka. Bez sztandaru, tylko zysk i kodeks. Harkonnenowie i Imperator chcą waszych głów."
+ ],
+ "c00s/o_bene_gesserit": [
+  "Przysięga: Bene Gesserit",
+  "Zgromadzenie od pokoleń pracuje nad linią krwi i zasiało legendy wśród ludu pustyni. Bez wrogów i otwartej wojny: cierpliwość, głos i trucizna."
+ ],
+ "c01": "Woda to życie",
+ "c01/literjon": [
+  "Literjon",
+  "Liczy się każda kropla. Napełnij swój pierwszy literjon."
+ ],
+ "c01/cactus": [
+  "Rosa i kaktusy",
+  "Na Arrakis nie ma otwartej wody. Kaktusy oddają jej trochę: zdobądźcie pierwsze sadzonki od karawan lub z obozów i hodujcie je."
+ ],
+ "c01/windtrap": [
+  "Łapacz wiatru",
+  "Zbudujcie razem łapacz wiatru: skrapla wilgoć z powietrza. To serce obozu drużyny."
+ ],
+ "c01/still": [
+  "Odzyskana woda",
+  "Każda kropla, która opuszcza ciało, może wrócić do plemienia. Trzymajcie butelki na odzyskaną wodę."
+ ],
+ "c01/suit": [
+  "Filtrfrak",
+  "Kombinezon odzyskuje wodę z ciała. Wyposaż całą drużynę."
+ ],
+ "c02": "Pierwszy obóz",
+ "c02/alloy": [
+  "Stop andezytowy",
+  "Pierwsze maszyny obozu. Podzielcie pracę: jeden górnik, jeden budowniczy."
+ ],
+ "c02/press": [
+  "Prasa mechaniczna",
+  "Fundament całego przemysłu Create."
+ ],
+ "c02/pump": [
+  "Pompa i zbiornik",
+  "Przenieś wodę z łapacza wiatru do upraw."
+ ],
+ "c02/farm": [
+  "Piaskowa farma",
+  "Żyzny piasek pozwala uprawiać ziemię z dala od oaz."
+ ],
+ "c02/brass": [
+  "Mosiądz",
+  "Odblokowuje zaawansowaną automatyzację."
+ ],
+ "c03": "Stal i plastal",
+ "c03/iron": [
+  "Żelazo z odzysku",
+  "Pod piaskiem nie ma rudy. Handlujcie z karawanami, najeżdżajcie obozy i rozbierzcie wrak, aż zbierzecie porządny zapas żelaza."
+ ],
+ "c03/plasteel": [
+  "Plastal",
+  "Metal Imperium. Rafinujcie rudę wspólnie — to trochę trwa."
+ ],
+ "c03/armor": [
+  "Pancerz z plastalu",
+  "Dla wojownika drużyny."
+ ],
+ "c03/shield": [
+  "Tarcza Holtzmana",
+  "Zatrzymuje szybkie pociski, nie powolne ostrze. I nigdy nie włączaj jej w pobliżu lasera."
+ ],
+ "c04": "Przyprawa",
+ "c04/thumper": [
+  "Stukacz",
+  "Czerw podąża za wibracjami. Stukacz odciąga go od ciebie."
+ ],
+ "c04/spice": [
+  "Pierwsze żniwa",
+  "Wyrzut przyprawy zawsze przyciąga czerwia. Czujka, kilku zbieraczy i szybki odwrót, zanim się pojawi."
+ ],
+ "c04/fuel": [
+  "Paliwo z przyprawy",
+  "Przyprawa napędza całe Imperium."
+ ],
+ "c04/teeth": [
+  "Zęby czerwia",
+  "Dowód na Szej-huluda. Karawany czasem wożą zęby czerwia: pilnujcie ich towaru i kupcie jeden."
+ ],
+ "c04/hook": [
+  "Haki Twórcy",
+  "Ostateczna próba Fremenów: ujeżdżanie czerwia."
+ ],
+ "c045": "Danina dla Imperatora",
+ "c045/decree": [
+  "Dekret imperialny",
+  "Imperator żąda przyprawy z Arrakis. Każda dostawa daniny zeruje podatek imperialny: bez daniny przez trzy dni lądują Sardaukarzy. Dostarcz ją Gildii Kosmicznej: w zamian sprzedaje swoje schematy. Bez schematu nie ma zaawansowanej technologii. Dostarczona przyprawa zostaje zużyta."
+ ],
+ "c045/s_orni": [
+  "Schemat: ornitopter",
+  "Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."
+ ],
+ "c045/s_harv": [
+  "Schemat: żniwiarka",
+  "Odblokowuje tarczę tnącą i łożysko wiertnicze (deployer na wiertle lub łożysku mechanicznym)."
+ ],
+ "c045/s_carry": [
+  "Schemat: carryall",
+  "Odblokowuje regulowany palnik i wciągarkę (deployer na palniku blaze lub bloczku linowym)."
+ ],
+ "c045/quota1": [
+  "Łaska Imperatora",
+  "Schematy zostały kupione: Gildia ci ufa. Teraz potrzebujesz żniwiarki, by sprostać kontyngentom."
+ ],
+ "c05": "Maszyny Diuny",
+ "c05/orni": [
+  "Ornitopter",
+  "Złóż ornitopter z Create Aeronautics (plan w księdze drużyny). Jeden pilot, jeden pasażer."
+ ],
+ "c05/harv": [
+  "Żniwiarka",
+  "Żniwiarka zbiera piasek z przyprawą na swoich gąsienicach. Duży projekt dla całej drużyny."
+ ],
+ "c05/carry": [
+  "Carryall",
+  "Gdy nadciąga czerw, carryall unosi żniwiarkę. Potrzeba dwóch graczy: jeden zbiera, drugi jest w powietrzu."
+ ],
+ "c06": "Poza Arrakis",
+ "c06/quota2": [
+  "Wielki konwój",
+  "Kontyngent godny Wielkiego Rodu: żniwiarka, carryall i cała drużyna na piasku."
+ ],
+ "c06/s_guild": [
+  "Schemat: licencja Gildii",
+  "Gildia otwiera swoje szlaki: eksport międzygwiezdny zostaje odblokowany. Schemat pozwala zbudować silnik rakietowy (deployer na ramie silnika)."
+ ],
+ "c06/export": [
+  "Eksport międzygwiezdny",
+  "Zlecenie powtarzalne: każdy ładunek przyprawy wysłany poza planetę przynosi materiały od Imperium."
+ ],
+ "c06/rocket": [
+  "Daleka droga",
+  "Dołącz do innych światów Imperium."
+ ],
+ "cf_fremen": "Fremeni: Droga pustyni",
+ "cf_fremen/tabr": [
+  "Sicz Tabr",
+  "Stilgar cię obserwuje. U Fremenów woda człowieka należy do plemienia. Przynieś wodę do siczy."
+ ],
+ "cf_fremen/rings": [
+  "Pierścienie wody",
+  "Woda zmarłych staje się pierścieniami, które Fremeni noszą jak bogactwo. Wykuj swój pierwszy pierścień."
+ ],
+ "cf_fremen/krys": [
+  "Krysnóż",
+  "Święte ostrze wycięte z zęba Szej-huluda. Obnażone ostrze Fremenów musi zakosztować życia, nim wróci do pochwy."
+ ],
+ "cf_fremen/raid": [
+  "Wypad na Harkonnenów",
+  "Harkonnenowie polują na Fremenów jak na zwierzynę. Znajdźcie ich obóz i uderzcie nocą na żołnierzy."
+ ],
+ "cf_fremen/ride": [
+  "Ujeżdżaj Shai-Huluda",
+  "Próba, która z chłopca czyni mężczyznę: postaw stukacz, poczekaj na Twórcę, zaczep haki i jedź. Odhacz zadanie, gdy cała drużyna ma to za sobą."
+ ],
+ "cf_fremen/sardaukar": [
+  "Postrach Imperatora",
+  "Sardaukarzy nie noszą swoich barw, gdy walczą dla Barona. Znajdźcie obóz Corrino i powalcie straż wraz z dowódcą."
+ ],
+ "cf_fremen/kynes": [
+  "Sen Kynesa",
+  "Liet-Kynes, planetolog, śnił o zielonej Arrakis: łapacze wiatru, obsadzone wydmy, woda ukryta w basenach siczy."
+ ],
+ "cf_fremen/muaddib": [
+  "Usul, Muad'Dib",
+  "Woda Życia, trucizna przyprawy przemieniona przez Wielebną Matkę, otwiera drzwi do prekognicji. Plemię nadaje ci tajne imię."
+ ],
+ "cf_fremen/contract": [
+  "Kontrakt: woda dla siczy",
+  "Powtarzalny. Dostarczcie do siczy osiem literjonów za solari i uznanie."
+ ],
+ "cf_atreides": "Atreidzi: Zatrute lenno",
+ "cf_atreides/arrakeen": [
+  "Arrakin",
+  "Książę Leto obejmuje Rezydencję w Arrakin. Wszyscy wiedzą, że to pułapka: i tak wznieście mury."
+ ],
+ "cf_atreides/gurney": [
+  "Lekcje Gurneya Hallecka",
+  "Gurney marnie śpiewa o wojnie, a dobrze jej uczy: tarcza odbija szybki cios, więc wasze ostrze musi nadejść cierpliwie. Przynieście tarczę i miecz."
+ ],
+ "cf_atreides/hawat": [
+  "Thufir Hawat, mentat",
+  "Mistrz asasynów rodu wylicza wrogie oczy wokół Rezydencji. Uciszcie łuczników z obozu Harkonnenów."
+ ],
+ "cf_atreides/duncan": [
+  "Duncan Idaho wśród Fremenów",
+  "Książę chce sojuszu z potęgą pustyni. Duncan zamieszkał w siczy: ofiarujcie Fremenom wodę."
+ ],
+ "cf_atreides/yueh": [
+  "Zdrada Yuego",
+  "Tarcze rodu padają od środka. Żołnierze Harkonnenów i sardaukarzy w cudzych barwach spadają na Arrakin. Złamcie jednych i drugich."
+ ],
+ "cf_atreides/litany": [
+  "Lekcje lady Jessiki",
+  "Jessika uczy syna, że strach można obserwować, znieść i przepuścić. Dajcie mu miejsce do nauki."
+ ],
+ "cf_atreides/orni": [
+  "Ucieczka na pustynię",
+  "Jak Paul i Jessica, uciekaj ornitopterem na głęboką pustynię i dołącz do Fremenów."
+ ],
+ "cf_atreides/allies": [
+  "Potęga pustyni",
+  "Odwiedźcie jako przyjaciele obóz Fremenów i podzielcie posiłek z fedajkinami. Odhaczcie, gdy u nich byliście."
+ ],
+ "cf_atreides/stronghold": [
+  "Odpłacić Baronowi",
+  "Ród Atrydów nie będzie się wiecznie ukrywać. Zabijcie kapitana obozu Harkonnenów."
+ ],
+ "cf_atreides/contract": [
+  "Kontrakt: przyprawa dla rodu",
+  "Powtarzalny. Ocalałym potrzeba funduszy: dostarczcie przyprawę za solari."
+ ],
+ "cf_harkonnen": "Harkonnenowie: Pięść Barona",
+ "cf_harkonnen/carthag": [
+  "Carthag",
+  "Baron Vladimir Harkonnen odzyskał Arrakis. Załóż Carthag: żelazo, żelazo i jeszcze więcej żelaza."
+ ],
+ "cf_harkonnen/rabban": [
+  "Rabban Bestia",
+  "Glossu Rabban wyciska Arrakis dla Barona. Wyciśnij z niej całą przyprawę."
+ ],
+ "cf_harkonnen/piter": [
+  "Piter de Vries",
+  "Spaczony mentat Barona chce skończyć z przemytnikami handlującymi z Fremenami. Znajdźcie ich obóz i wybijcie ich."
+ ],
+ "cf_harkonnen/purge": [
+  "Czystka na pustyni",
+  "Baron chce cichych siczy i nie spyta, jak to zrobicie. Polujcie na fedajkinów w ich obozach."
+ ],
+ "cf_harkonnen/feyd": [
+  "Trofeum Feyda-Rauthy",
+  "Bratanek Barona chce zwycięstwa do pokazania na Giedi Prime. Powalcie kapitana obozu Atrydów."
+ ],
+ "cf_harkonnen/harrow": [
+  "Żadnego Atrydy",
+  "Część żołnierzy księcia uciekła w piaski. Wytropcie włóczników z ich obozów."
+ ],
+ "cf_harkonnen/harv": [
+  "Żniwiarki Barona",
+  "Wydajność przede wszystkim: żniwiarka nigdy nie staje, nawet gdy nadciąga czerw."
+ ],
+ "cf_harkonnen/giedi": [
+  "Giedi Prime",
+  "Wyślij daninę na czarny świat Harkonnenów. Baron nagradza tych, którzy dostarczają."
+ ],
+ "cf_harkonnen/contract": [
+  "Kontrakt: dola Barona",
+  "Powtarzalny. Dostarczcie przyprawę i weźcie zapłatę w solari, gdy Baron już weźmie swoje."
+ ],
+ "cf_corrino": "Corrino: ręka Imperatora",
+ "cf_corrino/salusa": [
+  "Wykuci na Salusie",
+  "Więzienna planeta kształtuje sardaukarów. Chwyćcie ostrze żołnierzy Imperatora."
+ ],
+ "cf_corrino/drill": [
+  "Zbroja legionu",
+  "Sardaukar nigdy nie daje się zaskoczyć. Załóżcie swemu czempionowi napierśnik z plastali."
+ ],
+ "cf_corrino/ledger": [
+  "Udział Imperatora",
+  "Za tron płaci się przyprawą. Wyślijcie daninę i prowadźcie czyste księgi."
+ ],
+ "cf_corrino/mercy": [
+  "Cicha łaska",
+  "Droga księżniczki Irulany: dajcie wodę ludowi pustyni i spiszcie, czego się nauczycie. Wybierzcie tę drogę albo drugą."
+ ],
+ "cf_corrino/iron": [
+  "Żelazny rozkaz",
+  "Droga Szaddama: złamcie fedajkinów, nim poznają własną siłę. Wybierzcie tę drogę albo drugą."
+ ],
+ "cf_corrino/desert": [
+  "Problem Atrydów",
+  "Wierni księciu wciąż mają obozy na pustyni. Zniszczcie straż i kapitana."
+ ],
+ "cf_corrino/throne": [
+  "Tron Złotego Lwa",
+  "Dostarczcie skarbiec przyprawy. Kto ma przyprawę, zmusi do słuchania nawet Imperatora."
+ ],
+ "cf_corrino/contract": [
+  "Kontrakt: imperialny pobór",
+  "Powtarzalny. Przyprawa dla tronu, solari dla was."
+ ],
+ "cf_smugglers": "Przemytnicy: woda i milczenie",
+ "cf_smugglers/tuek": [
+  "Warunki Tueka",
+  "Esmar Tuek sprzedaje wodę i dyskrecję. Załóżcie własną skrytkę: beczki, poza zasięgiem wzroku."
+ ],
+ "cf_smugglers/run": [
+  "Pierwszy kurs",
+  "Przewieźcie ładunek przyprawy obok imperialnego spisu i odbierzcie zapłatę."
+ ],
+ "cf_smugglers/water": [
+  "Handlarz wodą",
+  "Przemytnik bez wody umiera bogaty. Zróbcie zapasy dla załogi."
+ ],
+ "cf_smugglers/blade": [
+  "Zawsze uzbrojeni",
+  "Ostrze do walki wręcz i pistolet maula na resztę. Interesy bywają kłopotliwe."
+ ],
+ "cf_smugglers/raid": [
+  "Złe długi",
+  "Harkonnenowie zajęli ładunek bandy Stabana Tueka. Idźcie do ich obozu go odzyskać."
+ ],
+ "cf_smugglers/fremen": [
+  "Układ z siczą",
+  "Dogadajcie się z Fremenami: wodne pierścienie na znak zaufania, a przepuszczą was przez swoje piaski. Wybierzcie tę drogę albo drugą."
+ ],
+ "cf_smugglers/guild": [
+  "Łapówka dla Gildii",
+  "Dogadajcie się z Gildią: płaćcie przyprawą, a żaden satelita was nie zobaczy. Wybierzcie tę drogę albo drugą."
+ ],
+ "cf_smugglers/hoard": [
+  "Ukryty skarb",
+  "Pokażcie kapitanom pełną sakiewkę. Idą tylko za tym, kto płaci."
+ ],
+ "cf_smugglers/contract": [
+  "Kontrakt: nocny kurs",
+  "Powtarzalny. Przyprawa wychodzi, solari wracają, bez pytań."
+ ],
+ "cf_bene_gesserit": "Bene Gesserit: długi plan",
+ "cf_bene_gesserit/chapter": [
+  "Dom kapitulny",
+  "Przyjmuje was Matka Wielebna. Odhaczcie, gdy drużyna zbierze się w spokoju, by wysłuchać zadania."
+ ],
+ "cf_bene_gesserit/litany": [
+  "Pamięć sióstr",
+  "Zgromadzenie niczego nie zapomina. Urządźcie małe archiwum z pulpitem i regałami."
+ ],
+ "cf_bene_gesserit/weirding": [
+  "Niezwykła sztuka walki",
+  "Najpierw władza nad ciałem, potem nad ostrzem. Ostrze i tak miejcie przy sobie."
+ ],
+ "cf_bene_gesserit/protectiva": [
+  "Missionaria Protectiva",
+  "Stare, starannie zasiane legendy otwierają drzwi siczy. Zapalcie lampy z przepowiedni."
+ ],
+ "cf_bene_gesserit/gom": [
+  "Próba",
+  "Igła przy szyi i dłoń w pudełku: czy jesteście ludźmi? Trzymajcie zatrutą igłę bez drżenia."
+ ],
+ "cf_bene_gesserit/loyalty": [
+  "Interes Zgromadzenia",
+  "Zakon jest najważniejszy: zapewnijcie Matkom przyprawę. Wybierzcie tę drogę albo drugą."
+ ],
+ "cf_bene_gesserit/heart": [
+  "Wybór Jessiki",
+  "Miłość przeciw programowi eugenicznemu: stańcie po stronie ludu pustyni i dajcie mu wodę. Wybierzcie tę drogę albo drugą."
+ ],
+ "cf_bene_gesserit/agony": [
+  "Agonia przyprawowa",
+  "Przemieńcie truciznę w sobie i obudźcie pamięć tych, które były przed wami. Przynieście dużo przyprawy."
+ ],
+ "cf_bene_gesserit/contract": [
+  "Kontrakt: sprawunek Matki",
+  "Powtarzalny. Niewielka miarka przyprawy, dostarczona po cichu, płatna w solari."
+ ],
+ "c07": "Sekrety głębokiej pustyni",
+ "c07/d_eye": [
+  "Białe pasma",
+  "Pod piaskiem leżą blade żyły kalcytu, dno dawno zaginionych mórz. Wydobądźcie trochę. Ten rozdział jest opcjonalny."
+ ],
+ "c07/d_brush": [
+  "Ukryta woda",
+  "Głęboko w dole trwa stary lód. Kynes oddałby za niego wszystko: wydobądźcie go."
+ ],
+ "c07/d_neck": [
+  "Przyprawowy trans",
+  "Zgromadźcie dużo przyprawy i wdychajcie ją razem."
+ ],
+ "c07/d_boss": [
+  "Noc pod gołym niebem",
+  "Spędźcie razem całą noc na głębokiej pustyni, bez murów. Odhaczcie o świcie, jeśli wszyscy żyjecie."
+ ],
+ "c07/d_relic": [
+  "Umarli są wodą",
+  "Osiem wodnych pierścieni: każdy przypomina o kimś. Pustynia niczego nie oddaje, więc plemię prowadzi rachunek."
+ ],
+ "c08": "Obozy wojenne",
+ "c08/scout": [
+  "Zwiad",
+  "Każda potęga ma swój obóz z własnymi barwami i strażą. Weźcie lunetę i patrzcie na czat: obozy są zgłaszane, gdy się zbliżacie."
+ ],
+ "c08/clear": [
+  "Rozbić obóz",
+  "Wybierzcie wrogi obóz, pokonajcie straż i kapitana, a potem go złupcie. Odhaczcie, gdy obóz padnie."
+ ],
+ "c08/envoys": [
+  "Przyjaciele na pustyni",
+  "Odwiedźcie obóz sojusznika: kapitan dzieli się wodą i racjami. Odhaczcie po wizycie."
+ ],
+ "c09": "Inne światy",
+ "c09/depart": [
+  "Pakowanie do gwiazd",
+  "Woda i kompas: nikt nie rusza nieprzygotowany. Gildia zabiera tych, którzy mają jej licencję."
+ ],
+ "c09/caladan": [
+  "Kaladan",
+  "Deszcz, morze i zielone klify: dom, który opuścili Atrydzi. Postawcie tam stopę."
+ ],
+ "c09/giedi": [
+  "Giedi Prime",
+  "Czarne niebo i dym: świat Harkonnenów. Postawcie tam stopę."
+ ],
+ "c09/home": [
+  "Powrót na Diunę",
+  "Wróćcie do domu i napełnijcie ładownie. Arrakis to jedyny świat, który liczy się dla Imperium."
+ ],
+ "c10": "Wyrok pustyni",
+ "c10/gather": [
+  "Narada",
+  "Historia waszej frakcji została opowiedziana. Zbierzcie całą drużynę w bazie i odhaczcie razem."
+ ],
+ "c10/chronicle": [
+  "Kto włada przyprawą",
+  "Ostatnia dostawa: góra przyprawy ze wszystkich odwiedzonych światów. Arrakis zapamięta wasze imiona."
+ ]
+}

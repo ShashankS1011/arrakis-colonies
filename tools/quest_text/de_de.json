@@ -1,0 +1,461 @@
+{
+ "c00": "Der Absturz",
+ "c00/wake": [
+  "Überlebende",
+  "Deine Fregatte ist auf Arrakis abgestürzt. Bleibt zusammen: Auf Dune überlebt man als Gruppe. Heb etwas Sand auf, um dich zu orientieren."
+ ],
+ "c00/tools": [
+  "Notwerkzeug",
+  "Stellt eine Eisenspitzhacke her. Arrakis hat kein Erz: Eisen kommt aus dem Wrack, von Karawanen und aus Kriegslagern."
+ ],
+ "c00/shade": [
+  "Raus aus der Sonne",
+  "Die Sonne tötet. Sammelt Sandstein und baut am Fels einen Unterschlupf: Der offene Sand gehört dem Wurm."
+ ],
+ "c00/wood": [
+  "Das erste Versteck",
+  "Stellt die erste Truhe des Teams auf. Hier ist eure Basis: Lagert Wasser, Eisen und Gewürz und baut darum herum."
+ ],
+ "c00s": "Der Eid",
+ "c00s/o_info": [
+  "Sechs Wege",
+  "Sechs Mächte kämpfen um Arrakis. Schwört EINER die Treue: Euer Eid öffnet ihre Geschichte und schließt die anderen. Fremen, Atreides, Harkonnen, Corrino, Schmuggler oder Bene Gesserit."
+ ],
+ "c00s/o_fremen": [
+  "Eid: Die Fremen",
+  "Das freie Volk der Wüste. Stilgar, Naib des Sietch Tabr, hütet das Geheimnis des Wassers und Shai-Huluds. Die Fremen erwarten den Lisan al-Gaib, den, der Arrakis verändern wird. Du beginnst als Freund des Sietch (+15)."
+ ],
+ "c00s/o_atreides": [
+  "Eid: Haus Atreides",
+  "Herzog Leto erhielt Arrakis vom Imperator: ein vergiftetes Geschenk. Haltet mit Thufir Hawat, Gurney Halleck und Duncan Idaho Arrakeen und gewinnt das Vertrauen der Fremen."
+ ],
+ "c00s/o_harkonnen": [
+  "Eid: Haus Harkonnen",
+  "Baron Vladimir Harkonnen will Arrakis und sein Spice um jeden Preis zurückerobern. Die Fremen werden dich hassen (-50): Ihre Karawanen kommen nicht mehr."
+ ],
+ "c00s/o_corrino": [
+  "Eid: Haus Corrino",
+  "Der Padischah-Imperator herrscht durch die Furcht vor seinen Sardaukar. Dient dem Goldenen Löwenthron und lasst das Gewürz fließen. Harkonnen sind Verbündete; Atreides, Fremen und Schmuggler sind Feinde."
+ ],
+ "c00s/o_smugglers": [
+  "Eid: Die Schmuggler",
+  "Wasserhändler und Gewürzläufer der Pole und Senken in der Linie von Esmar Tuek. Kein Banner, nur Gewinn und ein Kodex. Harkonnen und Imperator wollen eure Köpfe."
+ ],
+ "c00s/o_bene_gesserit": [
+  "Eid: Die Bene Gesserit",
+  "Die Schwesternschaft arbeitet seit Generationen an einer Blutlinie und hat Legenden beim Wüstenvolk gesät. Keine Feinde, kein offener Krieg: Geduld, Stimme und Gift."
+ ],
+ "c01": "Wasser ist Leben",
+ "c01/literjon": [
+  "Der Literjon",
+  "Jeder Tropfen zählt. Fülle deinen ersten Literjon."
+ ],
+ "c01/cactus": [
+  "Tau und Kakteen",
+  "Auf Arrakis gibt es kein offenes Wasser. Kakteen geben etwas zurück: Holt erste Ableger bei Karawanen oder in Lagern und zieht sie groß."
+ ],
+ "c01/windtrap": [
+  "Die Windfalle",
+  "Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."
+ ],
+ "c01/still": [
+  "Zurückgewonnenes Wasser",
+  "Jeder Tropfen, der einen Körper verlässt, kann zum Stamm zurückkehren. Haltet Flaschen für das zurückgewonnene Wasser bereit."
+ ],
+ "c01/suit": [
+  "Destillanzug",
+  "Der Anzug recycelt das Körperwasser. Rüste das ganze Team aus."
+ ],
+ "c02": "Das erste Lager",
+ "c02/alloy": [
+  "Andesitlegierung",
+  "Die ersten Maschinen des Lagers. Teilt die Arbeit auf: ein Bergmann, ein Baumeister."
+ ],
+ "c02/press": [
+  "Mechanische Presse",
+  "Das Fundament der gesamten Create-Industrie."
+ ],
+ "c02/pump": [
+  "Pumpe und Tank",
+  "Leite das Wasser von der Windfalle zu den Feldern."
+ ],
+ "c02/farm": [
+  "Sandfarm",
+  "Fruchtbarer Sand macht Ackerbau abseits der Oasen möglich."
+ ],
+ "c02/brass": [
+  "Messing",
+  "Schaltet fortgeschrittene Automatisierung frei."
+ ],
+ "c03": "Stahl und Plasstahl",
+ "c03/iron": [
+  "Gesammeltes Eisen",
+  "Unter dem Sand liegt kein Erz. Handelt mit Karawanen, überfallt Kriegslager und schlachtet das Wrack aus, bis ihr einen guten Eisenvorrat habt."
+ ],
+ "c03/plasteel": [
+  "Plasstahl",
+  "Das Metall des Imperiums. Raffiniert das Erz gemeinsam, es dauert eine Weile."
+ ],
+ "c03/armor": [
+  "Plasstahl-Rüstung",
+  "Für den Kämpfer des Teams."
+ ],
+ "c03/shield": [
+  "Holtzman-Schild",
+  "Hält schnelle Projektile auf, nicht die langsame Klinge. Und schalte es niemals in der Nähe eines Lasers ein."
+ ],
+ "c04": "Das Spice",
+ "c04/thumper": [
+  "Der Thumper",
+  "Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."
+ ],
+ "c04/spice": [
+  "Erste Ernte",
+  "Eine Spice-Eruption zieht stets den Wurm an. Ein Späher, einige Sammler, und weg, bevor er eintrifft."
+ ],
+ "c04/fuel": [
+  "Spice-Treibstoff",
+  "Spice treibt das gesamte Imperium an."
+ ],
+ "c04/teeth": [
+  "Wurmzähne",
+  "Der Beweis für Shai-Hulud. Karawanen führen manchmal Wurmzähne: Beobachtet ihr Angebot und kauft einen."
+ ],
+ "c04/hook": [
+  "Die Maker-Haken",
+  "Die höchste Prüfung der Fremen: den Wurm reiten."
+ ],
+ "c045": "Der Tribut des Imperators",
+ "c045/decree": [
+  "Das imperiale Dekret",
+  "Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Vergehen drei Tage ohne Tribut, landen die Sardaukar. Liefere ihn an die Raumgilde: Im Gegenzug verkauft sie ihre Baupläne. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."
+ ],
+ "c045/s_orni": [
+  "Bauplan: Ornithopter",
+  "Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht."
+ ],
+ "c045/s_harv": [
+  "Bauplan: Erntemaschine",
+  "Schaltet das Schneidrad und das Bohrlager frei (Deployer an einem Bohrer oder einem mechanischen Lager)."
+ ],
+ "c045/s_carry": [
+  "Bauplan: Carryall",
+  "Schaltet den verstellbaren Brenner und die Winde frei (Deployer an einem Blaze-Brenner oder einer Seilrolle)."
+ ],
+ "c045/quota1": [
+  "Die Gunst des Imperators",
+  "Die Baupläne sind gekauft: Die Gilde vertraut dir. Du brauchst nun die Erntemaschine, um die Quoten zu halten."
+ ],
+ "c05": "Maschinen von Dune",
+ "c05/orni": [
+  "Ornithopter",
+  "Baue das Ornithopter mit Create Aeronautics zusammen (Bauplan im Teambuch). Ein Pilot, ein Passagier."
+ ],
+ "c05/harv": [
+  "Erntemaschine",
+  "Die Erntemaschine sammelt Spice-Sand auf ihren Ketten. Ein großes Teamprojekt."
+ ],
+ "c05/carry": [
+  "Der Carryall",
+  "Wenn der Wurm kommt, hebt der Carryall die Erntemaschine an. Dafür braucht es zwei Spieler: einen beim Ernten, einen am Himmel."
+ ],
+ "c06": "Jenseits von Arrakis",
+ "c06/quota2": [
+  "Der große Konvoi",
+  "Eine Quote, würdig eines Großen Hauses: Erntemaschine, Carryall und das ganze Team draußen im Sand."
+ ],
+ "c06/s_guild": [
+  "Bauplan: Gildenlizenz",
+  "Die Gilde öffnet ihre Routen: Der interstellare Export ist freigeschaltet. Der Bauplan erlaubt dir den Bau des Raketentriebwerks (Deployer an einem Triebwerksrahmen)."
+ ],
+ "c06/export": [
+  "Interstellarer Export",
+  "Wiederholbarer Auftrag: Jede Spice-Fracht, die den Planeten verlässt, bringt Materialien vom Imperium."
+ ],
+ "c06/rocket": [
+  "Der lange Transport",
+  "Schließe dich den anderen Welten des Imperiums an."
+ ],
+ "cf_fremen": "Fremen: Der Weg der Wüste",
+ "cf_fremen/tabr": [
+  "Sietch Tabr",
+  "Stilgar beobachtet dich. Bei den Fremen gehört das Wasser eines Mannes dem Stamm. Bring Wasser zum Sietch."
+ ],
+ "cf_fremen/rings": [
+  "Wasserringe",
+  "Das Wasser der Toten wird zu Ringen, die die Fremen als Reichtum tragen. Schmiede deinen ersten Ring."
+ ],
+ "cf_fremen/krys": [
+  "Das Crysmesser",
+  "Die heilige Klinge, aus einem Zahn Shai-Huluds geschnitzt. Ist eine Fremenklinge entblößt, muss sie Leben kosten, bevor sie zurückkehrt."
+ ],
+ "cf_fremen/raid": [
+  "Überfall auf die Harkonnen",
+  "Die Harkonnen jagen die Fremen wie Wild. Findet ihr Kriegslager und schlagt nachts gegen ihre Soldaten."
+ ],
+ "cf_fremen/ride": [
+  "Shai-Hulud reiten",
+  "Die Prüfung, die aus einem Jungen einen Mann macht: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite. Hake dies ab, wenn das ganze Team geritten ist."
+ ],
+ "cf_fremen/sardaukar": [
+  "Der Schrecken des Imperators",
+  "Sardaukar tragen keine Farben, wenn sie für den Baron kämpfen. Findet ein Corrino-Lager und fällt die Wache samt Befehlshaber."
+ ],
+ "cf_fremen/kynes": [
+  "Kynes' Traum",
+  "Liet-Kynes, der Planetologe, träumte von einem grünen Arrakis: Windfallen, bepflanzte Dünen, in den Sietch-Becken verborgenes Wasser."
+ ],
+ "cf_fremen/muaddib": [
+  "Usul, Muad'Dib",
+  "Das Wasser des Lebens, von einer Ehrwürdigen Mutter verwandeltes Spice-Gift, öffnet das Tor zur Präszienz. Der Stamm gibt dir deinen geheimen Namen."
+ ],
+ "cf_fremen/contract": [
+  "Auftrag: Wasser für den Sietch",
+  "Wiederholbar. Liefert acht Literjons an den Sietch für Solari und Ansehen."
+ ],
+ "cf_atreides": "Atreides: Das vergiftete Lehen",
+ "cf_atreides/arrakeen": [
+  "Arrakeen",
+  "Herzog Leto bezieht die Residenz von Arrakeen. Jeder weiß, dass es eine Falle ist: Zieht die Mauern trotzdem hoch."
+ ],
+ "cf_atreides/gurney": [
+  "Gurney Hallecks Lektionen",
+  "Gurney singt schlecht vom Krieg und lehrt ihn gut: Der Schild wehrt den raschen Stoß ab, also muss eure Klinge geduldig ankommen. Bringt Schild und Schwert."
+ ],
+ "cf_atreides/hawat": [
+  "Thufir Hawat, Mentat",
+  "Der Meister der Assassinen errechnet feindliche Augen rund um die Residenz. Bringt die Bogenschützen eines Harkonnen-Lagers zum Schweigen."
+ ],
+ "cf_atreides/duncan": [
+  "Duncan Idaho bei den Fremen",
+  "Der Herzog will ein Bündnis mit der Macht der Wüste. Duncan zieht in den Sietch: Bietet den Fremen Wasser an."
+ ],
+ "cf_atreides/yueh": [
+  "Yuehs Verrat",
+  "Die Hausschilde versagen von innen. Harkonnen-Soldaten und Sardaukar in fremden Farben fallen über Arrakeen her. Brecht beide."
+ ],
+ "cf_atreides/litany": [
+  "Die Lektionen der Lady Jessica",
+  "Jessica lehrt ihren Sohn, dass man Furcht betrachten, ertragen und ziehen lassen kann. Gebt ihm einen Ort zum Lernen."
+ ],
+ "cf_atreides/orni": [
+  "Flucht in die Wüste",
+  "Wie Paul und Jessica: Flieh per Ornithopter in die Tiefwüste und schließe dich den Fremen an."
+ ],
+ "cf_atreides/allies": [
+  "Die Macht der Wüste",
+  "Besucht als Freunde ein Fremen-Lager und teilt ein Mahl mit den Fedaykin. Hakt dies ab, sobald ihr bei ihnen wart."
+ ],
+ "cf_atreides/stronghold": [
+  "Gegenschlag gegen den Baron",
+  "Haus Atreides versteckt sich nicht ewig. Tötet den Hauptmann eines Harkonnen-Lagers."
+ ],
+ "cf_atreides/contract": [
+  "Auftrag: Gewürz für das Haus",
+  "Wiederholbar. Die Überlebenden brauchen Mittel: Liefert Gewürz für Solari."
+ ],
+ "cf_harkonnen": "Harkonnen: Die Faust des Barons",
+ "cf_harkonnen/carthag": [
+  "Carthag",
+  "Baron Vladimir Harkonnen hat Arrakis zurückerobert. Gründe Carthag: Eisen, Eisen und noch mehr Eisen."
+ ],
+ "cf_harkonnen/rabban": [
+  "Rabban, die Bestie",
+  "Glossu Rabban presst Arrakis für den Baron aus. Erpresse das Spice, alles davon."
+ ],
+ "cf_harkonnen/piter": [
+  "Piter de Vries",
+  "Der verdrehte Mentat des Barons will die Schmuggler loswerden, die an die Fremen verkaufen. Findet ihr Lager und streckt sie nieder."
+ ],
+ "cf_harkonnen/purge": [
+  "Die Säuberung der Wüste",
+  "Der Baron will stille Sietche und fragt nicht nach dem Wie. Jagt die Fedaykin in ihren Lagern."
+ ],
+ "cf_harkonnen/feyd": [
+  "Feyd-Rauthas Trophäe",
+  "Der Neffe des Barons will auf Giedi Prime einen Sieg vorzeigen. Fällt den Hauptmann eines Atreides-Lagers."
+ ],
+ "cf_harkonnen/harrow": [
+  "Kein Atreides bleibt",
+  "Einige Soldaten des Herzogs sind in den Sand entkommen. Stellt die Speerträger ihrer Lager."
+ ],
+ "cf_harkonnen/harv": [
+  "Die Erntemaschinen des Barons",
+  "Ertrag über alles: Die Erntemaschine steht nie still, selbst wenn der Wurm kommt."
+ ],
+ "cf_harkonnen/giedi": [
+  "Giedi Prime",
+  "Sende den Tribut zur schwarzen Welt der Harkonnen. Der Baron belohnt, wer liefert."
+ ],
+ "cf_harkonnen/contract": [
+  "Auftrag: Der Anteil des Barons",
+  "Wiederholbar. Liefert Gewürz und werdet in Solari bezahlt, nachdem der Baron sich bedient hat."
+ ],
+ "cf_corrino": "Corrino: Die Hand des Imperators",
+ "cf_corrino/salusa": [
+  "Geschmiedet auf Salusa",
+  "Die Gefängniswelt formt die Sardaukar. Nehmt die Klinge der Soldaten des Imperators."
+ ],
+ "cf_corrino/drill": [
+  "Rüstung der Legion",
+  "Ein Sardaukar wird nie unvorbereitet gesehen. Legt eurem Vorkämpfer einen Plaststahlharnisch an."
+ ],
+ "cf_corrino/ledger": [
+  "Der Anteil des Imperators",
+  "Der Thron wird in Gewürz bezahlt. Schickt den Tribut und haltet die Bücher sauber."
+ ],
+ "cf_corrino/mercy": [
+  "Stille Gnade",
+  "Der Weg von Prinzessin Irulan: Gebt dem Wüstenvolk Wasser und schreibt auf, was ihr lernt. Wählt diesen Weg oder den anderen."
+ ],
+ "cf_corrino/iron": [
+  "Der eiserne Befehl",
+  "Shaddams Weg: Brecht die Fedaykin, bevor sie ihre Stärke erkennen. Wählt diesen Weg oder den anderen."
+ ],
+ "cf_corrino/desert": [
+  "Das Problem Atreides",
+  "Die Getreuen des Herzogs halten noch Lager in der Wüste. Vernichtet Wache und Hauptmann."
+ ],
+ "cf_corrino/throne": [
+  "Der Goldene Löwenthron",
+  "Liefert einen Schatz an Gewürz. Wer das Gewürz hält, findet selbst beim Imperator Gehör."
+ ],
+ "cf_corrino/contract": [
+  "Auftrag: Kaiserliche Abgabe",
+  "Wiederholbar. Gewürz für den Thron, Solari für euch."
+ ],
+ "cf_smugglers": "Schmuggler: Wasser und Schweigen",
+ "cf_smugglers/tuek": [
+  "Tueks Bedingungen",
+  "Esmar Tuek verkauft Wasser und Verschwiegenheit. Legt ein eigenes Versteck an: Fässer, außer Sicht."
+ ],
+ "cf_smugglers/run": [
+  "Die erste Fahrt",
+  "Bringt eine Ladung Gewürz an der kaiserlichen Zählung vorbei und lasst euch bezahlen."
+ ],
+ "cf_smugglers/water": [
+  "Der Wasserhändler",
+  "Ein Schmuggler ohne Wasser stirbt reich. Legt Vorräte für die Mannschaft an."
+ ],
+ "cf_smugglers/blade": [
+  "Niemals unbewaffnet",
+  "Eine Klinge für den Nahkampf und eine Maulapistole für den Rest. Geschäfte gehen schief."
+ ],
+ "cf_smugglers/raid": [
+  "Faule Schulden",
+  "Die Harkonnen haben eine Ladung von Staban Tueks Bande beschlagnahmt. Geht in ihr Lager und treibt sie ein."
+ ],
+ "cf_smugglers/fremen": [
+  "Der Handel mit dem Sietch",
+  "Einigt euch mit den Fremen: Wasserringe als Pfand, und sie lassen euch ihren Sand durchqueren. Wählt diesen Weg oder den anderen."
+ ],
+ "cf_smugglers/guild": [
+  "Bestechung der Gilde",
+  "Einigt euch mit der Gilde: Zahlt in Gewürz, und kein Satellit sieht euch je. Wählt diesen Weg oder den anderen."
+ ],
+ "cf_smugglers/hoard": [
+  "Der verborgene Schatz",
+  "Zeigt den Kapitänen eine volle Börse. Sie folgen nur dem, der zahlen kann."
+ ],
+ "cf_smugglers/contract": [
+  "Auftrag: Nachtfahrt",
+  "Wiederholbar. Gewürz raus, Solari rein, keine Fragen."
+ ],
+ "cf_bene_gesserit": "Bene Gesserit: Der lange Plan",
+ "cf_bene_gesserit/chapter": [
+  "Das Ordenshaus",
+  "Eine Ehrwürdige Mutter empfängt euch. Hakt dies ab, sobald sich das Team in Ruhe zum Auftrag versammelt hat."
+ ],
+ "cf_bene_gesserit/litany": [
+  "Gedächtnis der Schwestern",
+  "Die Schwesternschaft vergisst nichts. Richtet ein kleines Archiv mit Lesepult und Regalen ein."
+ ],
+ "cf_bene_gesserit/weirding": [
+  "Die sonderbare Kampfweise",
+  "Erst Körperbeherrschung, dann Klingenkunst. Tragt die Klinge trotzdem."
+ ],
+ "cf_bene_gesserit/protectiva": [
+  "Die Missionaria Protectiva",
+  "Alte, sorgsam gesäte Legenden öffnen die Türen der Sietche. Entzündet die Lampen der Prophezeiung."
+ ],
+ "cf_bene_gesserit/gom": [
+  "Die Prüfung",
+  "Eine Nadel am Hals und die Hand in der Kiste: Seid ihr Mensch? Haltet die Giftnadel ohne zu zucken."
+ ],
+ "cf_bene_gesserit/loyalty": [
+  "Das Interesse der Schwesternschaft",
+  "Der Orden geht vor: Sichert den Müttern Gewürz. Wählt diesen Weg oder den anderen."
+ ],
+ "cf_bene_gesserit/heart": [
+  "Jessicas Wahl",
+  "Liebe gegen den Zuchtplan: Steht zum Wüstenvolk und gebt ihm Wasser. Wählt diesen Weg oder den anderen."
+ ],
+ "cf_bene_gesserit/agony": [
+  "Die Gewürzagonie",
+  "Wandelt das Gift in euch und weckt die Erinnerungen derer vor euch. Bringt eine große Menge Gewürz."
+ ],
+ "cf_bene_gesserit/contract": [
+  "Auftrag: Botengang für die Mutter",
+  "Wiederholbar. Ein kleines Maß Gewürz, still geliefert, in Solari bezahlt."
+ ],
+ "c07": "Geheimnisse der tiefen Wüste",
+ "c07/d_eye": [
+  "Die weißen Bänder",
+  "Unter dem Sand liegen blasse Kalzitadern, der Grund längst verschwundener Meere. Grabt etwas davon aus. Dieses Kapitel ist freiwillig."
+ ],
+ "c07/d_brush": [
+  "Verborgenes Wasser",
+  "Tief unten überdauert altes Eis. Kynes hätte alles dafür gegeben: Bringt etwas herauf."
+ ],
+ "c07/d_neck": [
+  "Gewürztrance",
+  "Tragt eine große Menge Gewürz zusammen und atmet es als Team gemeinsam ein."
+ ],
+ "c07/d_boss": [
+  "Eine Nacht im Freien",
+  "Verbringt eine ganze Nacht gemeinsam in der tiefen Wüste, ohne Mauern. Hakt dies im Morgengrauen ab, falls alle noch leben."
+ ],
+ "c07/d_relic": [
+  "Die Toten sind Wasser",
+  "Acht Wasserringe: Jeder erinnert an jemanden. Die Wüste gibt nichts zurück, also zählt der Stamm mit."
+ ],
+ "c08": "Kriegslager",
+ "c08/scout": [
+  "Aufklärung",
+  "Jede Macht hat ihr Lager mit eigenen Farben und Wachen. Nehmt ein Fernrohr mit und achtet auf den Chat: Lager werden gemeldet, wenn ihr euch nähert."
+ ],
+ "c08/clear": [
+  "Ein Lager brechen",
+  "Wählt ein feindliches Lager, besiegt Wache und Hauptmann und plündert es. Hakt dies ab, wenn ein Lager gefallen ist."
+ ],
+ "c08/envoys": [
+  "Freunde in der Wüste",
+  "Besucht das Lager eines Verbündeten: Der Hauptmann teilt Wasser und Rationen. Hakt dies nach dem Besuch ab."
+ ],
+ "c09": "Andere Welten",
+ "c09/depart": [
+  "Packen für die Sterne",
+  "Wasser und ein Kompass: Niemand reist unvorbereitet. Die Gilde befördert, wer ihre Lizenz hat."
+ ],
+ "c09/caladan": [
+  "Caladan",
+  "Regen, Meer und grüne Klippen: die Heimat, die die Atreides verließen. Setzt einen Fuß darauf."
+ ],
+ "c09/giedi": [
+  "Giedi Prime",
+  "Schwarzer Himmel und Rauch: die Welt der Harkonnen. Setzt einen Fuß darauf."
+ ],
+ "c09/home": [
+  "Rückkehr nach Dune",
+  "Kommt heim und füllt die Lager. Arrakis ist die einzige Welt, die dem Imperium zählt."
+ ],
+ "c10": "Das Urteil der Wüste",
+ "c10/gather": [
+  "Der Rat",
+  "Die Geschichte eurer Fraktion ist erzählt. Versammelt das ganze Team in der Basis und hakt dies gemeinsam ab."
+ ],
+ "c10/chronicle": [
+  "Wer das Gewürz beherrscht",
+  "Die letzte Lieferung: ein Berg Gewürz von allen Welten, die ihr betreten habt. Arrakis wird sich eure Namen merken."
+ ]
+}
