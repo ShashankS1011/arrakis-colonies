@@ -105,6 +105,22 @@ file = "config/ftbquests/quests/lang/zh_cn.snbt"
 hash = "62223b65ce2cad82e14ac690fa5ad9f89349e6a76c7b04f02958656e53e40ff3"
 
 [[files]]
+file = "config/legendarysurvivaloverhaul-common.toml"
+hash = "e949d353c84f525f774916090b93c84185eb89ede3381b0e22bd8f6c41f5f998"
+
+[[files]]
+file = "config/minecolonies-common.toml"
+hash = "552997c64c67252063c3ea798abb4441946aa7dc16e69b09cc9357704ce6f70c"
+
+[[files]]
+file = "config/minecolonies-server.toml"
+hash = "0e2afdd03aa06517e41642cb30093ba8992d60a96974a61f31b5afca503f7a08"
+
+[[files]]
+file = "config/sandwormmod-common.toml"
+hash = "9763dbee8649f4e8129aebe0247821eec2366dd1a7405e053c85cc492dc15d33"
+
+[[files]]
 file = "kubejs/README.txt"
 hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
 
