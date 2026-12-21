@@ -1,0 +1,4 @@
+
+# Files served to players: packwiz hashes their bytes, so no CRLF conversion
+pack/** text=auto eol=lf
+server/kubejs/** text=auto eol=lf

@@ -78,3 +78,6 @@ tmp/
 server/config/dune_voix/model/
 server/config/resourceful-config-web.json
 .env
+
+# Holds an auth token
+**/kubejs/config/web_server.json

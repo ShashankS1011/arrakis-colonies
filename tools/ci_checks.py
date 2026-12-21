@@ -4,10 +4,12 @@
 Usage:  python tools/ci_checks.py [base-ref]     (default: origin/main)
 The base ref limits the commit checks to the commits of the branch.
 """
+import hashlib
 import json
 import os
 import subprocess
 import sys
+import tomllib
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 # Built from two parts so that this file does not match its own check.
@@ -42,6 +44,25 @@ def check_web_server():
             for p in tracked('*web_server.json')]
 
 
+def sha256(path):
+    with open(os.path.join(ROOT, 'pack', path), 'rb') as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def check_pack_index():
+    """A stale index.toml makes the installation fail on the player's side."""
+    def load(name):
+        with open(os.path.join(ROOT, 'pack', name), 'rb') as f:
+            return tomllib.load(f)
+
+    errors = ['pack/%s does not match index.toml, run "packwiz refresh"' % entry['file']
+              for entry in load('index.toml')['files']
+              if sha256(entry['file']) != entry['hash']]
+    if sha256('index.toml') != load('pack.toml')['index']['hash']:
+        errors.append('pack/pack.toml does not match index.toml, run "packwiz refresh"')
+    return errors
+
+
 def check_commits(base):
     errors = []
     added = [line for line in git('diff', base + '...HEAD').splitlines()
@@ -68,7 +89,9 @@ def main():
     errors = []
     errors += run(sys.executable, 'tools/i18n_check.py')
     errors += run('node', 'tools/test_bug_report.js')
+    errors += run(sys.executable, 'tools/sync_pack_kubejs.py', '--check')
     errors += check_json()
+    errors += check_pack_index()
     errors += check_web_server()
     errors += check_commits(base)
     for error in errors:
