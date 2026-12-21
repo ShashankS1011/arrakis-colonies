@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#neoforge:dune_land",
+  "features": [
+    "minecraft:ore_gravel",
+    "minecraft:ore_dirt"
+  ],
+  "step": "underground_ores"
+}

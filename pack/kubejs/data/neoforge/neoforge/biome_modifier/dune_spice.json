@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#neoforge:dune_sand",
+  "features": "dunemm:arrakis_spice_sand_placed",
+  "step": "underground_ores"
+}

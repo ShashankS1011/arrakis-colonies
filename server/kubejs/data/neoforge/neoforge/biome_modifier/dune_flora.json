@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#neoforge:dune_sand",
+  "features": ["minecraft:patch_cactus_desert", "minecraft:patch_dead_bush_2"],
+  "step": "vegetal_decoration"
+}

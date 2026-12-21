@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#neoforge:dune_rock",
+  "features": "dunemm:mesquite_placed_key",
+  "step": "vegetal_decoration"
+}

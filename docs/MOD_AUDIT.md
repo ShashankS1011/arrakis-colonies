@@ -4,7 +4,7 @@
 
 Audit of the pack against `docs/VISION.md`: co-op, MineColonies, all Great Houses, one world per House, ship travel (Create Aeronautics), Dune in Minecraft rules.
 
-Date: 2026-12-21. Report only: no config, mod or script was changed.
+Date: 2026-12-21. The audit itself changed nothing; see "Applied" below.
 
 ## Method and limits
 
@@ -14,6 +14,25 @@ Date: 2026-12-21. Report only: no config, mod or script was changed.
 - Item-level lists (every JEI entry) were not enumerated for large mods (Create, MineColonies, Ad Astra, Cataclysm). Where an exact id or config key could not be confirmed, the text says **unverified**.
 - World-level settings (MineColonies raid options, game rules) live in the world `serverconfig` folder, which was not inspected: **unverified**.
 - Three Dune jars are installed locally and have no `.pw.toml`: `dunemm-1.1.0.jar`, `dune-pillards-1.0.0.jar`, `dune-guide-1.0.0.jar`. They are not in the pack index, so a fresh install from `pack/` would lack them.
+
+## Applied on 2026-12-21
+
+The sections after this one are the original audit; where they differ, this one is current. Not yet tested in game.
+
+| Point | Applied | Where |
+|---|---|---|
+| Ad Astra generic planets | Mod kept (rockets to the Dune worlds, quests); Overworld, Moon, Mars, Venus, Mercury and Glacio hidden from the planet screen; desh, ostrum and calorite have spice alloy recipes; players arriving on a closed planet are sent back to Arrakis | `config/ad_astra.jsonc`, `dune_immersion.js` |
+| `dunemm:arrakis`, Nether, End, Overworld | Portals cannot be built or lit; players found there are sent back to Arrakis | `dune_immersion.js` |
+| Cataclysm | Mod kept (the ancient desert quest needs it); only the cursed pyramid generates, in `dune:erg` and `dune:deep_desert`; no natural spawns; other recipes removed and items hidden | `kubejs/data`, `dune_immersion.js` |
+| Waystones, Balm, Diesel Generators, Stylecolonies | Removed | `pack/mods` |
+| Vanilla structures | Villages, outposts, mansions, ruined portals, trial chambers, mineshafts, strongholds, temples, ocean and Nether structures no longer generate; Ad Astra planet structures too | `kubejs/data` biome tags |
+| Vanilla events | No raids, wandering trader, patrols, phantoms or wardens | `dune_immersion.js` |
+| Mobs | Off-theme hostiles do not spawn; no water life on Arrakis; husks, pillagers and garrison troops added by biome modifiers | `dune_immersion.js`, `kubejs/data/neoforge` |
+| Resources | Zinc, gravel, dirt, spice sand, plasteel, mesquite, cactus and dead bushes on Arrakis; recipes for blocked vanilla resources (blaze, ender pearl, slime, gunpowder, string, quartz and more) | `kubejs/data/neoforge`, `dune_immersion.js` |
+| Sandworm | Natural worm sign in `dune:erg` and `dune:deep_desert` only; never in colonies, claimed chunks or near the crash site | `sandworm_mod` tag, `dune_immersion.js` |
+| JEI | Unused Cataclysm and Ad Astra planet items, the dunemm portal and dead spawn eggs hidden | `client_scripts/dune_immersion.js` |
+
+Still open: MineColonies raider and building styles, Easy NPC vanilla presets (operator menu only), custom biomes for the home worlds, packwiz entries for the local jars.
 
 ## What breaks the Dune atmosphere (summary of findings)
 

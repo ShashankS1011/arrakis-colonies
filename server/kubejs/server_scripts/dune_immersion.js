@@ -1,0 +1,119 @@
+// Immersion: keeps everything that does not belong on Arrakis out of the adventure
+// (generic dimensions, vanilla and modded off-theme mobs, events) and gives a Dune
+// source for every vanilla resource whose normal source is blocked.
+// World generation is handled by the datapack files in kubejs/data.
+
+// ---------- Vanilla events ----------
+ServerEvents.loaded(e => {
+  ;['disableRaids true', 'doTraderSpawning false', 'doPatrolSpawning false', 'doInsomnia false', 'doWardenSpawning false']
+    .forEach(rule => e.server.runCommandSilent('gamerule ' + rule))
+})
+
+// ---------- Off-theme mobs ----------
+// Only spawns made by the world itself are cancelled: commands, eggs, quest scripts and
+// structures (the Ancient Remnant pyramid) still work.
+// Kept hostiles: husk, pillager, vindicator, evoker, ravager (quest targets and garrisons).
+const IMM_WORLD_SPAWNS = ['NATURAL', 'CHUNK_GENERATION', 'SPAWNER', 'JOCKEY', 'REINFORCEMENT']
+const IMM_BANNED_MOBS = {}
+;['zombie', 'zombie_villager', 'drowned', 'skeleton', 'stray', 'bogged', 'wither_skeleton', 'creeper', 'spider', 'cave_spider',
+  'enderman', 'endermite', 'witch', 'slime', 'magma_cube', 'phantom', 'silverfish', 'warden', 'breeze', 'blaze', 'ghast',
+  'zombified_piglin', 'piglin', 'piglin_brute', 'hoglin', 'shulker', 'vex', 'guardian', 'elder_guardian']
+  .forEach(n => { IMM_BANNED_MOBS['minecraft:' + n] = true })
+// No water life on the desert planet (Caladan keeps its sea creatures)
+const IMM_WATER_MOBS = {}
+;['squid', 'glow_squid', 'cod', 'salmon', 'tropical_fish', 'pufferfish', 'dolphin', 'turtle', 'axolotl', 'frog', 'tadpole']
+  .forEach(n => { IMM_WATER_MOBS['minecraft:' + n] = true })
+
+EntityEvents.checkSpawn(e => {
+  if (IMM_WORLD_SPAWNS.indexOf(String(e.type)) < 0) return
+  const id = String(e.entity.type)
+  if (IMM_BANNED_MOBS[id] || id.indexOf('cataclysm:') === 0
+      || (IMM_WATER_MOBS[id] && String(e.level.dimension) === 'dune:arrakis')) e.cancel()
+})
+
+// ---------- Generic dimensions are closed ----------
+const IMM_CLOSED_DIMS = ['minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end', 'dunemm:arrakis',
+  'ad_astra:moon', 'ad_astra:mars', 'ad_astra:venus', 'ad_astra:mercury', 'ad_astra:glacio']
+
+// The dunemm portal leads to a second, competing Arrakis: it cannot be built.
+BlockEvents.placed('dunemm:plasteel_portal_block', e => {
+  if (e.player && !e.player.isCreative()) e.cancel()
+})
+// Nether portals cannot be lit, End portals cannot be completed
+BlockEvents.rightClicked('minecraft:obsidian', e => {
+  const item = String(e.item.id)
+  if (item === 'minecraft:flint_and_steel' || item === 'minecraft:fire_charge') e.cancel()
+})
+BlockEvents.rightClicked('minecraft:end_portal_frame', e => {
+  if (String(e.item.id) === 'minecraft:ender_eye') e.cancel()
+})
+
+// ---------- Shai-Hulud never enters a base ----------
+const IMM_SAFE_RADIUS = 64 // around the crash site, the common starting point
+const ImmColonies = Java.loadClass('com.minecolonies.api.colony.IColonyManager')
+const ImmClaims = Java.loadClass('dev.ftb.mods.ftbchunks.api.FTBChunksAPI')
+const ImmChunkPos = Java.loadClass('dev.ftb.mods.ftblibrary.math.ChunkDimPos')
+const ImmWormSign = Java.loadClass('net.jelly.sandworm_mod.capabilities.wormsign.ModAttachments')
+
+function immInBase(entity) {
+  if (Math.abs(entity.x) < IMM_SAFE_RADIUS && Math.abs(entity.z) < IMM_SAFE_RADIUS) return true
+  if (ImmColonies.getInstance().getColonyByPosFromWorld(entity.level, entity.blockPosition()) != null) return true
+  const claims = ImmClaims.api()
+  return claims.isManagerLoaded() && claims.getManager().getChunk(new ImmChunkPos(entity)) != null
+}
+
+// Worms summoned by the survival scripts (rhythm, drum sand) are cancelled inside a base
+EntityEvents.spawned('sandworm_mod:worm_chain', e => {
+  if (String(e.level.dimension) === 'dune:arrakis' && immInBase(e.entity)) e.cancel()
+})
+
+ServerEvents.tick(e => {
+  const t = e.server.tickCount
+  if (t % 20 !== 7) return
+  e.server.players.forEach(p => {
+    if (p.isCreative() || p.isSpectator()) return
+    const dim = String(p.level.dimension)
+    if (IMM_CLOSED_DIMS.indexOf(dim) >= 0) {
+      sendToArrakis(e.server, p) // dune_welcome.js
+      return
+    }
+    // The mod's own worm builds up "worm sign" while a player walks on sand: clear it in bases
+    if (dim === 'dune:arrakis' && immInBase(p)) p.getData(ImmWormSign.WORM_SIGN.get()).setWS(0)
+  })
+})
+
+// ---------- Recipes ----------
+ServerEvents.recipes(e => {
+  // Cataclysm only serves the ancient desert quest: keep what that quest needs
+  e.remove({ mod: 'cataclysm', not: [{ output: 'cataclysm:desert_eye' }, { output: 'cataclysm:ancient_metal_ingot' },
+    { output: 'cataclysm:ancient_metal_block' }, { output: 'cataclysm:ancient_metal_nugget' }] })
+
+  const make = (name, output, inputs) => e.shapeless(output, inputs).id('dune_immersion:' + name)
+  const smelt = (name, output, input) => e.smelting(output, input).id('dune_immersion:' + name)
+  const spice = 'dunemm:spice'
+
+  // Rocket metals: their moons are closed, the Guild alloys them with spice instead
+  make('desh_ingot', 'ad_astra:desh_ingot', ['2x minecraft:iron_ingot', 'minecraft:copper_ingot', spice])
+  make('ostrum_ingot', 'ad_astra:ostrum_ingot', ['ad_astra:desh_ingot', '2x ' + spice])
+  make('calorite_ingot', 'ad_astra:calorite_ingot', ['ad_astra:ostrum_ingot', 'minecraft:diamond', '2x ' + spice])
+
+  // Desert substitutes for blocked mobs, biomes and the Nether
+  make('gunpowder', '2x minecraft:gunpowder', [spice, '#minecraft:coals', '#minecraft:sand'])
+  make('string', '2x minecraft:string', ['2x minecraft:cactus'])
+  make('paper', '2x minecraft:paper', ['3x minecraft:cactus'])
+  make('dried_kelp', '3x minecraft:dried_kelp', ['minecraft:cactus', 'minecraft:dead_bush'])
+  make('bone', 'minecraft:bone', ['3x minecraft:rotten_flesh'])
+  make('dead_bush', 'minecraft:dead_bush', ['3x minecraft:stick'])
+  make('wheat_seeds', '2x minecraft:wheat_seeds', ['minecraft:dead_bush', spice])
+  make('ender_pearl', 'minecraft:ender_pearl', ['4x ' + spice, 'minecraft:gold_ingot'])
+  make('slime_ball', '2x minecraft:slime_ball', ['minecraft:cactus', 'minecraft:green_dye', spice])
+  make('blaze_burner', 'create:blaze_burner', ['create:empty_blaze_burner', '2x ' + spice, 'minecraft:coal_block'])
+  make('blaze_powder', '2x minecraft:blaze_powder', [spice, 'minecraft:redstone', 'minecraft:gunpowder'])
+  make('blaze_rod', 'minecraft:blaze_rod', ['3x minecraft:blaze_powder'])
+  make('glowstone_dust', '4x minecraft:glowstone_dust', ['minecraft:redstone', 'minecraft:gold_nugget', spice])
+  make('nether_wart', 'minecraft:nether_wart', [spice, '#minecraft:sand', 'minecraft:wheat_seeds'])
+  make('soul_sand', '4x minecraft:soul_sand', ['4x #minecraft:sand', spice])
+  make('clay_ball', '4x minecraft:clay_ball', ['2x #minecraft:sand', '2x minecraft:dirt', 'minecraft:water_bucket'])
+  smelt('quartz', 'minecraft:quartz', 'minecraft:diorite')
+  smelt('leather', 'minecraft:leather', 'minecraft:rotten_flesh')
+})
