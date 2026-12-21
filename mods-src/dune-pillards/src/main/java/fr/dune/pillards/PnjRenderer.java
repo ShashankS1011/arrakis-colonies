@@ -60,8 +60,8 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
             cle = "minecolonies:corrino/guardsardaukarmale1";
         } else {
             String m = nom.contains("fremen") ? "fremen" : nom.contains("atréide") ? "atreides"
-                : nom.contains("harkonnen") ? "harkonnen" : nom.contains("contreband") ? "contrebande"
-                : nom.contains("bene gesserit") || nom.contains("bene-gesserit") || nom.contains("benegesserit") ? "benegesserit" : null;
+                : nom.contains("harkonnen") ? "harkonnen" : nom.contains("contreband") || nom.contains("smuggler") ? "contrebande"
+                : nom.contains("bene gesserit") || nom.contains("bene-gesserit") || nom.contains("bene_gesserit") || nom.contains("benegesserit") ? "benegesserit" : null;   // texture folder of House bene_gesserit
             if (m == null) return null;
             boolean garde = m.equals("fremen") && t == EntityType.VILLAGER && h % 3 != 0;
             boolean rev = m.equals("benegesserit") && (nom.contains("rév") || nom.contains("rev") || nom.contains("mère") || nom.contains("mere"));

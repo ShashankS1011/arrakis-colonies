@@ -34,7 +34,7 @@ ServerEvents.commandRegistry(event => {
             .then(Commands.argument('angle', Arguments.INTEGER.create(event))
               .executes(ctx => {
                 let p = Arguments.BLOCK_POS.getResult(ctx, 'pos')
-                let maison = Arguments.STRING.getResult(ctx, 'maison')
+                let maison = duneMaison(Arguments.STRING.getResult(ctx, 'maison'))
                 let type = Arguments.STRING.getResult(ctx, 'type')
                 if (!DUNE_DRAPEAUX[maison] || ['mat', 'fanion', 'etendard'].indexOf(String(type)) < 0) {
                   ctx.source.sendFailure(Component.literal('mat|fanion|etendard, puis ' + Object.keys(DUNE_DRAPEAUX).join(', '))); return 0
@@ -74,7 +74,7 @@ function duneFonderColonie(ctx, pos, pack, nom) {
     hut.setStructurePack(Packs.getStructurePack(pack))
     let colonie = Manager.createColony(level, pos, joueur, nom, pack)
     colonie.getServerBuildingManager().addNewBuilding(hut, level)
-    let maison = String(pack).toLowerCase()
+    let maison = duneMaison(String(pack).toLowerCase())
     if (DUNE_DRAPEAUX[maison]) {
       duneDrapeau(ctx, pos, maison)
       duneHabiller(colonie, maison)
@@ -111,12 +111,18 @@ function duneReparerHutte(ctx, pos) {
 }
 
 // Flag of each House: the game's banner, entirely covered by the House cloth
-const DUNE_MAISONS = ['harkonnen', 'atreides', 'fremen', 'corrino', 'contrebande']
+const DUNE_MAISONS = ['harkonnen', 'atreides', 'fremen', 'corrino', 'contrebande', 'bene_gesserit']
+// Flags and items say 'contrebande' where oaths and armour say 'smugglers'; MineColonies texture and
+// name styles say 'benegesserit' where everything else says 'bene_gesserit'
+const DUNE_ALIAS = { smugglers: 'contrebande', benegesserit: 'bene_gesserit' }
+const DUNE_STYLE = { bene_gesserit: 'benegesserit' }
+function duneMaison(nom) { let m = String(nom); return DUNE_ALIAS[m] || m }
 const DUNE_DRAPEAUX = {}
 DUNE_MAISONS.forEach(m => { DUNE_DRAPEAUX[m] = [['dune:maison_' + m + '_toile', 'white']] })
 
 function duneDrapeau(ctx, pos, maison) {
   try {
+    maison = duneMaison(maison)
     let motifs = DUNE_DRAPEAUX[maison]
     if (!motifs) { ctx.source.sendFailure(Component.literal('Maisons : ' + Object.keys(DUNE_DRAPEAUX).join(', '))); return 0 }
     let colonie = Java.loadClass('com.minecolonies.api.colony.IColonyManager').getInstance().getColonyByPosFromWorld(ctx.source.level, pos)
@@ -134,8 +140,9 @@ function duneDrapeau(ctx, pos, maison) {
 
 // House outfit and names; renames the residents already there
 function duneHabiller(colonie, maison) {
-  colonie.setTextureStyle(maison)
-  colonie.setNameStyle(maison)
+  let style = DUNE_STYLE[duneMaison(maison)] || duneMaison(maison)
+  colonie.setTextureStyle(style)
+  colonie.setNameStyle(style)
   let n = 0
   let habille = c => { c.setGenderAndGenerateName(c.isFemale()); c.markDirty(0); n++
     c.getEntity().ifPresent(en => en.setCustomName(Component.literal(c.getName()))) }
@@ -168,7 +175,7 @@ function duneReprend(level, x, y, z) {
   for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 2; dy++) for (let dz = -1; dz <= 1; dz++) {
     let b = level.getBlock(x + dx, y + dy, z + dz), nom = String(b.id)
     if (nom != 'minecraft:white_banner' && nom != 'minecraft:white_wall_banner') continue
-    let m = /dune:maison_([a-z]+)_toile/.exec(String(b.entityData)), d = dx * dx + dy * dy + dz * dz
+    let m = /dune:maison_([a-z_]+?)_toile/.exec(String(b.entityData)), d = dx * dx + dy * dy + dz * dz
     if (m && d < dist) { dist = d; bloc = b; objet = 'dune:etendard_' + m[1] }
   }
   if (bloc) { bloc.set('minecraft:air'); return objet }
@@ -187,7 +194,7 @@ BlockEvents.rightClicked(event => {
     let objet = duneReprend(level, block.x, block.y, block.z)
     if (objet && !player.isCreative()) player.give(objet)
   } else {
-    let [type, maison] = id.substring(5).split('_')
+    let coupe = id.indexOf('_'), type = id.substring(5, coupe), maison = id.substring(coupe + 1)
     let b = block.offset(event.facing), face = String(event.facing)
     if (!b.blockState.canBeReplaced() || face == 'down') return
     if (type == 'etendard' && face != 'up') duneMur(level, maison, b.x, b.y, b.z, face)
@@ -214,9 +221,10 @@ ServerEvents.commandRegistry(event => {
 })
 
 // /dune_armer <x y z> <house>: feeds the colony's guards and gives a House blade to those without one
-const DUNE_LAME_GARDE = { harkonnen: 'lame_harkonnen', atreides: 'lame_atreides', fremen: 'lame_crys', corrino: 'lame_sardaukar', contrebande: 'lame_contrebande' }
+const DUNE_LAME_GARDE = { harkonnen: 'lame_harkonnen', atreides: 'lame_atreides', fremen: 'lame_crys', corrino: 'lame_sardaukar', contrebande: 'lame_contrebande', bene_gesserit: 'lame_gom_jabbar' }
 function duneArmer(ctx, pos, maison) {
   try {
+    maison = duneMaison(maison)
     if (!DUNE_LAME_GARDE[maison]) { ctx.source.sendFailure(Component.literal('Maisons : ' + Object.keys(DUNE_LAME_GARDE).join(', '))); return 0 }
     let colonie = Java.loadClass('com.minecolonies.api.colony.IColonyManager').getInstance().getColonyByPosFromWorld(ctx.source.level, pos)
     if (colonie == null) { ctx.source.sendFailure(Component.literal('Pas de colonie ici')); return 0 }
