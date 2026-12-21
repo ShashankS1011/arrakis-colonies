@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dune:erg",
+      "required": false
+    },
+    {
+      "id": "dune:deep_desert",
+      "required": false
+    }
+  ]
+}

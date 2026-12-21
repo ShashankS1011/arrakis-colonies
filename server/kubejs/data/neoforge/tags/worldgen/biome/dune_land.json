@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dune:deep_desert",
+      "required": false
+    },
+    {
+      "id": "dune:erg",
+      "required": false
+    },
+    {
+      "id": "dune:salt_flats",
+      "required": false
+    },
+    {
+      "id": "dune:shield_wall",
+      "required": false
+    },
+    {
+      "id": "dune:polar_cap",
+      "required": false
+    }
+  ]
+}
