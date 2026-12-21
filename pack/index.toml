@@ -11873,6 +11873,18 @@ file = "kubejs/startup_scripts/main.js"
 hash = "5c4659e7bb368960801ccfce24ac3493fa14aae88a7e17b2a9cdfe1931985ffe"
 
 [[files]]
+file = "licenses/GPL-3.0.txt"
+hash = "e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052"
+
+[[files]]
+file = "licenses/LGPL-3.0.txt"
+hash = "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+
+[[files]]
+file = "licenses/THIRD-PARTY.txt"
+hash = "057b5ddb0bdabc2a4b1222ac417435a2dfdef7f08aa581ec359a4466037f1f39"
+
+[[files]]
 file = "mods/aaa-particles.pw.toml"
 hash = "e7d1652aa907df392b1eec9d443c50d9202018a6f63b3476fa020f2b21c8f88d"
 metafile = true
