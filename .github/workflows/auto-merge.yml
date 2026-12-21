@@ -1,0 +1,127 @@
+# Fast-forwards main to the head of a pull request opened by the owner from a branch of this
+# repository, once tools/ci_checks.py passes. Merge commits and the merge button are not used.
+# Label a pull request "do-not-merge", or keep it as a draft, to hold it.
+name: Auto merge
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+env:
+  PR: ${{ github.event.pull_request.number }}
+  HEAD_REF: ${{ github.event.pull_request.head.ref }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
+jobs:
+  check:
+    # Runs the code of the branch, with a read-only token.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'benjibossk' &&
+      !github.event.pull_request.draft &&
+      !contains(github.event.pull_request.labels.*.name, 'do-not-merge')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      result: ${{ steps.rebase.outputs.result }}
+      sha: ${{ steps.rebase.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Rebase on main if it moved
+        id: rebase
+        run: |
+          git config user.name benjibossk
+          git config user.email 27146048+benjibossk@users.noreply.github.com
+          result=ok
+          if ! git merge-base --is-ancestor origin/main HEAD && ! git rebase origin/main; then
+            git rebase --abort
+            result=conflict
+          elif ! git diff --quiet origin/main HEAD -- .github/workflows; then
+            result=workflow
+          fi
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Checks
+        if: steps.rebase.outputs.result != 'conflict'
+        run: python3 tools/ci_checks.py origin/main
+
+      - name: Pack the commits to merge
+        if: steps.rebase.outputs.result == 'ok'
+        run: git bundle create merge.bundle origin/main..HEAD
+
+      - uses: actions/upload-artifact@v4
+        if: steps.rebase.outputs.result == 'ok'
+        with:
+          name: merge-bundle
+          path: merge.bundle
+          retention-days: 1
+
+  merge:
+    # Holds the write token and runs no code from the branch.
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RESULT: ${{ needs.check.outputs.result }}
+      SHA: ${{ needs.check.outputs.sha }}
+    steps:
+      - name: Explain why the pull request stays open
+        if: needs.check.outputs.result != 'ok'
+        run: |
+          if [ "$RESULT" = conflict ]; then
+            gh pr comment "$PR" --body "Not merged: this branch conflicts with main. Rebase it and push again."
+          else
+            gh pr comment "$PR" --body "Not merged: this pull request changes .github/workflows, which the workflow token cannot push. Fast-forward main by hand."
+          fi
+
+      - uses: actions/checkout@v4
+        if: needs.check.outputs.result == 'ok'
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        if: needs.check.outputs.result == 'ok'
+        with:
+          name: merge-bundle
+          path: ${{ runner.temp }}
+
+      - name: Fast-forward main and delete the branch
+        if: needs.check.outputs.result == 'ok'
+        run: |
+          state=$(gh pr view "$PR" --json state,isDraft,baseRefName,headRefOid,labels \
+            --jq '[.state, .isDraft, .baseRefName, .headRefOid, ([.labels[].name] | index("do-not-merge") != null)] | join(" ")')
+          if [ "$state" != "OPEN false main $HEAD_SHA false" ]; then
+            echo "The pull request changed since the checks started, nothing merged."
+            exit 0
+          fi
+          git fetch "$RUNNER_TEMP/merge.bundle" HEAD
+          git fetch origin main
+          if ! git merge-base --is-ancestor origin/main "$SHA"; then
+            gh pr comment "$PR" --body "Not merged: main moved while the checks ran. Re-run this workflow."
+            exit 1
+          fi
+          if [ "$SHA" != "$HEAD_SHA" ]; then
+            git push --force-with-lease="refs/heads/$HEAD_REF:$HEAD_SHA" origin "$SHA:refs/heads/$HEAD_REF"
+          fi
+          git push origin "$SHA:refs/heads/main"
+          git push --force-with-lease="refs/heads/$HEAD_REF:$SHA" origin ":refs/heads/$HEAD_REF"

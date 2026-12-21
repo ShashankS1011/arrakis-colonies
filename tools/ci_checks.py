@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Cheap checks run before a branch is merged into main.
+
+Usage:  python tools/ci_checks.py [base-ref]     (default: origin/main)
+The base ref limits the commit checks to the commits of the branch.
+"""
+import json
+import os
+import subprocess
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+# Built from two parts so that this file does not match its own check.
+SESSION_LINK = 'claude.ai/code/' + 'session'
+ALLOWED_EMAILS = ('noreply@github.com', 'noreply@anthropic.com')
+
+
+def git(*args):
+    return subprocess.run(['git', *args], cwd=ROOT, check=True, capture_output=True,
+                          text=True, encoding='utf-8', errors='replace').stdout
+
+
+def tracked(pattern):
+    return [p for p in git('ls-files', '-z', pattern).split('\0') if p]
+
+
+def check_json():
+    errors = []
+    for path in tracked('*.json'):
+        if '/config/' in path:
+            continue  # mod configuration files may be JSON5
+        try:
+            with open(os.path.join(ROOT, path), encoding='utf-8-sig') as f:
+                json.load(f)
+        except ValueError as e:
+            errors.append('%s: %s' % (path, e))
+    return errors
+
+
+def check_web_server():
+    return ['%s must not be committed (it holds an auth token)' % p
+            for p in tracked('*web_server.json')]
+
+
+def check_commits(base):
+    errors = []
+    added = [line for line in git('diff', base + '...HEAD').splitlines()
+             if line.startswith('+')]
+    if any(SESSION_LINK in line for line in added):
+        errors.append('the diff adds a Claude session link')
+    for sha in git('rev-list', base + '..HEAD').split():
+        author, committer, message = git('show', '-s', '--format=%ae%x00%ce%x00%B', sha).split('\0', 2)
+        if SESSION_LINK in message or 'Claude-Session:' in message:
+            errors.append('%s: Claude session link in the commit message' % sha[:8])
+        for email in (author, committer):
+            if not (email.endswith('@users.noreply.github.com') or email in ALLOWED_EMAILS):
+                errors.append('%s: author or committer is not a noreply address' % sha[:8])
+    return errors
+
+
+def run(*command):
+    result = subprocess.run(command, cwd=ROOT)
+    return [] if result.returncode == 0 else ['%s failed' % ' '.join(command[1:])]
+
+
+def main():
+    base = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
+    errors = []
+    errors += run(sys.executable, 'tools/i18n_check.py')
+    errors += run('node', 'tools/test_bug_report.js')
+    errors += check_json()
+    errors += check_web_server()
+    errors += check_commits(base)
+    for error in errors:
+        print('FAIL: ' + error)
+    print('%d problem(s)' % len(errors))
+    return 1 if errors else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -16,7 +16,7 @@ Thank you for looking. This is a small, unpaid fan project with no budget. We ar
 2. Create a branch named after the subject (`building-atreides-house-1`, `fix-banner-angle`).
 3. Commit small, readable changes.
 4. Open a pull request: what, why, how tested, whether an AI helped.
-5. Nothing is merged without a review.
+5. Nothing from a fork is merged without a review. The maintainer's own branches merge automatically once the checks pass (`.github/workflows/auto-merge.yml`); a draft or the `do-not-merge` label holds one. Run the checks locally with `python tools/ci_checks.py`.
 
 ## Rules about content
 
