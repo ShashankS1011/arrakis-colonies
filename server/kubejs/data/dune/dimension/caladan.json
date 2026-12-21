@@ -1,0 +1,72 @@
+{
+ "type": "dune:caladan",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "dune:caladan",
+  "biome_source": {
+   "type": "minecraft:multi_noise",
+   "biomes": [
+    {
+     "biome": "dune:caladan_deep_ocean",
+     "parameters": {
+      "temperature": 0,
+      "humidity": 0.5,
+      "continentalness": -0.8,
+      "erosion": 0,
+      "weirdness": 0,
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:caladan_ocean",
+     "parameters": {
+      "temperature": 0,
+      "humidity": 0.5,
+      "continentalness": -0.3,
+      "erosion": 0,
+      "weirdness": 0,
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:caladan_coast",
+     "parameters": {
+      "temperature": 0,
+      "humidity": 0.5,
+      "continentalness": 0.05,
+      "erosion": 0,
+      "weirdness": 0,
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:caladan_forest",
+     "parameters": {
+      "temperature": -0.2,
+      "humidity": 0.6,
+      "continentalness": 0.5,
+      "erosion": 0,
+      "weirdness": 0,
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:caladan_highlands",
+     "parameters": {
+      "temperature": -0.3,
+      "humidity": 0,
+      "continentalness": 0.8,
+      "erosion": 0,
+      "weirdness": 0,
+      "depth": 0,
+      "offset": 0
+     }
+    }
+   ]
+  }
+ }
+}
