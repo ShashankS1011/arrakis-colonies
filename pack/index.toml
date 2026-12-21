@@ -12858,7 +12858,7 @@ hash = "3614a5f08289702c8c3628736c1af9ec7918cb457343488ec07ed43ed81f0c07"
 
 [[files]]
 file = "kubejs/server_scripts/dune_camps.js"
-hash = "1058d78605d8cc8c2700646ed22e6cf0cfbdc16c6554254bafaeb1d7431da153"
+hash = "34bdb81ecba8f81e3d24f3c5d64b9dd381a299de144a911943ca73a0b8af4aff"
 
 [[files]]
 file = "kubejs/server_scripts/dune_colonies.js"
@@ -12918,7 +12918,7 @@ hash = "03ac3d21b75619f789081f00c74ea5b64bf26d5b60027bda4cc796759f7b39c3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_welcome.js"
-hash = "c84560b6147c5c5423c50b389a1c3421a7c084cdb3b138c0dc66bcff35f60dfc"
+hash = "b137c07ed171cabc2160c0a793487a860ef0c936e02dedafe8f70c4489d14ba8"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"

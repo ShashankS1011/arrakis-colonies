@@ -14,10 +14,10 @@ function crashSite(server) {
   if (d.getBoolean('dune_crash_done')) return d.getInt('dune_crash_y')
   const lvl = server.getLevel('dune:arrakis')
   const o = duneOrigin(server), ox = o.x, oz = o.z
-  const zone = `${ox - 16} ${oz - 16} ${ox + 31} ${oz + 16}`
+  const zone = `${ox - 32} ${oz - 16} ${ox + 31} ${oz + 16}`
   server.runCommandSilent('execute in dune:arrakis run forceload add ' + zone)
   var cx, cz
-  for (cx = (ox >> 4) - 1; cx <= (ox >> 4) + 1; cx++) for (cz = (oz >> 4) - 1; cz <= (oz >> 4) + 1; cz++) lvl.getChunk(cx, cz)
+  for (cx = (ox >> 4) - 2; cx <= (ox >> 4) + 1; cx++) for (cz = (oz >> 4) - 1; cz <= (oz >> 4) + 1; cz++) lvl.getChunk(cx, cz)
   const y = lvl.getHeight(Heightmap.WORLD_SURFACE, ox, oz)
   const run = c => server.runCommandSilent('execute in dune:arrakis run ' + c)
   // crater and debris trail

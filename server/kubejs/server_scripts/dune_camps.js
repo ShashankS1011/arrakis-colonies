@@ -91,7 +91,7 @@ const finirCamp = (s, id) => {
   setCamps(s, getCamps(s).filter(c => c.id != id))
 }
 // Game time survives restarts (tickCount does not)
-const campNow = s => Number(s.overworld().getGameTime())
+const campNow = s => Number(s.overworld().time)
 const joueurs = s => { const l = []; s.players.forEach(p => l.push(p)); return l }
 const campOccupe = (s, c) => joueurs(s).some(q => String(q.level.dimension) == c.dim && Math.hypot(q.x - c.x, q.z - c.z) < CAMP.alerte)
 // Active camps; the ones past their time are struck. Records of older versions (no g) are dropped.
