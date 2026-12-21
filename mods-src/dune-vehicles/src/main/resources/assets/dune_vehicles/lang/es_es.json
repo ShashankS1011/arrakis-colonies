@@ -1,0 +1,21 @@
+{
+ "item.dune_vehicles.sandbike": "Moto de arena",
+ "item.dune_vehicles.buggy": "Buggy de las dunas",
+ "item.dune_vehicles.ornithopter": "Ornitóptero",
+ "entity.dune_vehicles.sandbike": "Moto de arena",
+ "entity.dune_vehicles.buggy": "Buggy de las dunas",
+ "entity.dune_vehicles.ornithopter": "Ornitóptero",
+ "itemGroup.dune_vehicles": "Vehículos de Arrakis",
+ "hud.dune_vehicles.fuel": "Combustible %s%%",
+ "hud.dune_vehicles.speed": "%s km/h",
+ "hud.dune_vehicles.hull": "Casco %s%%",
+ "hud.dune_vehicles.no_fuel": "Sin combustible: clic derecho con carbón, polvo de blaze o especia",
+ "hud.dune_vehicles.flight_help": "%s: subir, %s: bajar",
+ "message.dune_vehicles.fuel": "Combustible: %s%%",
+ "tooltip.dune_vehicles.fuel": "Combustible: %s%%",
+ "tooltip.dune_vehicles.use": "Úsalo en el suelo para desplegarlo. Rómpelo para recogerlo.",
+ "variant.dune_vehicles.neutral": "Neutral",
+ "variant.dune_vehicles.harkonnen": "Harkonnen",
+ "variant.dune_vehicles.atreides": "Atreides",
+ "variant.dune_vehicles.smugglers": "Contrabandistas"
+}

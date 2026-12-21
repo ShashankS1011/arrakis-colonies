@@ -1,0 +1,21 @@
+{
+ "item.dune_vehicles.sandbike": "Песчаный мотоцикл",
+ "item.dune_vehicles.buggy": "Дюнный багги",
+ "item.dune_vehicles.ornithopter": "Орнитоптер",
+ "entity.dune_vehicles.sandbike": "Песчаный мотоцикл",
+ "entity.dune_vehicles.buggy": "Дюнный багги",
+ "entity.dune_vehicles.ornithopter": "Орнитоптер",
+ "itemGroup.dune_vehicles": "Транспорт Арракиса",
+ "hud.dune_vehicles.fuel": "Топливо %s%%",
+ "hud.dune_vehicles.speed": "%s км/ч",
+ "hud.dune_vehicles.hull": "Корпус %s%%",
+ "hud.dune_vehicles.no_fuel": "Нет топлива: ПКМ с углём, огненным порошком или пряностью",
+ "hud.dune_vehicles.flight_help": "%s: вверх, %s: вниз",
+ "message.dune_vehicles.fuel": "Топливо: %s%%",
+ "tooltip.dune_vehicles.fuel": "Топливо: %s%%",
+ "tooltip.dune_vehicles.use": "Используйте на земле, чтобы установить. Сломайте, чтобы забрать.",
+ "variant.dune_vehicles.neutral": "Нейтральный",
+ "variant.dune_vehicles.harkonnen": "Харконнены",
+ "variant.dune_vehicles.atreides": "Атрейдесы",
+ "variant.dune_vehicles.smugglers": "Контрабандисты"
+}

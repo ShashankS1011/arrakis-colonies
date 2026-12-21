@@ -1,0 +1,21 @@
+{
+ "item.dune_vehicles.sandbike": "沙地摩托",
+ "item.dune_vehicles.buggy": "沙丘越野车",
+ "item.dune_vehicles.ornithopter": "扑翼机",
+ "entity.dune_vehicles.sandbike": "沙地摩托",
+ "entity.dune_vehicles.buggy": "沙丘越野车",
+ "entity.dune_vehicles.ornithopter": "扑翼机",
+ "itemGroup.dune_vehicles": "厄拉科斯载具",
+ "hud.dune_vehicles.fuel": "燃料 %s%%",
+ "hud.dune_vehicles.speed": "%s 千米/时",
+ "hud.dune_vehicles.hull": "机体 %s%%",
+ "hud.dune_vehicles.no_fuel": "燃料耗尽：手持煤炭、烈焰粉或香料右键点击",
+ "hud.dune_vehicles.flight_help": "%s：上升，%s：下降",
+ "message.dune_vehicles.fuel": "燃料：%s%%",
+ "tooltip.dune_vehicles.fuel": "燃料：%s%%",
+ "tooltip.dune_vehicles.use": "对地面使用即可部署。打掉即可回收。",
+ "variant.dune_vehicles.neutral": "中立",
+ "variant.dune_vehicles.harkonnen": "哈克南",
+ "variant.dune_vehicles.atreides": "厄崔迪",
+ "variant.dune_vehicles.smugglers": "走私者"
+}

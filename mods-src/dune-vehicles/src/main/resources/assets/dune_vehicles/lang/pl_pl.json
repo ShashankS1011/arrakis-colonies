@@ -1,0 +1,21 @@
+{
+ "item.dune_vehicles.sandbike": "Motocykl piaskowy",
+ "item.dune_vehicles.buggy": "Łazik wydmowy",
+ "item.dune_vehicles.ornithopter": "Ornitopter",
+ "entity.dune_vehicles.sandbike": "Motocykl piaskowy",
+ "entity.dune_vehicles.buggy": "Łazik wydmowy",
+ "entity.dune_vehicles.ornithopter": "Ornitopter",
+ "itemGroup.dune_vehicles": "Pojazdy Arrakis",
+ "hud.dune_vehicles.fuel": "Paliwo %s%%",
+ "hud.dune_vehicles.speed": "%s km/h",
+ "hud.dune_vehicles.hull": "Kadłub %s%%",
+ "hud.dune_vehicles.no_fuel": "Brak paliwa: kliknij prawym, trzymając węgiel, płomienny proszek lub przyprawę",
+ "hud.dune_vehicles.flight_help": "%s: w górę, %s: w dół",
+ "message.dune_vehicles.fuel": "Paliwo: %s%%",
+ "tooltip.dune_vehicles.fuel": "Paliwo: %s%%",
+ "tooltip.dune_vehicles.use": "Użyj na ziemi, aby ustawić pojazd. Zniszcz, aby go podnieść.",
+ "variant.dune_vehicles.neutral": "Neutralny",
+ "variant.dune_vehicles.harkonnen": "Harkonnenowie",
+ "variant.dune_vehicles.atreides": "Atrydzi",
+ "variant.dune_vehicles.smugglers": "Przemytnicy"
+}

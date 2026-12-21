@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:iron_ingot",
+  {
+   "id": "dune:plasteel_sheet",
+   "required": false
+  }
+ ]
+}

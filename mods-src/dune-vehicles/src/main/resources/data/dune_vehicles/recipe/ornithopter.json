@@ -1,0 +1,40 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "create"
+  },
+  {
+   "type": "neoforge:item_exists",
+   "item": "dune:plasteel_sheet"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "MPM",
+  "SES",
+  "PIP"
+ ],
+ "key": {
+  "M": {
+   "item": "minecraft:phantom_membrane"
+  },
+  "P": {
+   "item": "dune:plasteel_sheet"
+  },
+  "S": {
+   "item": "create:brass_ingot"
+  },
+  "E": {
+   "item": "create:precision_mechanism"
+  },
+  "I": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "dune_vehicles:ornithopter",
+  "count": 1
+ }
+}
