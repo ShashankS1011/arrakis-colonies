@@ -1,0 +1,633 @@
+package fr.dune.vehicles;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.DismountHelper;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * One entity class for the three vehicles. Movement follows the vanilla boat model: the client of the
+ * controlling passenger simulates and sends the position, the server validates it. Without a driver the
+ * server simulates. Fuel, health, inventory and worm sign are server side only.
+ */
+public class VehicleEntity extends Entity {
+    public static final int MAX_FUEL = 24000;
+    public static final String[] VARIANTS = {"neutral", "harkonnen", "atreides", "smugglers"};
+
+    private static final EntityDataAccessor<Integer> FUEL =
+            SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> HEALTH =
+            SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> VARIANT =
+            SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+
+    private final VehicleKind kind;
+    private final SimpleContainer trunk = new SimpleContainer(18) {
+        @Override
+        public boolean stillValid(Player player) {
+            return !VehicleEntity.this.isRemoved() && player.distanceToSqr(VehicleEntity.this) < 64.0;
+        }
+    };
+
+    // Driver input, filled on the driving client only.
+    private boolean inputForward;
+    private boolean inputBack;
+    private boolean inputLeft;
+    private boolean inputRight;
+    private boolean inputUp;
+    private boolean inputDown;
+    private float speed;
+
+    /** Position at the previous server tick: a driven vehicle moves between ticks, so xo is useless there. */
+    private Vec3 lastServerPos;
+
+    private int lerpSteps;
+    private double lerpX;
+    private double lerpY;
+    private double lerpZ;
+    private double lerpYRot;
+    private double lerpXRot;
+
+    // Animation state, only meaningful on clients.
+    public float wheelAngle;
+    public float wheelAngleO;
+    public float flapPhase;
+    public float flapPhaseO;
+
+    public VehicleEntity(EntityType<? extends VehicleEntity> type, Level level, VehicleKind kind) {
+        super(type, level);
+        this.kind = kind;
+        this.blocksBuilding = true;
+        this.entityData.set(HEALTH, kind.maxHealth);
+    }
+
+    public VehicleKind kind() {
+        return kind;
+    }
+
+    public int fuel() {
+        return entityData.get(FUEL);
+    }
+
+    private void setFuel(int fuel) {
+        entityData.set(FUEL, Mth.clamp(fuel, 0, MAX_FUEL));
+    }
+
+    public float health() {
+        return entityData.get(HEALTH);
+    }
+
+    public int variant() {
+        return Mth.clamp(entityData.get(VARIANT), 0, VARIANTS.length - 1);
+    }
+
+    public static int variantOf(ItemStack stack) {
+        CustomModelData data = stack.get(DataComponents.CUSTOM_MODEL_DATA);
+        return data == null ? 0 : Mth.clamp(data.value(), 0, VARIANTS.length - 1);
+    }
+
+    public void setInput(boolean forward, boolean back, boolean left, boolean right, boolean up, boolean down) {
+        inputForward = forward;
+        inputBack = back;
+        inputLeft = left;
+        inputRight = right;
+        inputUp = up;
+        inputDown = down;
+    }
+
+    /** True when there is no ground just below the hull. */
+    public boolean isAirborne() {
+        return !onSurface() && level().noCollision(this, getBoundingBox().move(0, -0.4, 0));
+    }
+
+    private boolean onSurface() {
+        return onGround() || isInWater();
+    }
+
+    // ---- Entity basics ----
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(FUEL, 0);
+        builder.define(HEALTH, 1.0F);
+        builder.define(VARIANT, 0);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag tag) {
+        setFuel(tag.getInt("Fuel"));
+        if (tag.contains("Health")) {
+            entityData.set(HEALTH, Mth.clamp(tag.getFloat("Health"), 1.0F, kind.maxHealth));
+        }
+        entityData.set(VARIANT, tag.getInt("Variant"));
+        trunk.fromTag(tag.getList("Trunk", 10), registryAccess());
+    }
+
+    @Override
+    protected void addAdditionalSaveData(CompoundTag tag) {
+        tag.putInt("Fuel", fuel());
+        tag.putFloat("Health", health());
+        tag.putInt("Variant", variant());
+        ListTag list = trunk.createTag(registryAccess());
+        tag.put("Trunk", list);
+    }
+
+    public void loadFromItem(ItemStack stack) {
+        CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        setFuel(tag.getInt("Fuel"));
+        if (tag.contains("Health")) {
+            entityData.set(HEALTH, Mth.clamp(tag.getFloat("Health"), 1.0F, kind.maxHealth));
+        }
+        if (kind.flies()) {
+            entityData.set(VARIANT, variantOf(stack));
+        }
+    }
+
+    private ItemStack toItem(float itemHealth) {
+        ItemStack stack = new ItemStack(DuneVehicles.item(kind));
+        CompoundTag tag = new CompoundTag();
+        if (fuel() > 0) {
+            tag.putInt("Fuel", fuel());
+        }
+        if (itemHealth < kind.maxHealth) {
+            tag.putFloat("Health", itemHealth);
+        }
+        if (!tag.isEmpty()) {
+            stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        }
+        if (variant() > 0) {
+            stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(variant()));
+        }
+        return stack;
+    }
+
+    @Override
+    public ItemStack getPickResult() {
+        ItemStack stack = new ItemStack(DuneVehicles.item(kind));
+        if (variant() > 0) {
+            stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(variant()));
+        }
+        return stack;
+    }
+
+    /** Gravity is applied by hand, which also keeps the server from kicking a flying driver. */
+    @Override
+    public boolean isNoGravity() {
+        return true;
+    }
+
+    @Override
+    public float maxUpStep() {
+        return kind.flies() ? 0.6F : 1.1F;
+    }
+
+    @Override
+    public boolean isPickable() {
+        return !isRemoved();
+    }
+
+    @Override
+    public boolean isPushable() {
+        return true;
+    }
+
+    @Override
+    public boolean canBeCollidedWith() {
+        return false;
+    }
+
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        return false;
+    }
+
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return getBoundingBox().inflate(3.0);
+    }
+
+    @Override
+    protected MovementEmission getMovementEmission() {
+        return MovementEmission.EVENTS;
+    }
+
+    // ---- Riding ----
+
+    @Override
+    public LivingEntity getControllingPassenger() {
+        return getFirstPassenger() instanceof Player player ? player : null;
+    }
+
+    @Override
+    protected boolean canAddPassenger(Entity passenger) {
+        return getPassengers().size() < kind.seats.length;
+    }
+
+    @Override
+    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
+        int seat = Mth.clamp(getPassengers().indexOf(passenger), 0, kind.seats.length - 1);
+        Vec3 offset = kind.seats[seat];
+        // Seats are (right, up, forward); at yaw 0 forward is +Z and right is -X.
+        return new Vec3(-offset.x, offset.y, offset.z).yRot(-getYRot() * Mth.DEG_TO_RAD);
+    }
+
+    @Override
+    protected void positionRider(Entity passenger, Entity.MoveFunction move) {
+        super.positionRider(passenger, move);
+        if (hasPassenger(passenger) && level().isClientSide) {
+            float turn = Mth.wrapDegrees(getYRot() - yRotO);
+            passenger.setYRot(passenger.getYRot() + turn);
+            passenger.setYHeadRot(passenger.getYHeadRot() + turn);
+        }
+        if (passenger instanceof LivingEntity living) {
+            living.setYBodyRot(getYRot());
+        }
+    }
+
+    @Override
+    public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        double side = kind.width / 2.0 + 0.55;
+        double[][] spots = {{side, 0}, {-side, 0}, {0, -side - 0.4}, {0, side + 0.4}, {side, -side}, {-side, -side}};
+        for (double[] spot : spots) {
+            Vec3 offset = new Vec3(spot[0], 0, spot[1]).yRot(-getYRot() * Mth.DEG_TO_RAD);
+            for (int dy = 1; dy >= -2; dy--) {
+                BlockPos pos = BlockPos.containing(getX() + offset.x, getY() + dy, getZ() + offset.z);
+                double floor = level().getBlockFloorHeight(pos);
+                if (!DismountHelper.isBlockFloorValid(floor) || level().getFluidState(pos).is(FluidTags.LAVA)) {
+                    continue;
+                }
+                Vec3 target = new Vec3(getX() + offset.x, pos.getY() + floor, getZ() + offset.z);
+                for (Pose pose : passenger.getDismountPoses()) {
+                    if (DismountHelper.canDismountTo(level(), target, passenger, pose)) {
+                        passenger.setPose(pose);
+                        return target;
+                    }
+                }
+            }
+        }
+        return super.getDismountLocationForPassenger(passenger);
+    }
+
+    @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        passenger.resetFallDistance();
+        if (!level().isClientSide && passenger instanceof LivingEntity living && living.isAlive()
+                && level().noCollision(this, getBoundingBox().expandTowards(0, -4, 0))) {
+            living.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 300, 0));
+        }
+    }
+
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (stack.is(DuneVehicles.FUEL) && fuel() < MAX_FUEL - 200) {
+            if (!level().isClientSide) {
+                setFuel(fuel() + fuelValue(stack));
+                stack.consume(1, player);
+                sound(SoundEvents.BOTTLE_FILL);
+                player.displayClientMessage(Component.translatable("message.dune_vehicles.fuel",
+                        fuel() * 100 / MAX_FUEL), true);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        if (stack.is(DuneVehicles.REPAIR) && health() < kind.maxHealth) {
+            if (!level().isClientSide) {
+                entityData.set(HEALTH, Math.min(kind.maxHealth, health() + kind.maxHealth * 0.25F));
+                stack.consume(1, player);
+                sound(SoundEvents.IRON_GOLEM_REPAIR);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        if (kind.flies() && stack.getItem() instanceof DyeItem dye) {
+            int variant = variantFor(dye.getDyeColor());
+            if (variant >= 0 && variant != variant()) {
+                if (!level().isClientSide) {
+                    entityData.set(VARIANT, variant);
+                    stack.consume(1, player);
+                    sound(SoundEvents.DYE_USE);
+                }
+                return InteractionResult.sidedSuccess(level().isClientSide);
+            }
+        }
+        if (player.isSecondaryUseActive()) {
+            if (kind != VehicleKind.BUGGY) {
+                return InteractionResult.PASS;
+            }
+            if (!level().isClientSide) {
+                player.openMenu(new SimpleMenuProvider(
+                        (id, inventory, p) -> new ChestMenu(MenuType.GENERIC_9x2, id, inventory, trunk, 2),
+                        getDisplayName()));
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        if (level().isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        return player.startRiding(this) ? InteractionResult.CONSUME : InteractionResult.PASS;
+    }
+
+    private static int variantFor(DyeColor color) {
+        return switch (color) {
+            case WHITE, LIGHT_GRAY -> 0;
+            case BLACK, RED -> 1;
+            case GREEN, LIME -> 2;
+            case ORANGE, BROWN -> 3;
+            default -> -1;
+        };
+    }
+
+    private static int fuelValue(ItemStack stack) {
+        if (stack.is(Items.COAL) || stack.is(Items.CHARCOAL)) {
+            return 1600;
+        }
+        if (stack.getItem().builtInRegistryHolder().key().location().getPath().equals("spice")) {
+            return 4800;
+        }
+        return 1200;
+    }
+
+    private void sound(SoundEvent event) {
+        level().playSound(null, getX(), getY(), getZ(), event, getSoundSource(), 0.8F, 1.0F);
+    }
+
+    // ---- Damage ----
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (isInvulnerableTo(source)) {
+            return false;
+        }
+        if (level().isClientSide || isRemoved()) {
+            return true;
+        }
+        Entity attacker = source.getEntity();
+        if (attacker != null && hasPassenger(attacker)) {
+            return false;
+        }
+        markHurt();
+        if (attacker instanceof Player player && source.getDirectEntity() == player) {
+            if (player.getAbilities().instabuild) {
+                spill();
+                discard();
+                return true;
+            }
+            // Sneak + hit with an empty hand packs up a parked vehicle without harming it.
+            if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && getPassengers().isEmpty()) {
+                destroy(health());
+                return true;
+            }
+        }
+        float left = health() - amount;
+        sound(SoundEvents.IRON_GOLEM_HURT);
+        if (left <= 0) {
+            destroy(kind.maxHealth * 0.25F);
+        } else {
+            entityData.set(HEALTH, left);
+        }
+        return true;
+    }
+
+    private void destroy(float itemHealth) {
+        ItemStack stack = toItem(itemHealth);
+        ejectPassengers();
+        spill();
+        spawnAtLocation(stack, 0.5F);
+        discard();
+    }
+
+    private void spill() {
+        Containers.dropContents(level(), this, trunk);
+        trunk.clearContent();
+    }
+
+    // ---- Movement ----
+
+    @Override
+    public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
+        lerpX = x;
+        lerpY = y;
+        lerpZ = z;
+        lerpYRot = yRot;
+        lerpXRot = xRot;
+        lerpSteps = 3;
+    }
+
+    @Override
+    public double lerpTargetX() {
+        return lerpSteps > 0 ? lerpX : getX();
+    }
+
+    @Override
+    public double lerpTargetY() {
+        return lerpSteps > 0 ? lerpY : getY();
+    }
+
+    @Override
+    public double lerpTargetZ() {
+        return lerpSteps > 0 ? lerpZ : getZ();
+    }
+
+    @Override
+    public float lerpTargetYRot() {
+        return lerpSteps > 0 ? (float) lerpYRot : getYRot();
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (isControlledByLocalInstance()) {
+            lerpSteps = 0;
+            syncPacketPositionCodec(getX(), getY(), getZ());
+            simulate();
+        } else {
+            if (lerpSteps > 0) {
+                lerpPositionAndRotationStep(lerpSteps, lerpX, lerpY, lerpZ, lerpYRot, lerpXRot);
+                lerpSteps--;
+            }
+            setDeltaMovement(Vec3.ZERO);
+            speed = 0;
+        }
+        checkInsideBlocks();
+        if (level().isClientSide) {
+            animate();
+        } else {
+            serverTick();
+        }
+    }
+
+    private void simulate() {
+        LivingEntity driver = getControllingPassenger();
+        boolean piloted = driver instanceof Player;
+        boolean powered = piloted && (fuel() > 0 || ((Player) driver).getAbilities().instabuild);
+        boolean airborne = isAirborne();
+        boolean inWater = getFluidHeight(FluidTags.WATER) > 0.4;
+
+        if (piloted && (!airborne || kind.flies())) {
+            float turn = (inputRight ? 1 : 0) - (inputLeft ? 1 : 0);
+            if (!kind.flies() && speed < -0.01F) {
+                turn = -turn;
+            }
+            setYRot(getYRot() + turn * kind.turnRate);
+        }
+
+        float max = topSpeed(airborne);
+        if (inWater) {
+            max *= 0.25F;
+        }
+        float target = 0;
+        if (powered && inputForward) {
+            target = max;
+        } else if (powered && inputBack) {
+            target = -Math.min(max, kind.slowSpeed) * 0.5F;
+        }
+        float rate;
+        if (kind.flies()) {
+            rate = inputBack && speed > 0 ? 0.035F : 0.018F;
+        } else if (airborne) {
+            rate = 0.004F;
+        } else if (inputBack && speed > 0 || inputForward && speed < 0) {
+            rate = 0.05F;
+        } else {
+            rate = target == 0 ? 0.02F : 0.025F;
+        }
+        speed = Mth.approach(speed, target, rate);
+
+        double vy = getDeltaMovement().y;
+        if (kind.flies() && powered && inputUp) {
+            vy = getY() < level().getMaxBuildHeight() + 16 ? approach(vy, 0.35, 0.04) : 0;
+        } else if (kind.flies() && powered && airborne) {
+            vy = approach(vy, inputDown ? -0.35 : 0.0, 0.04);
+        } else if (kind.flies() && airborne) {
+            vy = approach(vy, -0.18, 0.03);
+        } else if (inWater) {
+            vy = Math.min(vy + 0.05, 0.08);
+        } else {
+            vy = onGround() ? -0.08 : Math.max(vy - 0.06, -1.2);
+        }
+
+        Vec3 forward = Vec3.directionFromRotation(0, getYRot());
+        setDeltaMovement(forward.x * speed, vy, forward.z * speed);
+        double beforeX = getX();
+        double beforeZ = getZ();
+        move(MoverType.SELF, getDeltaMovement());
+        if (horizontalCollision) {
+            double moved = Math.sqrt(Mth.square(getX() - beforeX) + Mth.square(getZ() - beforeZ));
+            speed = (float) Math.min(Math.abs(speed), moved + 0.05) * Math.signum(speed);
+        }
+    }
+
+    private static double approach(double value, double target, double step) {
+        return value < target ? Math.min(value + step, target) : Math.max(value - step, target);
+    }
+
+    private float topSpeed(boolean airborne) {
+        if (kind.flies()) {
+            return airborne ? kind.speed : kind.slowSpeed;
+        }
+        return onSand() ? kind.speed : kind.slowSpeed;
+    }
+
+    private boolean onSand() {
+        BlockPos below = BlockPos.containing(getX(), getY() - 0.2, getZ());
+        return level().getBlockState(below).is(DuneVehicles.SAND)
+                || level().getBlockState(blockPosition()).is(DuneVehicles.SAND);
+    }
+
+    private void serverTick() {
+        Vec3 last = lastServerPos == null ? position() : lastServerPos;
+        lastServerPos = position();
+        // The driving client owns the position, so clear the fall distance riders would otherwise build up.
+        for (Entity passenger : getPassengers()) {
+            passenger.resetFallDistance();
+        }
+        if (!(getControllingPassenger() instanceof ServerPlayer driver)) {
+            return;
+        }
+        double dx = getX() - last.x;
+        double dz = getZ() - last.z;
+        boolean moving = dx * dx + dz * dz > 0.0025 || Math.abs(getY() - last.y) > 0.05;
+        boolean flying = kind.flies() && isAirborneServer();
+        if (!(moving || flying) || driver.getAbilities().instabuild) {
+            return;
+        }
+        if (fuel() > 0) {
+            setFuel(fuel() - (flying ? 2 : 1));
+            if (fuel() == 0) {
+                driver.displayClientMessage(Component.translatable("hud.dune_vehicles.no_fuel"), true);
+            }
+        }
+        if (moving && !kind.flies() && level() instanceof ServerLevel server && onSand()) {
+            WormHook.drive(server, driver, kind.wormSign);
+        }
+    }
+
+    private boolean isAirborneServer() {
+        return !isInWater() && level().noCollision(this, getBoundingBox().move(0, -0.4, 0));
+    }
+
+    private void animate() {
+        wheelAngleO = wheelAngle;
+        flapPhaseO = flapPhase;
+        double dx = getX() - xo;
+        double dz = getZ() - zo;
+        if (kind.wheelRadius > 0) {
+            Vec3 forward = Vec3.directionFromRotation(0, getYRot());
+            double travelled = dx * forward.x + dz * forward.z;
+            wheelAngle += (float) (travelled / (kind.wheelRadius / 16.0));
+        }
+        if (isFlapping()) {
+            flapPhase += 1.1F;
+        }
+    }
+
+    /** Wings beat while a driver holds the craft in the air. */
+    public boolean isFlapping() {
+        return kind.flies() && getControllingPassenger() != null && level().noCollision(this, getBoundingBox().move(0, -0.4, 0))
+                && !isInWater();
+    }
+
+    /** Horizontal speed of the last tick in km/h. */
+    public float kmh() {
+        double dx = getX() - xo;
+        double dz = getZ() - zo;
+        return (float) Math.sqrt(dx * dx + dz * dz) * 72.0F;
+    }
+}
