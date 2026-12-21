@@ -28,3 +28,42 @@ function resultat(s, cmd) {
   s.getCommands().performPrefixedCommand(source, cmd)
   return n
 }
+
+// Common starting point on Arrakis: crash site, first spawn and spaceport are placed around it.
+// Chosen once per world so that nobody lands on the polar cap or against the shield wall.
+// Reads the biome noise only, no chunk is generated.
+const ORIGIN_SAND = ['dune:erg', 'dune:deep_desert', 'dune:salt_flats']
+function duneOriginFits(lvl, cx, cz) {
+  var x, z
+  if (String(lvl.getUncachedNoiseBiome(cx >> 2, 20, cz >> 2).getRegisteredName()) !== 'dune:erg') return false
+  for (x = -240; x <= 320; x += 40) {
+    for (z = -240; z <= 240; z += 40) {
+      if (ORIGIN_SAND.indexOf(String(lvl.getUncachedNoiseBiome((cx + x) >> 2, 20, (cz + z) >> 2).getRegisteredName())) < 0) return false
+    }
+  }
+  return true
+}
+function duneOrigin(server) {
+  const d = server.persistentData
+  if (d.getBoolean('dune_origin_done')) return { x: d.getInt('dune_origin_x'), z: d.getInt('dune_origin_z') }
+  const lvl = server.getLevel('dune:arrakis')
+  if (!lvl) return { x: 0, z: 0 }
+  let found = null
+  var r, i, j
+  // worlds started before this rule keep their crash site at 0,0
+  if (d.getBoolean('dune_crash_done')) found = { x: 0, z: 0 }
+  for (r = 0; r <= 40 && !found; r++) {
+    for (i = -r; i <= r && !found; i++) {
+      for (j = -r; j <= r && !found; j++) {
+        if (Math.max(Math.abs(i), Math.abs(j)) !== r) continue
+        if (duneOriginFits(lvl, i * 160, j * 160)) found = { x: i * 160, z: j * 160 }
+      }
+    }
+  }
+  if (!found) found = { x: 0, z: 0 }
+  d.putBoolean('dune_origin_done', true)
+  d.putInt('dune_origin_x', found.x)
+  d.putInt('dune_origin_z', found.z)
+  console.info(`[dune] arrival site on Arrakis: ${found.x} ${found.z}`)
+  return found
+}
