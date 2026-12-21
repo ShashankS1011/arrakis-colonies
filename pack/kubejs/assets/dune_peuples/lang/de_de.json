@@ -26,5 +26,13 @@
   "entity.dune.pillard_atreides": "Atreides-Soldat",
   "entity.dune.pillard_fremen": "Fremen-Krieger",
   "entity.dune.pillard_smugglers": "Schmuggler",
-  "entity.dune.pillard_corrino": "Sardaukar"
+  "entity.dune.pillard_corrino": "Sardaukar",
+  "entity.dune.npc_reverend_mother": "Ehrwürdige Mutter",
+  "entity.dune.npc_sister_a": "Verschleierte Schwester",
+  "entity.dune.npc_sister_b": "Bene-Gesserit-Schwester",
+  "entity.dune.npc_guild_agent": "Gildenagent",
+  "entity.dune.npc_choam_factor": "CHOAM-Faktor",
+  "entity.dune.npc_smuggler_boss": "Schmugglerboss",
+  "entity.dune.npc_fremen_naib": "Fremen-Naib",
+  "entity.dune.npc_atreides_officer": "Atreides-Offizier"
 }

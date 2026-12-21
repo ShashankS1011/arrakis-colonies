@@ -26,5 +26,13 @@
   "entity.dune.pillard_atreides": "アトレイデス兵",
   "entity.dune.pillard_fremen": "フレメンの戦士",
   "entity.dune.pillard_smugglers": "密輸業者",
-  "entity.dune.pillard_corrino": "サルダウカー"
+  "entity.dune.pillard_corrino": "サルダウカー",
+  "entity.dune.npc_reverend_mother": "教母",
+  "entity.dune.npc_sister_a": "ヴェールの修女",
+  "entity.dune.npc_sister_b": "ベネ・ゲセリットの修女",
+  "entity.dune.npc_guild_agent": "ギルドの代理人",
+  "entity.dune.npc_choam_factor": "CHOAMの仲買人",
+  "entity.dune.npc_smuggler_boss": "密輸団の頭目",
+  "entity.dune.npc_fremen_naib": "フレメンのナイブ",
+  "entity.dune.npc_atreides_officer": "アトレイデス家の士官"
 }

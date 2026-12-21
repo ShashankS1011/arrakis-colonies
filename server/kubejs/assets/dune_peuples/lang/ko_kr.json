@@ -26,5 +26,13 @@
   "entity.dune.pillard_atreides": "아트레이데스 병사",
   "entity.dune.pillard_fremen": "프레멘 전사",
   "entity.dune.pillard_smugglers": "밀수업자",
-  "entity.dune.pillard_corrino": "사다우카"
+  "entity.dune.pillard_corrino": "사다우카",
+  "entity.dune.npc_reverend_mother": "대모",
+  "entity.dune.npc_sister_a": "베일을 쓴 자매",
+  "entity.dune.npc_sister_b": "베네 게세리트 자매",
+  "entity.dune.npc_guild_agent": "조합 대리인",
+  "entity.dune.npc_choam_factor": "CHOAM 중개인",
+  "entity.dune.npc_smuggler_boss": "밀수업자 두목",
+  "entity.dune.npc_fremen_naib": "프레멘 나이브",
+  "entity.dune.npc_atreides_officer": "아트레이데스 장교"
 }

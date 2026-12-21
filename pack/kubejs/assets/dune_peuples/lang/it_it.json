@@ -26,5 +26,13 @@
   "entity.dune.pillard_atreides": "Soldato Atreides",
   "entity.dune.pillard_fremen": "Guerriero Fremen",
   "entity.dune.pillard_smugglers": "Contrabbandiere",
-  "entity.dune.pillard_corrino": "Sardaukar"
+  "entity.dune.pillard_corrino": "Sardaukar",
+  "entity.dune.npc_reverend_mother": "Reverenda Madre",
+  "entity.dune.npc_sister_a": "Sorella velata",
+  "entity.dune.npc_sister_b": "Sorella Bene Gesserit",
+  "entity.dune.npc_guild_agent": "Agente della Gilda",
+  "entity.dune.npc_choam_factor": "Fattore della CHOAM",
+  "entity.dune.npc_smuggler_boss": "Capo dei contrabbandieri",
+  "entity.dune.npc_fremen_naib": "Naib dei Fremen",
+  "entity.dune.npc_atreides_officer": "Ufficiale Atreides"
 }

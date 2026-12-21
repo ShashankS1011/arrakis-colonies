@@ -26,5 +26,13 @@
   "entity.dune.pillard_atreides": "Солдат Атрейдесов",
   "entity.dune.pillard_fremen": "Воин-фримен",
   "entity.dune.pillard_smugglers": "Контрабандист",
-  "entity.dune.pillard_corrino": "Сардаукар"
+  "entity.dune.pillard_corrino": "Сардаукар",
+  "entity.dune.npc_reverend_mother": "Преподобная Мать",
+  "entity.dune.npc_sister_a": "Сестра под вуалью",
+  "entity.dune.npc_sister_b": "Сестра Бене Гессерит",
+  "entity.dune.npc_guild_agent": "Агент Гильдии",
+  "entity.dune.npc_choam_factor": "Фактор КООАМ",
+  "entity.dune.npc_smuggler_boss": "Главарь контрабандистов",
+  "entity.dune.npc_fremen_naib": "Наиб фрименов",
+  "entity.dune.npc_atreides_officer": "Офицер Атрейдесов"
 }
