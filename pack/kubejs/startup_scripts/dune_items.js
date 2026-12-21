@@ -9,7 +9,7 @@ StartupEvents.registry('item', e => {
   e.create('dune:thumper').displayName('Thumper').maxStackSize(16)
 
   // House flags: great mast, carried standard, pennant (3D rendering by the dune_pillards mod)
-  const maisons = { harkonnen: 'Harkonnen', atreides: 'Atreides', fremen: 'Fremen', corrino: 'Corrino', contrebande: 'Smuggler' }
+  const maisons = { harkonnen: 'Harkonnen', atreides: 'Atreides', fremen: 'Fremen', corrino: 'Corrino', contrebande: 'Smuggler', bene_gesserit: 'Bene Gesserit' }
   Object.keys(maisons).forEach(m => {
     e.create('dune:mat_' + m).displayName(maisons[m] + ' Flagpole').maxStackSize(16)
     e.create('dune:etendard_' + m).displayName(maisons[m] + ' War Standard').maxStackSize(1)
@@ -23,7 +23,8 @@ StartupEvents.registry('item', e => {
     lame_atreides: ['Atreides Saber', 'iron', 4, -2.3, 800],
     lame_kindjal: ['Kindjal', 'iron', 2, -1.8, 500],
     lame_crys: ['Crysknife', 'diamond', 3, -1.7, 1500],
-    lame_contrebande: ['Smuggler Cutlass', 'iron', 3, -2.4, 450]
+    lame_contrebande: ['Smuggler Cutlass', 'iron', 3, -2.4, 450],
+    lame_gom_jabbar: ['Gom Jabbar', 'iron', 0, -1.4, 250]   // weak needle, its poison does the work (server_scripts/dune_armes.js)
   }
   Object.keys(lames).forEach(n => {
     const l = lames[n]

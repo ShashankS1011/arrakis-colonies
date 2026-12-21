@@ -1,0 +1,22 @@
+{
+  "item.dune.mat_bene_gesserit": "Флагшток Бене Гессерит",
+  "item.dune.etendard_bene_gesserit": "Боевое знамя Бене Гессерит",
+  "item.dune.fanion_bene_gesserit": "Вымпел Бене Гессерит",
+  "item.dune.lame_gom_jabbar": "Гом джаббар",
+  "block.dune.banner.bene_gesserit.white": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.orange": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.magenta": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.light_blue": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.yellow": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.lime": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.pink": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.gray": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.light_gray": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.cyan": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.purple": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.blue": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.brown": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.green": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.red": "Бене Гессерит",
+  "block.dune.banner.bene_gesserit.black": "Бене Гессерит"
+}

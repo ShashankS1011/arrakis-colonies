@@ -207,8 +207,20 @@ def pistolet_hk(r):
     for x in (-1.15, 1.15): p.trait([(215, 830), (330, 830), (375, 860), (420, 925), (470, 925), (512, 855)], 28, .7, 'hk3', x=x); p.bloc(238, 814, 322, 846, .9, 'chrome', x=x)
 
 
+def gom_jabbar(r):
+    """Gom jabbar: the needle of the test, set on a carved ring handle; poison groove and silver collar."""
+    p = Plan(r, 100, 50, 18)
+    for a, b, q, d in ((46, 50, 30, 'h_noir'),): p.disque(a, b, q, 1.1, d)
+    p.disque(46, 50, 16, 1.3, 'chrome'); p.trait([(58, 50), (128, 50)], 17, 1.2, 'h_noir')
+    for i in range(5): p.trait([(66 + i * 12, 41), (71 + i * 12, 59)], 3.5, 1.35, 'gris', joint=0)
+    p.bloc(126, 38, 134, 62, 1.6, 'chrome'); p.bloc(134, 42, 150, 58, 1.25, 'hk2'); p.bloc(149, 40, 154, 60, 1.45, 'chrome')
+    p.trait([(134, 40), (146, 30), (160, 28)], 4.5, .7, 'chrome'); p.trait([(134, 60), (146, 70), (160, 72)], 4.5, .7, 'chrome')
+    p.bloc(153, 45.5, 196, 54.5, .6, 'acier2'); p.bloc(196, 46.8, 246, 53.2, .45, 'fil'); p.bloc(246, 48, 292, 52, .3, 'fil2'); p.bloc(292, 49, 318, 51, .16, 'fil2')
+    p.bloc(160, 49, 236, 51, .75, 'vert')
+
+
 ARMES = {'lame_harkonnen': (harkonnen, 24, 5), 'lame_sardaukar': (sardaukar, 33, 4), 'lame_atreides': (atreides, 32, 4), 'lame_kindjal': (kindjal, 21, 4),
-         'lame_crys': (crys, 24, 6), 'lame_contrebande': (contrebande, 28, 3.5), 'fusil_maula': (maula, 20, 7.8), 'fusil_lasgun': (lasgun, 36, 8.5),
+         'lame_crys': (crys, 24, 6), 'lame_contrebande': (contrebande, 28, 3.5), 'lame_gom_jabbar': (gom_jabbar, 17, 4), 'fusil_maula': (maula, 20, 7.8), 'fusil_lasgun': (lasgun, 36, 8.5),
          'fusil_harkonnen': (fusil_hk, 36, 10), 'fusil_pistolet_harkonnen': (pistolet_hk, 17, 2.5)}
 if __name__ == '__main__':
     assets, cli, srv = map(Path, sys.argv[1:4])
@@ -220,5 +232,5 @@ if __name__ == '__main__':
             (k / f'assets/dune/models/item/{n}.json').write_text(json.dumps({'parent': 'builtin/entity', 'gui_light': 'front'}))
             if n.startswith('lame'):
                 d = k / 'data/dune/weapon_attributes'; d.mkdir(parents=True, exist_ok=True)
-                (d / f'{n}.json').write_text(json.dumps({'parent': 'bettercombat:' + ('dagger' if n in ('lame_crys', 'lame_kindjal', 'lame_harkonnen') else 'cutlass' if n == 'lame_contrebande' else 'sword')}))
+                (d / f'{n}.json').write_text(json.dumps({'parent': 'bettercombat:' + ('dagger' if n in ('lame_crys', 'lame_kindjal', 'lame_harkonnen', 'lame_gom_jabbar') else 'cutlass' if n == 'lame_contrebande' else 'sword')}))
     print(len(ARMES), 'armes')

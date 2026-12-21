@@ -5,7 +5,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 SS = 8
+SEULES = sys.argv[5:]                                  # the Harkonnen cloth needs the reference image, the others do not
 REF = os.environ.get('DRAPEAUX_REF', 'ref_drapeaux_*')
+
+
+def voulue(n): return not SEULES or n in SEULES
 
 
 def masque(w, h, dessin):
@@ -91,6 +95,19 @@ def lames(cx, cy, e):
 
 
 # ------------------------------------------------------------ cloth
+def voile(cx, cy, e):
+    """Bene Gesserit: hooded veil, empty face, needle of the gom jabbar held upright."""
+    def f(p, c):
+        s = lambda pts, v=255: sym(p, cx, [(x * e, cy + y * e) for x, y in pts], v)
+        s([(0, -25), (6, -21), (12, -13), (15, -3), (16, 8), (20, 20), (20, 24), (0, 24)])      # hood and shoulders
+        s([(0, -17), (5, -12), (8.5, -4), (8.5, 5), (5, 13), (0, 17)], 0)                       # face, left empty
+        s([(11, 6), (12.6, 7), (15, 24), (12.4, 24)], 0)                                        # folds
+        s([(0, -11), (.9, -4), (1.5, 9), (1.5, 24), (0, 24)])                                   # needle
+        s([(0, 2), (4.6, 4.2), (4.6, 5.6), (0, 7)])                                             # its guard
+        s([(1.5, 18), (2.9, 18), (4.6, 24), (1.5, 24)], 0)
+    return f
+
+
 def hexa(c): return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
 
 
@@ -215,15 +232,29 @@ def ct():
     return im, e
 
 
+def bg():
+    w, h = 48, 120
+    im = plein(w, h, '14141a'); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 2, h], fill=hexa('8f8a9c')); d.rectangle([w - 3, 0, w, h], fill=hexa('8f8a9c'))
+    d.rectangle([5, 0, 5, h], fill=hexa('3b3548')); d.rectangle([w - 6, 0, w - 6, h], fill=hexa('3b3548'))
+    e = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    poser(e, masque(w, h, voile(24, 38, .92)), 'ddd8e2')
+    def litanie(p, c):                                  # three bars of the litany, shorter and shorter
+        for k, l in enumerate((13, 9, 5)): p([(24 - l, 74 + k * 7), (24 + l, 74 + k * 7), (24 + l, 76.5 + k * 7), (24 - l, 76.5 + k * 7)])
+    poser(e, masque(w, h, litanie), '8a7aa8')
+    pointe(im, 14)
+    return im, e
+
+
 MAISONS = {'harkonnen': (hk, 'v', .35), 'atreides': (at, 'h', .3), 'fremen': (fr, 'h', 1.),
-           'corrino': (co, 'v', .15), 'contrebande': (ct, 'h', 1.)}
+           'corrino': (co, 'v', .15), 'contrebande': (ct, 'h', 1.), 'bene_gesserit': (bg, 'v', .15)}
 
 
-def fanion(im, e, sens):
+def fanion(im, e, sens, hk=False):
     """Small triangular pennant: House colours, emblem only."""
     w, h = 48, 28
     b = e.crop((0, 0, 48, 62)) if sens == 'v' else e
-    if sens == 'v' and im.getpixel((24, 60))[0] < 90 and im.getpixel((24, 60))[2] < 60:   # Harkonnen: black ram on red
+    if hk:   # Harkonnen: black ram on red
         fond, trait = 'b01d28', '121214'
         m = masque_belier()
     else:
@@ -255,18 +286,22 @@ def masque_belier():
 
 def main():
     assets, cli, srv, planche = map(Path, sys.argv[1:5])
+    for d in (MAISONS, HAMPES):                         # optional list of Houses: the others stay untouched
+        for n in [n for n in d if SEULES and n not in SEULES]: del d[n]
     tex = assets / 'textures/drapeau'; tex.mkdir(parents=True, exist_ok=True)
     infos, vues = {}, []
     for n, (f, sens, usure) in MAISONS.items():
         im, e = f()
-        fa, fe = fanion(im, e, sens)
+        fa, fe = fanion(im, e, sens, n == 'harkonnen')
         a = im.split()[3]                               # the emblem never extends past the worn cloth
         e.putalpha(Image.composite(e.split()[3], Image.new('L', e.size, 0), a))
         for nom, t, u in ((n, im, usure), (n + '_embleme', e, usure / 2), ('fanion_' + n, fa, usure), ('fanion_' + n + '_embleme', fe, 0)):
             tisser(t, nom, u).save(tex / (nom + '.png'))
         infos[n] = {'sens': sens, 'taille': im.size}
         vues.append((Image.alpha_composite(im, e), Image.alpha_composite(fa, fe)))
-    (assets / 'drapeaux.json').write_text(json.dumps(infos))
+    j = assets / 'drapeaux.json'
+    if SEULES and j.exists(): infos = {**json.loads(j.read_text()), **infos}
+    j.write_text(json.dumps(infos))
     # Items: the mod draws them itself (builtin/entity)
     for k in (cli, srv):
         d = k / 'assets/dune/models/item'; d.mkdir(parents=True, exist_ok=True)
@@ -276,7 +311,7 @@ def main():
     motifs(cli, srv)
     bannieres(tex, cli, srv, planche)
     hampes(tex)
-    s = Image.new('RGB', (1500, 640), (222, 180, 120)); x = 20
+    s = Image.new('RGB', (1740, 640), (222, 180, 120)); x = 20
     for v, f in vues:
         k = 4 if v.height > 100 else 3
         g = v.resize((v.width * k, v.height * k), 0); s.paste(g, (x, 20), g)
@@ -287,7 +322,7 @@ def main():
 
 # Pole: top-left dark, top-right light, bottom-left accent, bottom-right base stone
 HAMPES = {'harkonnen': ('1b1b20', '3a3a42', 'a01722', '2c2a2c'), 'atreides': ('2b2a24', '8a6a3a', 'd4d6d2', '6d6a5c'), 'fremen': ('5a3b22', 'a07a4c', 'd9c9a0', 'b0824e'),
-          'corrino': ('4a3a6a', 'd8b04a', 'efe6d0', 'c4b490'), 'contrebande': ('33281f', '6f5338', '8d8a80', '6b5a48')}
+          'corrino': ('4a3a6a', 'd8b04a', 'efe6d0', 'c4b490'), 'contrebande': ('33281f', '6f5338', '8d8a80', '6b5a48'), 'bene_gesserit': ('17161c', '4a4656', 'b9b2c6', '55525c')}
 
 
 def hampes(tex):
@@ -306,8 +341,8 @@ def motifs(cli, srv):
     """Vanilla banner patterns (tints per dye): 20x40 cloth at (1,1) on 64, here x4."""
     k = 4; w, h = 20 * k, 40 * k
     cx = w / 2
-    r = ref_hk(w - 8, h - 8)
-    champ = Image.new('L', (w, h), 0); champ.paste(r, (4, 4))
+    champ = Image.new('L', (w, h), 0)
+    if voulue('harkonnen'): champ.paste(ref_hk(w - 8, h - 8), (4, 4))
     liste = {
         'harkonnen': champ,
         'atreides': masque(w, h, faucon_at(cx, 70, 1.6)),
@@ -316,8 +351,10 @@ def motifs(cli, srv):
         'fremen_cercles': masque(w, h, faucon_ds(cx, 76, 1.5, 'cercles')),
         'corrino': masque(w, h, lion(cx, 72, 1.75)),
         'contrebande': masque(w, h, lames(cx, 80, 1.9)),
+        'bene_gesserit': masque(w, h, voile(cx, 78, 1.6)),
     }
     for n, m in liste.items():
+        if not voulue(n): continue
         t = Image.new('RGBA', (64 * k, 64 * k), (0, 0, 0, 0))
         for ox in (1, 22):                              # front and back
             t.paste(Image.new('RGBA', (w, h), (255, 255, 255, 255)), (ox * k, k), m)
@@ -340,7 +377,8 @@ def toiles():
     r = {}
     # Harkonnen: the reference banner as is, black ram and red chevrons
     i = plein(w, h, '121214')
-    m = Image.new('L', (w, h), 0); m.paste(ref_hk(w - 8, h - 8), (4, 4))
+    m = Image.new('L', (w, h), 0)
+    if voulue('harkonnen'): m.paste(ref_hk(w - 8, h - 8), (4, 4))
     poser(i, m, 'b01d28'); r['harkonnen'] = i, .3
     # Atreides: green, black bands edged in silver, white falcon
     i = plein(w, h, '1f4a40'); d = ImageDraw.Draw(i)
@@ -375,12 +413,19 @@ def toiles():
         for x in range(x0, x1 + 1, 4): d.line([(x, y0 - 1), (x, y0 + 1)], fill=hexa('c2a878')); d.line([(x, y1 - 1), (x, y1 + 1)], fill=hexa('c2a878'))
         for y in range(y0, y1 + 1, 4): d.line([(x0 - 1, y), (x0 + 1, y)], fill=hexa('c2a878')); d.line([(x1 - 1, y), (x1 + 1, y)], fill=hexa('c2a878'))
     poser(i, masque(w, h, lames(40, 78, 1.75)), 'd8c9a4'); r['contrebande'] = i, .9
-    return {n: tisser(im, n + '_toile', u) for n, (im, u) in r.items()}
+    # Bene Gesserit: black cloth, silver veil, bars of the litany
+    i = plein(w, h, '14141a'); d = ImageDraw.Draw(i)
+    d.rectangle([0, 0, w - 1, h - 1], outline=hexa('8f8a9c'), width=3)
+    d.rectangle([6, 6, w - 7, h - 7], outline=hexa('3b3548'), width=2)
+    poser(i, masque(w, h, voile(40, 62, 1.4)), 'ddd8e2')
+    for k, l in enumerate((22, 15, 8)): d.rectangle([40 - l, 114 + k * 11, 39 + l, 117 + k * 11], fill=hexa('8a7aa8'))
+    r['bene_gesserit'] = i, .15
+    return {n: tisser(im, n + '_toile', u) for n, (im, u) in r.items() if voulue(n)}
 
 
 def bannieres(tex, cli, srv, planche):
     k = 4
-    s = Image.new('RGB', (5 * 270 + 30, 540), (222, 180, 120))
+    s = Image.new('RGB', (6 * 270 + 30, 540), (222, 180, 120))
     for j, (n, im) in enumerate(toiles().items()):
         bord = im.getpixel((1, 80))
         t = Image.new('RGBA', (64 * k, 64 * k), (0, 0, 0, 0))

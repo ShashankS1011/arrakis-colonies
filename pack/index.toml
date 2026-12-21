@@ -157,6 +157,10 @@ file = "kubejs/assets/dune/models/item/etendard_atreides.json"
 hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
 [[files]]
+file = "kubejs/assets/dune/models/item/etendard_bene_gesserit.json"
+hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
+
+[[files]]
 file = "kubejs/assets/dune/models/item/etendard_contrebande.json"
 hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
@@ -174,6 +178,10 @@ hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/fanion_atreides.json"
+hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/fanion_bene_gesserit.json"
 hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
 [[files]]
@@ -221,6 +229,10 @@ file = "kubejs/assets/dune/models/item/lame_crys.json"
 hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
 [[files]]
+file = "kubejs/assets/dune/models/item/lame_gom_jabbar.json"
+hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
+
+[[files]]
 file = "kubejs/assets/dune/models/item/lame_harkonnen.json"
 hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
@@ -234,6 +246,10 @@ hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/mat_atreides.json"
+hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/mat_bene_gesserit.json"
 hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
 [[files]]
@@ -849,6 +865,14 @@ file = "kubejs/assets/dune/textures/entity/banner/maison_atreides_toile.png"
 hash = "7e26104fe436a7e8e389809c756385ce234409c7a172be3240943eaa624a60ea"
 
 [[files]]
+file = "kubejs/assets/dune/textures/entity/banner/maison_bene_gesserit.png"
+hash = "7d9ee922d98851e6b50297ad76fdac61c1e04aa15b31516e1368c5a3c2ddb53c"
+
+[[files]]
+file = "kubejs/assets/dune/textures/entity/banner/maison_bene_gesserit_toile.png"
+hash = "49dc78b27119968ed95de015abf2d9333dcaca2831fd804f9235347d8f90ca33"
+
+[[files]]
 file = "kubejs/assets/dune/textures/entity/banner/maison_contrebande.png"
 hash = "4654790d996fd48b52760129a9440a7f5b9cfbd97cf9b441d5e6b038af7a6529"
 
@@ -895,6 +919,14 @@ hash = "6c468f5e10aeeede15ed515cbed21cf1eb8fdafdb73c4a39d7727e34f72b1705"
 [[files]]
 file = "kubejs/assets/dune/textures/entity/shield/maison_atreides_toile.png"
 hash = "98ae44ecaaacb39f8b504a27f27d3bf67bbb91320409f604542b34283dfd4eaa"
+
+[[files]]
+file = "kubejs/assets/dune/textures/entity/shield/maison_bene_gesserit.png"
+hash = "6ae2eaf415b16bd52f743e306a05cb4701e3f3a33683ed2049da5aa7a7b3e001"
+
+[[files]]
+file = "kubejs/assets/dune/textures/entity/shield/maison_bene_gesserit_toile.png"
+hash = "276d51caa9cfb1c72bd4f95a5828ad06b383d706f7682076d7b7d2e5e39c19b5"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/shield/maison_contrebande.png"
@@ -975,6 +1007,50 @@ hash = "d54eb19c9f695f35aee1a00124f6a564fc51ef0e0457a9d29bf37770f8f42bf0"
 [[files]]
 file = "kubejs/assets/dune/textures/item/water_ring.png"
 hash = "975a2e0ed27c3e3065506e15a091a58ca1b1dd20125f75027aa5616507bfcfde"
+
+[[files]]
+file = "kubejs/assets/dune_armes/lang/de_de.json"
+hash = "bf19d4500ff4e761a06fcb992767b57aa0a5175b51c28b0f323339d6708da91e"
+
+[[files]]
+file = "kubejs/assets/dune_armes/lang/en_us.json"
+hash = "76d60e653bacec0a00a79eed5f7d2521d688bc3fb12ca87862c488665a273908"
+
+[[files]]
+file = "kubejs/assets/dune_armes/lang/es_es.json"
+hash = "5b20068b778b83a6aee53186a5b123f8b14ef482aa74e2796cbdaf663ff19de3"
+
+[[files]]
+file = "kubejs/assets/dune_armes/lang/fr_fr.json"
+hash = "5629c438652e46aecd6919f56cfd9824a3073abaeb43e643827136e2cf652958"
+
+[[files]]
+file = "kubejs/assets/dune_armes/lang/it_it.json"
+hash = "4758cc78e8303ef06a3f010c503797360ef8eab92780fedcdc68a17cb3e36b3f"
+
+[[files]]
+file = "kubejs/assets/dune_armes/lang/ja_jp.json"
+hash = "52dcfb9fc0bd5d96c61a693a1a7d93b3fbee74026688bd5d1e0568e2ef6f9925"
+
+[[files]]
+file = "kubejs/assets/dune_armes/lang/ko_kr.json"
+hash = "8c1e9fb690feaee4a3f761c150690a84823c0d2269c2ae5a14b2e7d7f198e7a0"
+
+[[files]]
+file = "kubejs/assets/dune_armes/lang/pl_pl.json"
+hash = "05868b9c8f8f82a496d7135cf36c4dad14ab0eb1615235163b8fa5301a163a93"
+
+[[files]]
+file = "kubejs/assets/dune_armes/lang/pt_br.json"
+hash = "510539b13b028e6e2b0a7210ea1633f9e32c602cfb440c1ca171bd01c8587c94"
+
+[[files]]
+file = "kubejs/assets/dune_armes/lang/ru_ru.json"
+hash = "c4072ee81025691bce15ac851a284b161c87b2533a1710eabd85684503b6c7d0"
+
+[[files]]
+file = "kubejs/assets/dune_armes/lang/zh_cn.json"
+hash = "9ece12731e306761fc1f8ee85c720bfe41aa9b1838392af0b953d0eb5df3a0a7"
 
 [[files]]
 file = "kubejs/assets/minecolonies/lang/en_us.json"
@@ -11577,6 +11653,14 @@ file = "kubejs/data/dune/banner_pattern/maison_atreides_toile.json"
 hash = "21b1e17bc22c372a83c26fe64e2df22e90685e4643743bd62546225aaf3f4af6"
 
 [[files]]
+file = "kubejs/data/dune/banner_pattern/maison_bene_gesserit.json"
+hash = "7b3616507eab2e82007b376afaf359f37ae3d53c150375db18d06f0dca9b70d9"
+
+[[files]]
+file = "kubejs/data/dune/banner_pattern/maison_bene_gesserit_toile.json"
+hash = "d44a5a9dd632c2761c9a2d34757730fb40acc45ac4124c7131b1eb995d4d27f5"
+
+[[files]]
 file = "kubejs/data/dune/banner_pattern/maison_contrebande.json"
 hash = "103a60dd625a9e5832691cfef6f7c4359fea5400a1d5ed06c6a4d8e868de0d03"
 
@@ -11737,6 +11821,10 @@ file = "kubejs/data/dune/weapon_attributes/lame_crys.json"
 hash = "3e2b58c2640e9b86fe977fa63c55cdf5afd200f8e6d8e8b1b394001b318c35b2"
 
 [[files]]
+file = "kubejs/data/dune/weapon_attributes/lame_gom_jabbar.json"
+hash = "3e2b58c2640e9b86fe977fa63c55cdf5afd200f8e6d8e8b1b394001b318c35b2"
+
+[[files]]
 file = "kubejs/data/dune/weapon_attributes/lame_harkonnen.json"
 hash = "3e2b58c2640e9b86fe977fa63c55cdf5afd200f8e6d8e8b1b394001b318c35b2"
 
@@ -11785,6 +11873,10 @@ file = "kubejs/data/minecraft/loot_table/entities/vindicator.json"
 hash = "bf55d046e5da3459e02d99f79d4fab4f7e77f89b099d6d53ef3c4ad8c016e5d6"
 
 [[files]]
+file = "kubejs/server_scripts/dune_armes.js"
+hash = "d8d7e458d14f9e66479aca7072e9234e8656da0bb2f2f2054461a039761c64b7"
+
+[[files]]
 file = "kubejs/server_scripts/dune_bug.js"
 hash = "fe2164e0b08db634bc7ef2cabdcd32b9a2e7ff6ba6e5e34c1236e4194ba11d2c"
 
@@ -11814,7 +11906,7 @@ hash = "8b915f3a2022150ae544d2fe80c8586009524105048812e53b03baf876fa6d04"
 
 [[files]]
 file = "kubejs/server_scripts/dune_recipes.js"
-hash = "9a9e12c7e5923d1e3a34517dc101f046653465eac22ef8d69ebda46276bd7f2a"
+hash = "15696c24fc2ff1bb36945d24967c771540333d676ed15d291acabd43c86d192b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_schematics.js"
@@ -11846,7 +11938,7 @@ hash = "fcc9991e0c49b236cd11924f771d8a4920fbca249df0a73d6e212534f94409da"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_items.js"
-hash = "eb1d7fc34602569baf41c64a5fbcf22c12461ec849c650a4177e1c4baadfd6ce"
+hash = "822526e15ac6b1c55d8453f0e4f1cde52bc16c19753dbb22653ba44656c9ccc5"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_schematics.js"
