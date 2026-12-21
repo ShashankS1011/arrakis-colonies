@@ -1,0 +1,14 @@
+modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="GPL-3.0"
+[[mods]]
+modId="dune"
+version="1.0.0"
+displayName="Dune Guide"
+description="Registers the Arrakis guide book"
+[[dependencies.dune]]
+modId="patchouli"
+type="required"
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"
