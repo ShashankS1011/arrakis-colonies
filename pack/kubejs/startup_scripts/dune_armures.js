@@ -1,0 +1,37 @@
+// Wearable armour sets of the Houses and factions: dune:<faction>_{helmet,chestplate,leggings,boots}.
+// Textures and icons are drawn by tools/armures_dune.py, recipes are in server_scripts/dune_recettes_armures.js.
+
+const DUNE_ARMURES = {
+  // defense: helmet, chestplate, leggings, boots; dur: durability factor (iron = 15, diamond = 33)
+  atreides: { nom: 'Atreides', defense: [3, 7, 6, 2], dur: 28, ench: 12, tough: 1.5, kb: 0, repair: 'dune:plasteel_sheet' },
+  harkonnen: { nom: 'Harkonnen', defense: [3, 7, 6, 2], dur: 28, ench: 9, tough: 1, kb: 0.05, repair: 'dune:plasteel_sheet' },
+  corrino: { nom: 'Sardaukar', defense: [3, 8, 6, 3], dur: 30, ench: 10, tough: 2, kb: 0, repair: 'dune:plasteel_sheet' },
+  fremen: { nom: 'Fremen', defense: [2, 6, 5, 2], dur: 24, ench: 15, tough: 1, kb: 0, repair: 'dunemm:plastic_fibers' },
+  smugglers: { nom: 'Smuggler', defense: [2, 5, 4, 2], dur: 18, ench: 14, tough: 0, kb: 0, repair: 'minecraft:leather' },
+  bene_gesserit: { nom: 'Bene Gesserit', defense: [2, 5, 4, 1], dur: 20, ench: 25, tough: 1, kb: 0, repair: 'dunemm:plastic_fibers' }
+}
+// piece: [English label, durability unit (vanilla values)]
+const DUNE_PIECES = { helmet: ['Helmet', 11], chestplate: ['Chestplate', 16], leggings: ['Leggings', 15], boots: ['Boots', 13] }
+
+StartupEvents.registry('armor_material', e => {
+  Object.keys(DUNE_ARMURES).forEach(f => {
+    const a = DUNE_ARMURES[f]
+    e.create('dune:' + f)
+      .defense({ helmet: a.defense[0], chestplate: a.defense[1], leggings: a.defense[2], boots: a.defense[3], body: a.defense[1] })
+      .enchantmentValue(a.ench)
+      .toughness(a.tough)
+      .knockbackResistance(a.kb)
+      .repairIngredient(() => Ingredient.of(a.repair))
+  })
+})
+
+StartupEvents.registry('item', e => {
+  Object.keys(DUNE_ARMURES).forEach(f => {
+    Object.keys(DUNE_PIECES).forEach(p => {
+      e.create('dune:' + f + '_' + p, p)
+        .material('dune:' + f)
+        .maxDamage(DUNE_PIECES[p][1] * DUNE_ARMURES[f].dur)
+        .displayName(DUNE_ARMURES[f].nom + ' ' + DUNE_PIECES[p][0])
+    })
+  })
+})

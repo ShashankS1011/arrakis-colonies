@@ -306,6 +306,7 @@ METIERS = dict(ouvrier='builder miner stonemason concretemixer smelter blacksmit
   technicien='mechanist enchanter alchemist dyer glassblower composter archeologist', fermier='farmer planter forester beekeeper chickenfarmer cowfarmer pigfarmer rabbitherder sheepfarmer florist fisherman',
   garde='knight druid', tireur='archer', medic='healer', noble='noble aristocrat', savant='teacher student', cuisine='cook baker', courrier='courier', enfant='child', civil='citizen settler')
 JOB = {j: c for c, l in METIERS.items() for j in l.split()}
+# 'benegesserit' is the MineColonies style / texture folder of House bene_gesserit (see DUNE_STYLE in dune_colonies.js)
 MAISONS = dict(harkonnen='hk', atreides='at', fremen='fr', corrino='co', contrebande='ct', benegesserit='bg')
 BG_CL = dict(noble=True, savant=True)  # classes drawn as Reverend Mother; every other class is an acolyte
 

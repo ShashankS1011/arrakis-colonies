@@ -4,8 +4,8 @@ ServerEvents.loaded(e => {
   e.server.runCommandSilent('scoreboard objectives add dune_tax dummy ' + TJ('imperium.tax_objective'))
 })
 
-const invoquerSardaukar = (n) => `summon minecraft:husk ~${n} ~ ~${-n} {CustomName:'{"text":"Sardaukar","color":"dark_red","bold":true}',` +
-  `Tags:["sardaukar"],PersistenceRequired:1b,CanBreakDoors:1b,attributes:[{id:"minecraft:generic.max_health",base:40d},{id:"minecraft:generic.movement_speed",base:0.3d},{id:"minecraft:generic.attack_damage",base:7d},{id:"minecraft:generic.armor",base:20d},{id:"minecraft:generic.armor_toughness",base:12d}],Health:40f,` +
+const invoquerSardaukar = (n) => `summon minecolonies:${n == -6 ? 'campshieldmaiden' : 'campnorsemenchief'} ~${n} ~ ~${-n} {CustomName:'{"text":"Sardaukar","color":"dark_red","bold":true}',` +
+  `Tags:["sardaukar"],PersistenceRequired:1b,attributes:[{id:"minecraft:generic.max_health",base:40d},{id:"minecraft:generic.movement_speed",base:0.3d},{id:"minecraft:generic.attack_damage",base:7d},{id:"minecraft:generic.armor",base:20d},{id:"minecraft:generic.armor_toughness",base:12d}],Health:40f,` +
   `HandItems:[{id:"dune:lame_sardaukar",count:1},{}],HandDropChances:[0.05f,0f],` +
   `DeathLootTable:"dune:entities/sardaukar"}`
 
