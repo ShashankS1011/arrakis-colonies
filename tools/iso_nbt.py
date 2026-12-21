@@ -19,7 +19,7 @@ def colour(name):
     if name in cache: return cache[name]
     M={'campfire':(90,60,40),'chest':(160,110,50),'magma_block':(140,50,20),'smooth_sandstone_slab':(222,210,160),'waxed_weathered_cut_copper_slab':(110,150,110)}
     if name.split(':')[-1] in M: cache[name]=(M[name.split(':')[-1]],1); return cache[name]
-    n = name.split(':')[-1]
+    n = name.split(':')[-1].replace('waxed_', '').replace('smooth_quartz', 'quartz_block_bottom')
     cands = [n]
     for suf in ('_slab', '_stairs', '_wall', '_fence_gate', '_fence', '_trapdoor', '_pressure_plate', '_button', '_pane', '_carpet'):
         if n.endswith(suf):
