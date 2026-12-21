@@ -11,3 +11,7 @@ hash = "db24730a42ae7e2dd546ee031d2f5e0dd6f9896418417a529fa21a44121761ebb29c8b82
 [update.modrinth]
 mod-id = "5sy6g3kz"
 version = "VhIOvcXP"
+
+[update.curseforge]
+file-id = 8430183
+project-id = 639842

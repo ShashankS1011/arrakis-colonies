@@ -11,3 +11,7 @@ hash = "65827d4cbe05924936cdc65249c38c05006dbe1a3c179518ec8a6de5cf53373b9b3e81d4
 [update.modrinth]
 mod-id = "A30Sq5Gt"
 version = "DFrFDlu7"
+
+[update.curseforge]
+file-id = 9258973
+project-id = 1312780

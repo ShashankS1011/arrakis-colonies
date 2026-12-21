@@ -11,3 +11,7 @@ hash = "470a7141d90b55fe0cb615ecec2f8d39b503cbd8a9203f6f9e906dca3ffdc1fbf98a0662
 [update.modrinth]
 mod-id = "LOpKHB2A"
 version = "EpHwPiaA"
+
+[update.curseforge]
+file-id = 10031522
+project-id = 245755

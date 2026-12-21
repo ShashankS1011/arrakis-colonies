@@ -11,3 +11,7 @@ hash = "4060291c22073df88e5f79e5f458dc9f3b98ac70d4ea4f13f18bf774a8b18edba7e4c2cb
 [update.modrinth]
 mod-id = "9s6osm5g"
 version = "hKRoaPL6"
+
+[update.curseforge]
+file-id = 10271212
+project-id = 348521
