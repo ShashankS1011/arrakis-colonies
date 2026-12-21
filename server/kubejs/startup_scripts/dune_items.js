@@ -18,7 +18,7 @@ StartupEvents.registry('item', e => {
 
   // Blades: [name, tier, damage, speed, durability]
   const lames = {
-    lame_harkonnen: ['Harkonnen Cleaver', 'iron', 5, -2.8, 700],
+    lame_harkonnen: ['Harkonnen Dirk', 'iron', 3, -2.1, 700],
     lame_sardaukar: ['Sardaukar Blade', 'diamond', 4, -2.4, 1200],
     lame_atreides: ['Atreides Saber', 'iron', 4, -2.3, 800],
     lame_kindjal: ['Kindjal', 'iron', 2, -1.8, 500],
@@ -31,6 +31,8 @@ StartupEvents.registry('item', e => {
   })
   e.create('dune:fusil_maula').displayName('Maula Pistol').maxStackSize(1)
   e.create('dune:fusil_lasgun').displayName('Lasgun').maxStackSize(1)
+  e.create('dune:fusil_harkonnen').displayName('Harkonnen Dart Rifle').maxStackSize(1)
+  e.create('dune:fusil_pistolet_harkonnen').displayName('Harkonnen Dart Pistol').maxStackSize(1)
 })
 
 // Wind trap: camp block, condenses water (logic in server_scripts/dune_survival.js)

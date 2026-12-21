@@ -97,7 +97,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         if (tireur(e) && ev.getRenderer().getModel() instanceof HumanoidModel<?> m) {
             if (e.getMainHandItem().getItem() instanceof BowItem) {
                 boolean harko = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().contains("barbarian");
-                var fusil = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("dune", harko ? "fusil_maula" : "fusil_lasgun"));
+                var fusil = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("dune", harko ? "fusil_harkonnen" : "fusil_lasgun"));
                 e.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(fusil));
             }
             poseAvant = m.rightArmPose;
@@ -109,7 +109,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
 
     private static float echelle(LivingEntity e) {
         var ns = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getNamespace();
-        boolean cible = ns.equals("minecolonies") || ns.equals("tacznpcs") || texture(e) != null;
+        boolean cible = ns.equals("minecolonies") || texture(e) != null;
         if (!cible || e.isBaby() || e.getBbHeight() < 1.5f) return 1f;
         return 0.95f + 0.1f * ((e.getUUID().hashCode() >>> 3 & 1023) / 1023f);
     }
@@ -122,7 +122,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         }
     }
 
-    private static boolean tireur(LivingEntity e) {
+    static boolean tireur(LivingEntity e) {
         var id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
         return id.getNamespace().equals("minecolonies") && id.getPath().contains("archer");
     }

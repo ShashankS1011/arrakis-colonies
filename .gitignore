@@ -46,7 +46,7 @@ shots/
 research/userimg_*
 
 # Textures dérivées, exclues tant qu'il n'y a ni accord ni refonte
-**/assets/minecolonies/textures/entity/raiders/
+**/assets/minecolonies/textures/entity/raiders/norsemen_*
 **/assets/minecraft/textures/entity/illager/
 
 # Plans dérivés de MineColonies, exclus jusqu'à confirmation de la licence
@@ -71,7 +71,6 @@ tmp/
 .vscode/
 
 # Ajouts (nettoyage) : textures derivees de MineColonies / Minecraft / mod tiers (licences non verifiees)
-**/assets/minecolonies/textures/
 **/assets/minecraft/textures/entity/
 **/assets/sandworm_mod/
 **/assets/dune_pillards/textures/entity/citizen/

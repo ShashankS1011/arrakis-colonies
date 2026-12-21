@@ -1,0 +1,22 @@
+{
+  "tir_flechette": {
+    "sounds": [
+      {
+        "name": "minecraft:item.crossbow.shoot",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.7
+      }
+    ]
+  },
+  "tir_rayon": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.9
+      }
+    ]
+  }
+}

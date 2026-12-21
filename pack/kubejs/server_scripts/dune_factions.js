@@ -66,12 +66,12 @@ ItemEvents.rightClicked('patchouli:guide_book', e => {
   if (!p.isShiftKeyDown()) return
   const f0 = getFaction(p)
   p.tell((f0 ? TR('rep.header_oath', TR('house.' + f0)) : TR('rep.header')).color('gold'))
-  for (const f in REP) {
+  Object.keys(REP).forEach(f => {
     const r = getRep(p, f)
     const next = REP[f].rangs.slice().reverse().find(([m]) => m > r)
     p.tell((next ? TR('rep.line_next', TR('faction.' + f), r, TR(rankKey(r, f)), TR('rank.' + f + '.' + REP[f].rangs.indexOf(next)), next[0])
                  : TR('rep.line', TR('faction.' + f), r, TR(rankKey(r, f)))).color(REP[f].couleur))
-  }
+  })
   landsraadInfo(p)
   e.cancel()
 })
@@ -82,19 +82,19 @@ function offers(f, r) {
   const list = [o(4, 'dune:solari', 10, 32), `{buy:{id:"dune:solari",count:12},sell:{id:"dunemm:spice",count:4},maxUses:32,rewardExp:0b}`]
   if (f == 'fremen') {
     list.push(o(3, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 16), o(8, 'dune:literjon', 1, 8), o(4, 'dunemm:farmsand', 4, 8))
-    if (r >= 10) list.push(o(16, 'dune:maker_hook', 1, 2), o(12, 'dune:thumper', 1, 2))
+    if (r >= 10) list.push(o(16, 'dune:maker_hook', 1, 2), o(12, 'sandworm_mod:thumper', 1, 2))
     if (r >= 25) ['helmet', 'chestplate', 'leggings', 'boots'].forEach(s => list.push(o(20, 'dunemm:stillsuit_' + s, 1, 1)))
     if (r >= 50) list.push(o(32, 'dunemm:crysknife', 1, 1))
   } else if (f == 'atreides') {
     list.push(o(4, 'minecraft:bread', 6, 16), o(6, 'dune:plasteel_sheet', 2, 8), o(5, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 8))
     if (r >= 10) list.push(o(14, 'minecraft:shield', 1, 2), o(10, 'minecraft:spyglass', 1, 2))
     if (r >= 25) list.push(o(24, 'dune:holtzman_shield', 1, 1))
-    if (r >= 50) list.push(o(40, 'minecraft:netherite_sword', 1, 1))
+    if (r >= 50) list.push(o(40, 'dune:fusil_lasgun', 1, 1))
   } else {
-    list.push(o(3, 'minecraft:cooked_beef', 4, 16), o(5, 'minecraft:iron_ingot', 4, 8), o(6, 'minecraft:arrow', 16, 8))
-    if (r >= 10) list.push(o(12, 'minecraft:crossbow', 1, 2), o(10, 'minecraft:tnt', 2, 4))
+    list.push(o(3, 'minecraft:cooked_beef', 4, 16), o(5, 'minecraft:iron_ingot', 4, 8), o(6, 'minecraft:iron_nugget', 24, 8))
+    if (r >= 10) list.push(o(12, 'dune:fusil_pistolet_harkonnen', 1, 2), o(10, 'minecraft:tnt', 2, 4))
     if (r >= 25) list.push(o(24, 'dune:holtzman_shield', 1, 1))
-    if (r >= 50) list.push(o(40, 'minecraft:netherite_axe', 1, 1))
+    if (r >= 50) list.push(o(40, 'dune:fusil_harkonnen', 1, 1))
   }
   return list.join(',')
 }
@@ -112,7 +112,7 @@ ServerEvents.tick(e => {
   })
   if (choix.length == 0) return
   const [p, f] = choix[Math.floor(Math.random() * choix.length)]
-  if (s.runCommandSilent(`execute as ${p.username} at @s if entity @e[tag=${f},type=minecraft:wandering_trader,distance=..150]`) > 0) return
+  if (resultat(s, `execute as ${p.username} at @s if entity @e[tag=${f},type=minecraft:wandering_trader,distance=..150]`)) return
   const a = Math.random() * Math.PI * 2
   const x = Math.floor(p.x + Math.cos(a) * 12), z = Math.floor(p.z + Math.sin(a) * 12)
   s.runCommandSilent(`execute in ${p.level.dimension} positioned ${x} ${Math.floor(p.y)} ${z} positioned over motion_blocking_no_leaves run summon minecraft:wandering_trader ~ ~ ~ ` +

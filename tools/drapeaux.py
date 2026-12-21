@@ -325,8 +325,8 @@ def motifs(cli, srv):
         b = Image.new('RGBA', (64 * k, 64 * k), (0, 0, 0, 0))
         mb = m.resize((10 * k, 20 * k), Image.BOX).point(lambda v: 255 if v > 110 else 0)
         b.paste(Image.new('RGBA', mb.size, (255, 255, 255, 255)), (2 * k, 2 * k), mb)
-        for sous, i in (('banner', t), ('shield', b)):
-            d = cli / f'assets/dune/textures/entity/{sous}'; d.mkdir(parents=True, exist_ok=True)
+        for sous, i, q in ((s0, i0, q0) for s0, i0 in (('banner', t), ('shield', b)) for q0 in (cli, srv)):
+            d = q / f'assets/dune/textures/entity/{sous}'; d.mkdir(parents=True, exist_ok=True)
             i.save(d / f'maison_{n}.png')
         for q in (cli, srv):
             d = q / 'data/dune/banner_pattern'; d.mkdir(parents=True, exist_ok=True)
@@ -389,8 +389,8 @@ def bannieres(tex, cli, srv, planche):
         t.save(tex / f'toile_{n}.png')
         b = Image.new('RGBA', (64 * k, 64 * k), (0, 0, 0, 0))
         b.paste(im.resize((10 * k, 20 * k), Image.BOX), (2 * k, 2 * k))
-        for sous, i in (('banner', t), ('shield', b)):
-            d = cli / f'assets/dune/textures/entity/{sous}'; d.mkdir(parents=True, exist_ok=True)
+        for sous, i, q in ((s0, i0, q0) for s0, i0 in (('banner', t), ('shield', b)) for q0 in (cli, srv)):
+            d = q / f'assets/dune/textures/entity/{sous}'; d.mkdir(parents=True, exist_ok=True)
             i.save(d / f'maison_{n}_toile.png')
         for q in (cli, srv):
             d = q / 'data/dune/banner_pattern'; d.mkdir(parents=True, exist_ok=True)

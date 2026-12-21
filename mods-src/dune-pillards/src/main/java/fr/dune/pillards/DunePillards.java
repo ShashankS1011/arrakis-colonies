@@ -31,6 +31,10 @@ public class DunePillards {
         var jeu = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
         jeu.addListener(net.neoforged.neoforge.client.event.RenderLivingEvent.Pre.class, PnjRenderer::avant);
         jeu.addListener(net.neoforged.neoforge.client.event.RenderLivingEvent.Post.class, PnjRenderer::apres);
+        jeu.addListener(Tirs::apparition);
+        jeu.addListener(Tirs::son);
+        jeu.addListener(Tirs::rayons);
+        bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Tirs::enregistrer);   // apres MineColonies
         bus.addListener((net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent e) ->
             e.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) rm -> { if (rendu != null) rendu.vider(); }));
     }
@@ -137,21 +141,6 @@ public class DunePillards {
         }
         LOG.info("Armure du jeu masquee sur les tenues des Maisons");
         PnjRenderer.installer(e.getContext(), maisons);
-        int soldats = 0;
-        for (var type : BuiltInRegistries.ENTITY_TYPE) {
-            if (!BuiltInRegistries.ENTITY_TYPE.getKey(type).toString().equals("tacznpcs:npc")) continue;
-            Object hote = e.getRenderer((net.minecraft.world.entity.EntityType) type);
-            for (String champ : new String[]{"wideRenderer", "slimRenderer"}) try {
-                var f = hote.getClass().getDeclaredField(champ);
-                f.setAccessible(true);
-                habiller((LivingEntityRenderer) f.get(hote), maisons);
-                armures += CoucheArmure.poser((LivingEntityRenderer) f.get(hote), maisons);
-                soldats++;
-            } catch (Exception ex) {
-                LOG.warn("Soldats tacznpcs sans relief : {}", ex.toString());
-            }
-        }
-        LOG.info("Tenues posees sur {} modeles de soldats a arme a feu", soldats);
         LOG.info("Armures en relief posees sur {} types de pillards, {} types d'habitants", fixes, habitants);
     }
 }

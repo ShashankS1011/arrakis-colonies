@@ -20,3 +20,11 @@ function TJ(key, color) {
   if (color) o.color = color
   return JSON.stringify(o)
 }
+
+// Runs a command silently and returns its result (0 when it fails). runCommandSilent itself returns nothing.
+function resultat(s, cmd) {
+  let n = 0
+  const source = s.createCommandSourceStack().withSuppressedOutput().withCallback((ok, r) => { if (ok) n = r })
+  s.getCommands().performPrefixedCommand(source, cmd)
+  return n
+}

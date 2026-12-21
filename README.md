@@ -129,7 +129,7 @@ The pack was assembled from general mods, so many items do not belong to the set
 - **Two competing Arrakis dimensions**: `dunemm:arrakis` next to `dune:arrakis`. Its ores (diamond, emerald) bypass the spice and water economy. Keep one.
 - **Ad Astra** has no disabled planets: Moon, Mars, Venus, Mercury and Glacio are reachable, with off-theme mobs. Restrict it to our worlds.
 - **Cataclysm**: about a hundred fantasy mobs and 15 structures. Remove or hide.
-- **TaCZ**: modern firearms (AK, M16, Glock) that the lore does not support. Replace by lore weapons (crysknife, maula pistol, lasgun, stunner) or remove.
+- **TaCZ** (modern firearms) has been removed: the pack has its own dart guns and lasguns.
 - **MineColonies**: raiders are pirates, pharaohs, amazons and norsemen, and the 13 Stylecolonies styles are fantasy or non-Dune. Replace by House raiders and Dune styles.
 - **Waystones** (free teleport) and **Diesel Generators** (oil) conflict with the economy. Remove or rework.
 - **Packaging**: our own jars (`dunemm`, `dune-pillards`, `dune-guide`) have no packwiz entry, so a packwiz install loses them. Two mods have duplicate version entries.

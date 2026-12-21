@@ -78,7 +78,7 @@ EntityEvents.beforeHurt(e => {
   if (!p.isPlayer() || !hasItem(p, 'dune:holtzman_shield')) return
   const direct = e.source.immediate
   if (direct && e.source.actual && direct.id != e.source.actual.id) {
-    // projectile (arrow, TACZ bullet, trident...): the direct source is not the attacker
+    // projectile (dart, lasgun beam, arrow, trident...): the direct source is not the attacker
     p.level.playSound(null, p.block.pos, 'minecraft:block.beacon.deactivate', 'players', 0.6, 2)
     e.cancel()
   }
@@ -249,14 +249,14 @@ ItemEvents.rightClicked('dune:maker_hook', e => {
 
 ServerEvents.tick(e => {
   if (e.server.tickCount % 2) return
-  for (const id in wormRiders) {
+  Object.keys(wormRiders).forEach(id => {
     const st = wormRiders[id]
     const p = e.server.getPlayer(UUIDj.fromString(id))
-    if (!p) { if (st.lure.isAlive()) st.lure.discard(); delete wormRiders[id]; continue }
-    if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('sandworm_mod:')) { endRide(p, st, 'surv.ride_end'); continue }
+    if (!p) { if (st.lure.isAlive()) st.lure.discard(); delete wormRiders[id]; return }
+    if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('sandworm_mod:')) { endRide(p, st, 'surv.ride_end'); return }
     placeLure(st, p, 25)
     if (++st.t % 40 == 0) p.potionEffects.add('minecraft:resistance', 100, 4, false, false)
-  }
+  })
 })
 
 // cleanup of orphaned lures (server restart)

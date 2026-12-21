@@ -1,5 +1,7 @@
 # Mod audit
 
+> Update 2026-12-21: TaCZ and TaCZ NPCs are removed from the pack. Weapons are now KubeJS items drawn by `dune-pillards`; every TaCZ line below is history.
+
 Audit of the pack against `docs/VISION.md`: co-op, MineColonies, all Great Houses, one world per House, ship travel (Create Aeronautics), Dune in Minecraft rules.
 
 Date: 2026-12-21. Report only: no config, mod or script was changed.

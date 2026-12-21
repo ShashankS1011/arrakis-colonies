@@ -21,7 +21,7 @@ import java.util.Optional;
 
 /** Objets dessines par le mod : drapeaux (mat_, etendard_, fanion_) et armes en couches (relief/arme_<nom>.json). */
 class RenduObjets extends BlockEntityWithoutLevelRenderer {
-    private record Arme(ModelPart modele, ResourceLocation texture, ResourceLocation lueur, float longueur, boolean fusil) {}
+    private record Arme(ModelPart modele, ResourceLocation texture, ResourceLocation lueur, float longueur, float bas, boolean fusil) {}
     private final Map<String, Optional<Arme>> armes = new HashMap<>();
 
     RenduObjets() {
@@ -39,7 +39,8 @@ class RenduObjets extends BlockEntityWithoutLevelRenderer {
             var lueur = DunePillards.id("textures/relief/arme_" + nom + "_lueur.png");
             boolean brille = Minecraft.getInstance().getResourceManager().getResource(lueur).isPresent();
             return Optional.of(new Arme(CoucheRelief.cuire(j), DunePillards.id("textures/relief/arme_" + nom + ".png"),
-                brille ? lueur : null, j.get("longueur").getAsFloat(), j.get("fusil").getAsBoolean()));
+                brille ? lueur : null, j.get("longueur").getAsFloat(),
+                j.has("bas") ? j.get("bas").getAsFloat() : 4, j.get("fusil").getAsBoolean()));
         } catch (Exception ex) {
             DunePillards.LOG.warn("Arme illisible {} : {}", nom, ex.toString());
             return Optional.empty();
@@ -84,9 +85,9 @@ class RenduObjets extends BlockEntityWithoutLevelRenderer {
                 float s = 1.25f * 16 / a.longueur;
                 if (ctx == ItemDisplayContext.GROUND) s *= .6f;
                 pose.mulPose(Axis.ZP.rotationDegrees(-45));
-                if (ctx == ItemDisplayContext.GUI) pose.mulPose(Axis.YP.rotationDegrees(a.fusil ? 90 : 25));
+                pose.mulPose(Axis.YP.rotationDegrees(a.fusil ? 90 : 25));
                 pose.scale(s, s, s);
-                pose.translate(0, -a.longueur / 32 + 4 / 16f, 0);
+                pose.translate(0, -(a.longueur / 2 - a.bas) / 16, 0);
             }
             case FIRST_PERSON_LEFT_HAND, FIRST_PERSON_RIGHT_HAND -> {
                 pose.translate(0, .12f, 0);

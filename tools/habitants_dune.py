@@ -353,7 +353,7 @@ NOMS = dict(
   "Brisa Cade Dessa Etta Fay Greta Hanna Isla Jett Kira Lena Mags Nell Orla Petra Rook Sable Tess Vera Wren".split(),
   "Tuekson Sans-Balise Pique-Epice Courtedune Mainlourde Brisecale Faux-Sceau Doubleaile Longue-Vue Sable-Sec Cinq-Solaris Passe-Muraille Vire-Cap Rouillard Contrevent Boucanier Demi-Lune Coupe-Vent".split()))
 
-# soldats hors MineColonies (tacznpcs, husk Sardaukar) : textures dans dune_pillards, reliefs des pillards
+# soldats hors MineColonies (camp NPCs, husk Sardaukar) : textures dans dune_pillards, reliefs des pillards
 SOLDATS = {'harkonnen': {'guardsoldat': 'barbarian', 'guardcapitaine': 'chiefbarbarian'}, 'corrino': {'guardsardaukar': 'shieldmaiden'}}
 
 if __name__ == '__main__':

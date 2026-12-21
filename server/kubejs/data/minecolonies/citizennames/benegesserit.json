@@ -1,0 +1,42 @@
+{
+ "parts": 2,
+ "order": "WESTERN",
+ "male_firstname": [
+  "Aldric",
+  "Corvin",
+  "Tobias",
+  "Ansel"
+ ],
+ "female_firstname": [
+  "Helena",
+  "Irulan",
+  "Marta",
+  "Jessica",
+  "Lucilla",
+  "Mohiam",
+  "Sabine",
+  "Tamalane",
+  "Odrade",
+  "Anirul",
+  "Margot",
+  "Chenoeh",
+  "Wanna",
+  "Kiera",
+  "Elara",
+  "Dorotea"
+ ],
+ "surnames": [
+  "Mohiam",
+  "Aldrin",
+  "Valdis",
+  "Tarsen",
+  "Hessia",
+  "Gaius",
+  "Vorel",
+  "Lenthe",
+  "Ravenne",
+  "Sorel",
+  "Tarquin",
+  "Bethune"
+ ]
+}

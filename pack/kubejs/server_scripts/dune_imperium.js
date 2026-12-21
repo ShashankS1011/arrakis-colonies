@@ -15,7 +15,7 @@ ServerEvents.tick(e => {
   s.runCommandSilent('scoreboard players add @a[scores={dune_tax=0..}] dune_tax 1')
   s.runCommandSilent('title @a[scores={dune_tax=2}] actionbar ' + TJ('imperium.tribute_warning', 'gold'))
   s.players.forEach(p => {
-    const raid = s.runCommandSilent(`execute if entity ${p.username}[scores={dune_tax=3..}]`)
+    const raid = resultat(s, `execute if entity @a[name=${p.username},scores={dune_tax=3..}]`)
     if (!raid) return
     s.runCommandSilent(`title ${p.username} title ${TJ('imperium.sardaukar_title', 'dark_red')}`)
     s.runCommandSilent(`title ${p.username} subtitle ${TJ('imperium.sardaukar_sub', 'gray')}`)

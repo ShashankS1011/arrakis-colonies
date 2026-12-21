@@ -60,7 +60,7 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 | Weapons | 3 | `arme_lame_harkonnen` (black ribbed sword); lasgun/maula reliefs shared |
 | Shields | 1 | `holtzman_shield` item, `dune_survival.js`; no per-House look |
 | Banners | 3 | Full set: banner, emblem, pennant, pole, cloth; `/dune_drapeau` commands |
-| Structures, camps | 2 | Village "Giedi" 23/23 buildings; `dune_camps.js` spawns Harkonnen camps (tacz-npcs, AK47 etc.). No outposts, no Carthag |
+| Structures, camps | 2 | Village "Giedi" 23/23 buildings; `dune_camps.js` spawns Harkonnen camps (our own soldiers and weapons). No outposts, no Carthag |
 | Quests | 2 | Chapter `cf_harkonnen`; faction reputation `rep_harkonnen` in `dune_factions.js` |
 | World | 1 | `giedi_prime` dimension JSON (content unverified) |
 | Vehicles, ships | 0 | None |
@@ -309,7 +309,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 | Skills per player | 5 class trees (bene_gesserit, ginaz, mentat, planetologue, troupier); skills are per player in VISION | Not tied to Houses; per-House trees not designed. Whether class trees map to the Houses is not in lore notes | DEV, WRI |
 | Quests per House | 3 House chapters (Fremen, Atreides, Harkonnen) plus the faction choice "The Oath" (3 story lines) | Corrino, Smugglers, Bene Gesserit chapters; per story version (book / 1984 / 2021 / 2024) is unchecked in ROADMAP | WRI |
 | Translation | Quest lang only `en_us.snbt`; reputation texts, NPC and message strings in several scripts are in French | A single language policy; `fr_fr` lang for quests and Patchouli | WRI |
-| Items out of universe | Pillager textures derived from MineColonies still to replace (5 textures); `dune_camps.js` uses AK47 and tacz-npcs templateId "illagers" | Audit installed mods (TACZ guns, Create, Ad Astra, MineColonies blocks) and hide or reskin items not in the universe | DEV |
+| Items out of universe | Pillager textures derived from MineColonies still to replace (5 textures) | Audit installed mods (TACZ guns, Create, Ad Astra, MineColonies blocks) and hide or reskin items not in the universe | DEV |
 | Sandworm | sandworm_mod 1.2.0 (GeckoLib) | Compare with "Desert Behemoths" (ROADMAP) | DEV |
 | Multiplayer | Not verified (VISION gaps) | Test with several players: reputation, skills, camps | DEV |
 
