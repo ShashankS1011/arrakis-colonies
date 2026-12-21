@@ -1,36 +1,107 @@
-// Harkonnen camps: appear in the desert 60-120 blocks from a player,
-// palisade + tents + spice chest, 3-5 soldiers + a captain.
-// The garrison uses the MineColonies camp raiders: the client mod gives them Harkonnen armour and rifles.
-// Test: /dune_camp [player]   (op, forces a camp near the player, no roll and no sand check)
-//       /dune_camp_liste      (active camps)
+// Camps of the six factions: they appear in the desert 60-120 blocks from a player.
+// Five military camps (palisade, tents, banner, supply chest, 3-5 guards, a captain) and the
+// Bene Gesserit chapter house (sisters who trade, no soldiers).
+// A camp is friendly to its own House and its allies (DUNE_SIDES in dune_factions.js). Harkonnen and
+// Corrino camps attack everyone else; Atreides, Fremen and smuggler camps only attack their enemies.
+// Killing the captain breaks the camp: reward for an outsider, and the remaining guards disperse.
+// The guards are MineColonies camp raiders (they live without a colony).
+// Test: /dune_camp [player] [faction]   (op, forces a camp near the player, no roll and no sand check)
+//       /dune_camp_liste                (active camps)
 
 const CAMP = {
   periode: 6000,      // attempt every 5 min
   chance: 0.35,       // probability per attempt
-  max: 3,             // simultaneous active camps
-  duree: 72000,       // a camp counts as active for 1 h (ticks)
+  max: 4,             // simultaneous active camps
+  duree: 144000,      // a camp is struck after 2 h of game time (if nobody is around)
   ecart: 250,         // minimum distance between two camps
   alerte: 150,        // radius of the "camp spotted" message
-  aggro: 40           // radius within which soldiers target a player
+  aggro: 40           // radius within which guards target a player
 }
-// Garrison: riflemen (archers for the game) and one blade out of three.
-const NOM_SOLDAT = '{"text":"Harkonnen","color":"red"}'
-const NOM_CAPITAINE = '{"translate":"dune.npc.harkonnen_captain","color":"dark_red","bold":true}'
+
+// sword / archer / chief: MineColonies entity types; loot and reward: [item, count]
+const DUNE_CAMPS = {
+  harkonnen: { color: 'red', sword: 'campbarbarian', archer: 'camparcherbarbarian', chief: 'campchiefbarbarian',
+    blade: 'dune:lame_harkonnen', chiefBlade: 'dune:lame_kindjal', name: '{"text":"Harkonnen","color":"red"}', hp: 24, chiefHp: 60,
+    floor: 'smooth_sandstone', wall: 'spruce_fence', post: 'spruce_log', light: 'lantern', tent: ['red_wool', 'red_terracotta', 'black_wool'],
+    banner: 'white_banner[rotation=8]{patterns:[{pattern:"dune:maison_harkonnen_toile",color:"white"}]}',
+    loot: [['dunemm:spice', 24], ['dune:solari', 20], ['minecraft:iron_ingot', 6], ['minecraft:golden_apple', 1], ['dune:fusil_pistolet_harkonnen', 1]],
+    reward: [['dune:solari', 40], ['dunemm:spice', 24], ['dune:lame_kindjal', 1]] },
+  corrino: { color: 'yellow', sword: 'campshieldmaiden', archer: 'campnorsemenarcher', chief: 'campnorsemenchief',
+    blade: 'dune:lame_sardaukar', chiefBlade: 'dune:lame_sardaukar', name: '{"text":"Sardaukar","color":"yellow"}', hp: 30, chiefHp: 80,
+    floor: 'smooth_stone', wall: 'cobbled_deepslate_wall', post: 'polished_deepslate', light: 'soul_lantern', tent: ['light_gray_wool', 'yellow_terracotta', 'gray_wool'],
+    banner: 'white_banner[rotation=8]{patterns:[{pattern:"dune:maison_corrino_toile",color:"white"}]}',
+    loot: [['dune:solari', 30], ['dunemm:plasteel_ingot', 4], ['minecraft:iron_ingot', 8], ['minecraft:golden_carrot', 8], ['dune:plasteel_sheet', 4]],
+    reward: [['dune:solari', 60], ['dunemm:plasteel_ingot', 8], ['dune:lame_sardaukar', 1]] },
+  atreides: { color: 'green', sword: 'campamazonspearman', archer: 'campamazon', chief: 'campamazonchief',
+    blade: 'dune:lame_atreides', chiefBlade: 'dune:lame_atreides', name: '{"text":"Atreides","color":"green"}', hp: 26, chiefHp: 60,
+    floor: 'cut_sandstone', wall: 'oak_fence', post: 'stripped_oak_log', light: 'lantern', tent: ['green_wool', 'white_wool', 'green_terracotta'],
+    banner: 'white_banner[rotation=8]{patterns:[{pattern:"dune:maison_atreides_toile",color:"white"}]}',
+    loot: [['dune:literjon', 1], ['dunemm:plasteel_ingot', 4], ['minecraft:iron_ingot', 6], ['minecraft:bread', 12], ['dune:solari', 10]],
+    reward: [['dune:solari', 30], ['dunemm:plasteel_ingot', 6], ['dune:lame_atreides', 1]] },
+  fremen: { color: 'gold', sword: 'campmummy', archer: 'camparchermummy', chief: 'camppharao',
+    blade: 'dune:lame_crys', chiefBlade: 'dune:lame_crys', name: '{"text":"Fedaykin","color":"gold"}', hp: 26, chiefHp: 60,
+    floor: 'sandstone', wall: 'sandstone_wall', post: 'chiseled_sandstone', light: 'lantern', tent: ['brown_wool', 'terracotta', 'yellow_terracotta'],
+    banner: 'white_banner[rotation=8]{patterns:[{pattern:"dune:maison_fremen_toile",color:"white"}]}',
+    loot: [['dune:literjon', 2], ['dunemm:spice', 16], ['minecraft:cactus', 8], ['dunemm:mesquite_sapling', 2], ['dunemm:plastic_fibers', 8]],
+    reward: [['dunemm:spice', 32], ['dune:literjon', 2], ['dune:lame_crys', 1]] },
+  smugglers: { color: 'dark_aqua', sword: 'camppirate', archer: 'camparcherpirate', chief: 'campchiefpirate',
+    blade: 'dune:lame_contrebande', chiefBlade: 'dune:lame_contrebande', name: '{"translate":"dune.npc.smuggler","color":"dark_aqua"}', hp: 24, chiefHp: 60,
+    floor: 'coarse_dirt', wall: 'dark_oak_fence', post: 'stripped_dark_oak_log', light: 'lantern', tent: ['brown_wool', 'cyan_terracotta', 'gray_wool'],
+    banner: 'white_banner[rotation=8]{patterns:[{pattern:"dune:maison_contrebande_toile",color:"white"}]}',
+    loot: [['dune:solari', 30], ['create:brass_ingot', 6], ['create:zinc_ingot', 8], ['minecraft:copper_ingot', 16], ['minecraft:andesite', 32]],
+    reward: [['dune:solari', 70], ['create:brass_ingot', 12], ['dune:fusil_maula', 1]] },
+  bene_gesserit: { color: 'light_purple', chapter: true,
+    loot: [['minecraft:honey_bottle', 4], ['minecraft:book', 6], ['minecraft:golden_apple', 1], ['dune:literjon', 1]] }
+}
+// Off-world supplies found in every military chest (nothing of this exists under the sand)
+const DUNE_CAMP_SUPPLIES = [['minecraft:andesite', 24], ['create:zinc_ingot', 6], ['minecraft:copper_ingot', 12],
+  ['minecraft:iron_ingot', 6], ['dunemm:plastic_fibers', 6], ['minecraft:cactus', 4], ['dunemm:mesquite_planks', 24]]
+
 const attribut = (id, v) => `{id:"${id}",base:${v}d}`
-const soldat = (pos, tags, tireur) => `summon minecolonies:${tireur ? 'camparcherbarbarian' : 'campbarbarian'} ${pos} ` +
-  `{CustomName:'${NOM_SOLDAT}',Tags:["harkonnen","dune_camp"${tags}],PersistenceRequired:1b,` +
-  `HandItems:[{id:"${tireur ? 'minecraft:bow' : 'dune:lame_harkonnen'}",count:1},{}],HandDropChances:[0f,0f],Health:24f,` +
-  `attributes:[${attribut('minecraft:generic.max_health', 24)},${attribut('minecraft:generic.armor', 6)},${attribut('minecolonies:mc_mob_damage', 4)}]}`
-const capitaine = (pos, tags) => `summon minecolonies:campchiefbarbarian ${pos} ` +
-  `{CustomName:'${NOM_CAPITAINE}',Tags:["harkonnen","dune_camp","harkonnen_capitaine"${tags}],PersistenceRequired:1b,` +
-  `HandItems:[{id:"dune:lame_kindjal",count:1},{}],HandDropChances:[0f,0f],Health:60f,` +
-  `attributes:[${attribut('minecraft:generic.max_health', 60)},${attribut('minecraft:generic.armor', 14)},${attribut('minecolonies:mc_mob_damage', 6)}]}`
+const campTags = (f, tags) => `"dune_camp","camp_${f}"${f == 'harkonnen' ? ',"harkonnen"' : ''}${tags}`
+const garde = (f, pos, tags, tireur) => {
+  const k = DUNE_CAMPS[f]
+  return `summon minecolonies:${tireur ? k.archer : k.sword} ${pos} ` +
+    `{CustomName:'${k.name}',Tags:[${campTags(f, tags)}],PersistenceRequired:1b,` +
+    `HandItems:[{id:"${tireur ? 'minecraft:bow' : k.blade}",count:1},{}],HandDropChances:[0f,0f],Health:${k.hp}f,` +
+    `attributes:[${attribut('minecraft:generic.max_health', k.hp)},${attribut('minecraft:generic.armor', 6)},${attribut('minecolonies:mc_mob_damage', 4)}]}`
+}
+// The captain: a small boss, bigger, tougher, hard to knock back
+const capitaine = (f, pos, tags) => {
+  const k = DUNE_CAMPS[f]
+  return `summon minecolonies:${k.chief} ${pos} ` +
+    `{CustomName:'{"translate":"dune.npc.${f}_captain","color":"${k.color}","bold":true}',` +
+    `Tags:[${campTags(f, ',"dune_capitaine"' + (f == 'harkonnen' ? ',"harkonnen_capitaine"' : '') + tags)}],PersistenceRequired:1b,` +
+    `HandItems:[{id:"${k.chiefBlade}",count:1},{}],HandDropChances:[0f,0f],Health:${k.chiefHp}f,` +
+    `attributes:[${attribut('minecraft:generic.max_health', k.chiefHp)},${attribut('minecraft:generic.armor', 14)},` +
+    `${attribut('minecraft:generic.knockback_resistance', 0.6)},${attribut('minecraft:generic.scale', 1.15)},${attribut('minecolonies:mc_mob_damage', 6)}]}`
+}
 
 const getCamps = s => {
   const raw = String(s.persistentData.getString('dune_camps') || '')
   try { return raw ? JSON.parse(raw) : [] } catch (err) { return [] }
 }
 const setCamps = (s, l) => s.persistentData.putString('dune_camps', JSON.stringify(l))
+// Camps whose survivors must leave (captain dead or camp struck). Their guards are removed once loaded.
+const campsFinis = s => String(s.persistentData.getString('dune_camps_finis') || '').split(',').filter(x => x != '')
+const finirCamp = (s, id) => {
+  const l = campsFinis(s)
+  if (l.indexOf(id) < 0) l.push(id)
+  s.persistentData.putString('dune_camps_finis', l.slice(-300).join(','))
+  setCamps(s, getCamps(s).filter(c => c.id != id))
+}
+// Game time survives restarts (tickCount does not)
+const campNow = s => Number(s.overworld().getGameTime())
+const joueurs = s => { const l = []; s.players.forEach(p => l.push(p)); return l }
+const campOccupe = (s, c) => joueurs(s).some(q => String(q.level.dimension) == c.dim && Math.hypot(q.x - c.x, q.z - c.z) < CAMP.alerte)
+// Active camps; the ones past their time are struck. Records of older versions (no g) are dropped.
+const actifs = s => {
+  const now = campNow(s)
+  getCamps(s).filter(c => c.g != null && now - c.g >= CAMP.duree && !campOccupe(s, c)).forEach(c => finirCamp(s, c.id))
+  const l = getCamps(s).filter(c => c.g != null)
+  setCamps(s, l)
+  return l
+}
 // Is the ground there sand? (block tags read directly: runCommandSilent gives no usable result)
 const surSable = (level, x, z) => {
   for (let y = 200; y > 20; y--) {
@@ -40,69 +111,124 @@ const surSable = (level, x, z) => {
   }
   return false
 }
-const actifs = s => {
-  const l = getCamps(s).filter(c => s.tickCount - c.t < CAMP.duree && s.tickCount >= c.t)
-  setCamps(s, l)
-  return l
+const campIdDe = ent => {
+  let id = ''
+  ent.tags.forEach(t => { const n = String(t); if (n.indexOf('dune_camp_') == 0) id = n.substring(10) })
+  return id
 }
-
-const estHarkonnen = p => String(p.persistentData.getString('faction')) == 'harkonnen'
 const aAttaque = (ent, p) => { const m = ent.getLastHurtByMob(); return m != null && m.isPlayer() && m.username == p.username }
-const joueurs = s => { const l = []; s.players.forEach(p => l.push(p)); return l }
 const direction = (dx, dz) => TR('dir.' + ((Math.round(Math.atan2(dz, dx) / (Math.PI / 4)) + 8) % 8))
 
-// Builds the camp; all commands are relative to the centre placed on the surface.
-const construire = (s, dim, x, z, id) => {
+// Does the camp of faction f treat this player as an enemy? rancune = players who struck that camp.
+const campHostile = (p, f, rancune) => {
+  const mine = getFaction(p)
+  if (duneIsFriend(mine, f)) return false
+  if (f == 'harkonnen' || f == 'corrino') return true
+  return DUNE_SIDES[f].enemies.indexOf(mine) >= 0 || getRep(p, f) <= -20 || rancune.indexOf(String(p.username)) >= 0
+}
+const rancuneDe = (s, id) => { const c = getCamps(s).find(k => k.id == id); return c && c.rancune ? c.rancune : [] }
+
+// Chest content as /setblock NBT
+const coffre = items => 'chest[facing=north]{Items:[' +
+  items.map((o, i) => `{Slot:${i * 2}b,id:"${o[0]}",count:${o[0] == 'dune:literjon' || o[1] == 1 ? o[1] : Math.max(1, Math.round(o[1] * (0.6 + Math.random() * 0.8)))}}`).join(',') + ']}'
+
+// Commands are relative to the centre placed on the surface: nothing may cover the centre column
+// before the last command, or the surface (and everything after it) would move up.
+const campCommandes = (s, dim, x, z) => {
   const at = `execute in ${dim} positioned ${x} 320 ${z} positioned over motion_blocking_no_leaves run `
-  const r = c => s.runCommandSilent(at + c)
-  // Four walls, 2 high ("fill hollow" on 2 layers would fill the inside too)
-  const murs = (a, b, c, d, bloc) => {
-    r(`fill ~${a} ~ ~${b} ~${c} ~1 ~${b} ${bloc}`)
-    r(`fill ~${a} ~ ~${d} ~${c} ~1 ~${d} ${bloc}`)
-    r(`fill ~${a} ~ ~${b} ~${a} ~1 ~${d} ${bloc}`)
-    r(`fill ~${c} ~ ~${b} ~${c} ~1 ~${d} ${bloc}`)
-  }
-  r('fill ~-8 ~ ~-8 ~8 ~5 ~8 air')
-  r('fill ~-7 ~-1 ~-7 ~7 ~-1 ~7 smooth_sandstone')
-  murs(-7, -7, 7, 7, 'spruce_fence')                     // palisade
-  r('fill ~-1 ~ ~-7 ~1 ~1 ~-7 air')                      // north entrance
+  return c => s.runCommandSilent(at + c)
+}
+// Four walls ("fill hollow" on 2 layers would fill the inside too)
+const campMurs = (r, a, b, c, d, y1, y2, bloc) => {
+  r(`fill ~${a} ~${y1} ~${b} ~${c} ~${y2} ~${b} ${bloc}`)
+  r(`fill ~${a} ~${y1} ~${d} ~${c} ~${y2} ~${d} ${bloc}`)
+  r(`fill ~${a} ~${y1} ~${b} ~${a} ~${y2} ~${d} ${bloc}`)
+  r(`fill ~${c} ~${y1} ~${b} ~${c} ~${y2} ~${d} ${bloc}`)
+}
+
+const construireCamp = (s, dim, x, z, id, f) => {
+  const k = DUNE_CAMPS[f], r = campCommandes(s, dim, x, z)
+  r('fill ~-8 ~ ~-8 ~8 ~6 ~8 air')
+  r(`fill ~-7 ~-1 ~-7 ~7 ~-1 ~7 ${k.floor}`)
+  campMurs(r, -7, -7, 7, 7, 0, 0, k.wall)                 // palisade
+  r('fill ~-1 ~ ~-7 ~1 ~ ~-7 air')                        // north entrance
   ;[[-7, -7], [7, -7], [-7, 7], [7, 7]].forEach(([a, b]) => {
-    r(`fill ~${a} ~ ~${b} ~${a} ~2 ~${b} spruce_log`)
-    r(`setblock ~${a} ~3 ~${b} lantern`)
+    r(`fill ~${a} ~ ~${b} ~${a} ~2 ~${b} ${k.post}`)
+    r(`setblock ~${a} ~3 ~${b} ${k.light}`)
   })
   // tents: [x1, z1, x2, z2, walls, roof, opening(x,z)]
-  ;[[-6, -5, -2, -1, 'red_wool', 'red_terracotta', -4, -1],
-    [2, -5, 6, -1, 'black_wool', 'red_terracotta', 4, -1],
-    [2, 2, 6, 6, 'red_terracotta', 'black_wool', 4, 2]].forEach(([a, b, c, d, mur, toit, ox, oz]) => {
-    murs(a, b, c, d, mur)
+  ;[[-6, -5, -2, -1, k.tent[0], k.tent[1], -4, -1],
+    [2, -5, 6, -1, k.tent[2], k.tent[1], 4, -1],
+    [2, 2, 6, 6, k.tent[1], k.tent[2], 4, 2]].forEach(([a, b, c, d, mur, toit, ox, oz]) => {
+    campMurs(r, a, b, c, d, 0, 1, mur)
     r(`fill ~${a} ~2 ~${b} ~${c} ~2 ~${d} ${toit}`)
     r(`fill ~${a + 1} ~3 ~${b + 1} ~${c - 1} ~3 ~${d - 1} ${toit}`)
     r(`fill ~${ox} ~ ~${oz} ~${ox} ~1 ~${oz} air`)
   })
-  r('setblock ~-5 ~ ~5 white_banner[rotation=8]{patterns:[{pattern:"dune:maison_harkonnen_toile",color:"white"}]}')
+  // what makes each camp recognisable from afar
+  if (f == 'harkonnen') ['~-6 ~ ~2', '~-6 ~ ~3'].forEach(q => r(`setblock ${q} blast_furnace`))
+  if (f == 'corrino') { r('fill ~-6 ~ ~2 ~-6 ~4 ~2 polished_deepslate_wall'); r('setblock ~-6 ~5 ~2 gold_block'); r('setblock ~-2 ~ ~-7 chiseled_deepslate'); r('setblock ~2 ~ ~-7 chiseled_deepslate') }
+  if (f == 'atreides') { r('setblock ~-6 ~ ~2 water_cauldron[level=3]'); r('setblock ~-6 ~ ~3 composter'); r('setblock ~-2 ~1 ~-7 green_carpet'); r('setblock ~2 ~1 ~-7 green_carpet') }
+  if (f == 'fremen') { r('fill ~-6 ~ ~1 ~-6 ~ ~3 water_cauldron[level=3]'); r('setblock ~-4 ~ ~2 loom') }
+  if (f == 'smugglers') { r('fill ~-6 ~ ~1 ~-6 ~1 ~3 barrel'); r('setblock ~-5 ~ ~1 barrel'); r('setblock ~-4 ~ ~3 cartography_table') }
+  r(`setblock ~-5 ~ ~5 ${k.banner}`)
   r('setblock ~-3 ~ ~5 barrel')
-  r('setblock ~4 ~ ~4 chest[facing=north]{Items:[' + [
-    `{Slot:0b,id:"dunemm:spice",count:${8 + Math.floor(Math.random() * 17)}}`,
-    `{Slot:1b,id:"dunemm:spice",count:${4 + Math.floor(Math.random() * 9)}}`,
-    `{Slot:4b,id:"dune:solari",count:${10 + Math.floor(Math.random() * 21)}}`,
-    `{Slot:9b,id:"minecraft:bread",count:6}`,
-    `{Slot:10b,id:"minecraft:iron_ingot",count:${2 + Math.floor(Math.random() * 5)}}`,
-    `{Slot:13b,id:"minecraft:golden_apple",count:1}`,
-    `{Slot:16b,id:"minecraft:iron_nugget",count:${12 + Math.floor(Math.random() * 21)}}`,
-    `{Slot:22b,id:"${Math.random() < 0.3 ? 'dune:fusil_harkonnen' : 'dune:fusil_pistolet_harkonnen'}",count:1}`
-  ].join(',') + ']}')
+  const supplies = DUNE_CAMP_SUPPLIES.slice().sort(() => Math.random() - 0.5).slice(0, 4)
+  r('setblock ~4 ~ ~4 ' + coffre(k.loot.concat(supplies)))
   // garrison
   const n = 3 + Math.floor(Math.random() * 3)
-  const pos = [[-4, -3], [4, -3], [-3, 2], [0, -5], [2, 1]]
-  const tag = 'dune_camp_' + id
-  for (let i = 0; i < n; i++) r(soldat(`~${pos[i][0]} ~ ~${pos[i][1]}`, `,"${tag}"`, i % 3 != 2))
-  r(capitaine('~4 ~ ~5', `,"${tag}"`))
+  const pos = [[-4, -3], [4, -3], [-2, 2], [0, -5], [2, 1]]
+  const tag = `,"dune_camp_${id}"`
+  for (let i = 0; i < n; i++) r(garde(f, `~${pos[i][0]} ~ ~${pos[i][1]}`, tag, i % 3 != 2))
+  r(capitaine(f, '~4 ~ ~5', tag))
   r('setblock ~ ~ ~ campfire')   // last: it raises the surface every command starts from
-  return n
+}
+
+// Bene Gesserit chapter house: a small closed hall south of a courtyard, three sisters, no soldiers
+const DUNE_SOEURS_OFFRES = [['dunemm:spice', 4, 'dune:literjon', 1], ['dunemm:spice', 6, 'minecraft:golden_apple', 1],
+  ['dune:solari', 8, 'minecraft:experience_bottle', 8], ['dune:solari', 4, 'minecraft:honey_bottle', 3], ['dunemm:spice', 3, 'minecraft:book', 4]]
+  .map(o => `{buy:{id:"${o[0]}",count:${o[1]}},sell:{id:"${o[2]}",count:${o[3]}},maxUses:16,rewardExp:0b}`).join(',')
+const soeur = (pos, mere, tag) => `summon minecraft:villager ${pos} {CustomName:'{"translate":"dune.npc.${mere ? 'reverend_mother' : 'sister'}","color":"light_purple"}',` +
+  `Tags:["bene_gesserit"${mere ? ',"dune_capitaine"' : ''},${tag}],PersistenceRequired:1b,Xp:250,` +
+  `VillagerData:{profession:"minecraft:cleric",type:"minecraft:desert",level:5}${mere ? `,Offers:{Recipes:[${DUNE_SOEURS_OFFRES}]}` : ''}}`
+
+const construireChapitre = (s, dim, x, z, id) => {
+  const k = DUNE_CAMPS.bene_gesserit, r = campCommandes(s, dim, x, z)
+  r('fill ~-7 ~ ~-7 ~7 ~7 ~8 air')
+  r('fill ~-6 ~-1 ~-6 ~6 ~-1 ~7 polished_andesite')
+  campMurs(r, -5, 1, 5, 7, 0, 3, 'deepslate_bricks')
+  r('fill ~-5 ~4 ~1 ~5 ~4 ~7 deepslate_tiles')
+  r('fill ~-3 ~5 ~3 ~3 ~5 ~5 deepslate_tile_slab')
+  r('fill ~-4 ~ ~2 ~4 ~ ~6 purple_carpet')
+  r('setblock ~ ~ ~1 dark_oak_fence_gate[facing=south]'); r('setblock ~ ~1 ~1 air')
+  ;[-3, 3].forEach(a => r(`fill ~${a} ~1 ~1 ~${a} ~2 ~1 purple_stained_glass_pane`))
+  r('fill ~-4 ~ ~6 ~-2 ~2 ~6 bookshelf')
+  r('fill ~2 ~ ~6 ~4 ~2 ~6 bookshelf')
+  r('setblock ~ ~ ~6 lectern[facing=north]')
+  ;[[-4, 2], [4, 2]].forEach(([a, b]) => r(`setblock ~${a} ~ ~${b} lantern`))
+  r('setblock ~4 ~ ~4 ' + coffre(k.loot))
+  ;[-4, 4].forEach(a => {
+    r(`fill ~${a} ~ ~-4 ~${a} ~2 ~-4 deepslate_brick_wall`)
+    r(`setblock ~${a} ~3 ~-4 soul_lantern`)
+  })
+  r('setblock ~-2 ~ ~-2 purple_banner[rotation=8]{patterns:[{pattern:"minecraft:circle",color:"black"}]}')
+  r('setblock ~2 ~ ~-2 purple_banner[rotation=8]{patterns:[{pattern:"minecraft:circle",color:"black"}]}')
+  const tag = `"dune_camp_${id}"`
+  r(soeur('~ ~ ~5', true, tag))
+  r(soeur('~-3 ~ ~4', false, tag))
+  r(soeur('~3 ~ ~3', false, tag))
+  r('setblock ~ ~ ~ water_cauldron[level=3]')   // last, see campCommandes
+}
+
+// Which faction shows up: the player's own House a little more often, so its camps can be found
+const campAuHasard = p => {
+  const mine = getFaction(p), sac = []
+  Object.keys(DUNE_CAMPS).forEach(f => { sac.push(f); if (f == mine) sac.push(f, f); if (f == 'harkonnen') sac.push(f) })
+  return sac[Math.floor(Math.random() * sac.length)]
 }
 
 // One attempt at a random spot. Kept apart from the loop: Rhino refuses a const declared twice in a loop body.
-const essayerCamp = (p, force, camps) => {
+const essayerCamp = (p, force, camps, f) => {
   const s = p.server
   const dim = String(p.level.dimension)
   const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 60
@@ -111,20 +237,22 @@ const essayerCamp = (p, force, camps) => {
   // no other player nearby
   if (joueurs(s).some(q => String(q.level.dimension) == dim && Math.hypot(q.x - x, q.z - z) < 55)) return null
   if (!force && !surSable(p.level, x, z)) return null
-  const id = String(s.tickCount) + '_' + Math.floor(Math.random() * 1000)
-  const n = construire(s, dim, x, z, id)
-  camps.push({ id: id, dim: dim, x: x, z: z, t: s.tickCount })
+  const id = String(campNow(s)) + '_' + Math.floor(Math.random() * 1000)
+  if (DUNE_CAMPS[f].chapter) construireChapitre(s, dim, x, z, id)
+  else construireCamp(s, dim, x, z, id, f)
+  camps.push({ id: id, f: f, dim: dim, x: x, z: z, g: campNow(s), rancune: [] })
   setCamps(s, camps)
-  console.info(`[dune_camps] camp ${id} (${n}+1 PNJ) en ${dim} ${x} ${z}`)
-  return { x: x, z: z }
+  console.info(`[dune_camps] ${f} camp ${id} in ${dim} ${x} ${z}`)
+  return { x: x, z: z, f: f }
 }
 
-// Tries to place a camp around the player. force = ignores the sand check.
-const lancerCamp = (p, force) => {
+// Tries to place a camp around the player. force = ignores the sand check. f = faction or null (random).
+const lancerCamp = (p, force, f) => {
   const camps = actifs(p.server)
   if (!force && camps.length >= CAMP.max) return null
+  const qui = f || campAuHasard(p)
   let lieu = null
-  for (let essai = 0; essai < 8 && !lieu; essai++) lieu = essayerCamp(p, force, camps)
+  for (let essai = 0; essai < 8 && !lieu; essai++) lieu = essayerCamp(p, force, camps, qui)
   return lieu
 }
 
@@ -134,61 +262,122 @@ ServerEvents.tick(e => {
   if (s.tickCount % CAMP.periode != 0 || Math.random() > CAMP.chance) return
   const ps = joueurs(s).filter(p => !p.isSpectator() && !p.isCreative())
   if (ps.length == 0) return
-  lancerCamp(ps[Math.floor(Math.random() * ps.length)], false)
+  lancerCamp(ps[Math.floor(Math.random() * ps.length)], false, null)
 })
 
-// Proximity message + aggression toward players (never toward a Harkonnen player who has not attacked them)
+// Proximity message, survivors leaving broken camps, friend or foe
 ServerEvents.tick(e => {
   const s = e.server
   if (s.tickCount % 40 != 0) return
   const camps = s.tickCount % 200 == 0 ? actifs(s) : null
+  const finis = campsFinis(s)
   s.players.forEach(p => {
-    if (p.isSpectator()) return
     const dim = String(p.level.dimension)
-    if (camps) camps.forEach(c => {
+    const partants = []
+    p.level.getEntities().forEach(ent => {
+      const id = campIdDe(ent)
+      if (id != '' && finis.indexOf(id) >= 0) { partants.push(ent); return }
+      if (p.isSpectator() || !ent.tags.contains('dune_camp') || !ent.isAlive() || ent.distanceTo(p) > CAMP.aggro) return
+      if (!ent.getThreatTable) return
+      const hostile = campHostile(p, duneCampOf(ent), id == '' ? [] : rancuneDe(s, id))
+      if (hostile && p.isCreative()) return
+      const menaces = ent.getThreatTable()
+      const cible = menaces.getTargetMob()
+      if (!hostile) {
+        if (cible && cible.isPlayer() && cible.username == p.username && !aAttaque(ent, p)) menaces.removeCurrentTarget()
+      } else if (!cible || !cible.isAlive()) menaces.addThreat(p, 5)
+    })
+    partants.forEach(ent => ent.discard())
+    if (p.isSpectator() || !camps) return
+    camps.forEach(c => {
       if (c.dim != dim) return
       const d = Math.hypot(c.x - p.x, c.z - p.z)
       if (d > CAMP.alerte || p.persistentData.getString('camp_vu') == c.id) return
       p.persistentData.putString('camp_vu', c.id)
-      p.tell(TR('camp.signalled', Math.round(d), direction(c.x - p.x, c.z - p.z)).color('red'))
-      s.runCommandSilent(`execute as ${p.username} at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.6 1`)
-    })
-    const ami = estHarkonnen(p)
-    if (p.isCreative() && !ami) return
-    p.level.getEntities().forEach(ent => {
-      if (!ent.tags.contains('dune_camp') || !ent.isAlive() || ent.distanceTo(p) > CAMP.aggro) return
-      if (!ent.getThreatTable) return
-      const menaces = ent.getThreatTable()
-      const cible = menaces.getTargetMob()
-      if (ami) {
-        if (cible && cible.isPlayer() && cible.username == p.username && !aAttaque(ent, p)) menaces.removeCurrentTarget()
-      } else if (!cible || !cible.isAlive()) menaces.addThreat(p, 5)
+      const hostile = campHostile(p, c.f, c.rancune || [])
+      p.tell(TR('camp.spotted', TR('faction.' + c.f), Math.round(d), direction(c.x - p.x, c.z - p.z)).color(DUNE_CAMPS[c.f].color))
+      if (hostile) s.runCommandSilent(`execute as ${p.username} at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.6 1`)
     })
   })
 })
 
-// A House does not shoot its own: covers the short moment before the target is dropped.
+// A camp does not hurt its friends; striking an outsider-tolerant camp turns that camp against the player.
 EntityEvents.beforeHurt(e => {
-  const p = e.entity
+  const cible = e.entity
   const tireur = e.source.actual
-  if (!tireur || !p.isPlayer() || !tireur.tags.contains('dune_camp')) return
-  if (estHarkonnen(p) && !aAttaque(tireur, p)) e.cancel()
+  if (!tireur) return
+  if (cible.isPlayer()) {
+    if (!tireur.tags.contains('dune_camp')) return
+    let id = campIdDe(tireur)
+    if (!campHostile(cible, duneCampOf(tireur), id == '' ? [] : rancuneDe(cible.server, id)) && !aAttaque(tireur, cible)) e.cancel()
+    return
+  }
+  if (!tireur.isPlayer() || !cible.tags.contains('dune_camp')) return
+  const camp = campIdDe(cible)
+  if (camp == '' || duneIsFriend(getFaction(tireur), duneCampOf(cible))) return
+  const l = getCamps(tireur.server), c = l.find(k => k.id == camp)
+  if (!c) return
+  if (!c.rancune) c.rancune = []
+  if (c.rancune.indexOf(String(tireur.username)) >= 0) return
+  c.rancune.push(String(tireur.username))
+  setCamps(tireur.server, l)
+})
+
+// The captain falls (or the Reverend Mother): the camp is broken
+EntityEvents.death(e => {
+  const ent = e.entity
+  if (!ent.tags.contains('dune_capitaine')) return
+  const id = campIdDe(ent)
+  if (id == '') return                              // fortress captains of the world generation
+  const s = ent.server
+  if (campsFinis(s).indexOf(id) >= 0) return
+  finirCamp(s, id)
+  const p = e.source.player
+  if (!p || ent.tags.contains('bene_gesserit')) return
+  const f = duneCampOf(ent), mine = getFaction(p)
+  if (duneIsFriend(mine, f)) return                 // no spoils for turning on your own
+  DUNE_CAMPS[f].reward.forEach(o => s.runCommandSilent(`give ${p.username} ${o[0]} ${o[1]}`))
+  s.runCommandSilent(`xp add ${p.username} 5 levels`)
+  if (mine != '' && DUNE_SIDES[f].enemies.indexOf(mine) >= 0) { let m = {}; m[mine] = 5; addReps(p, m, 'camp_destroyed') }
+  p.tell(TR('camp.broken', TR('faction.' + f)).color('gold'))
+})
+
+// Friends of a camp: the captain (or the Reverend Mother) hands out rations once per camp
+ItemEvents.entityInteracted(e => {
+  const ent = e.target, p = e.entity
+  if (String(e.hand) != 'MAIN_HAND' || !ent.tags.contains('dune_capitaine')) return
+  const id = campIdDe(ent)
+  if (id == '') return
+  const soeurs = ent.tags.contains('bene_gesserit')
+  const f = soeurs ? 'bene_gesserit' : duneCampOf(ent)
+  if (soeurs ? getRep(p, f) < 0 : campHostile(p, f, rancuneDe(p.server, id))) return
+  if (!soeurs && !duneIsFriend(getFaction(p), f)) return
+  const deja = String(p.persistentData.getString('camp_rations') || '').split(',')
+  if (deja.indexOf(id) >= 0) return
+  deja.push(id)
+  p.persistentData.putString('camp_rations', deja.slice(-50).join(','))
+  const s = p.server
+  ;['minecraft:bread 8', 'dune:literjon 1', 'dune:solari 6'].forEach(o => s.runCommandSilent(`give ${p.username} ${o}`))
+  if (soeurs) s.runCommandSilent(`effect give ${p.username} minecraft:regeneration 30 1`)
+  p.tell(TR(soeurs ? 'camp.blessing' : 'camp.rations').color(DUNE_CAMPS[f].color))
 })
 
 ServerEvents.commandRegistry(e => {
   const { commands: C, arguments: A } = e
-  const go = (c, p) => {
-    const r = lancerCamp(p, true)
-    c.source.sendSystemMessage((r ? TR('camp.admin_created', r.x, r.z) : TR('camp.admin_fail')))
+  const go = (c, p, f) => {
+    const r = lancerCamp(p, true, f)
+    c.source.sendSystemMessage((r ? TR('camp.admin_made', TR('faction.' + r.f), r.x, r.z) : TR('camp.admin_fail')))
     return r ? 1 : 0
   }
+  const cible = C.argument('joueur', A.PLAYER.create(e)).executes(c => go(c, A.PLAYER.getResult(c, 'joueur'), null))
+  Object.keys(DUNE_CAMPS).forEach(f => cible.then(C.literal(f).executes(c => go(c, A.PLAYER.getResult(c, 'joueur'), f))))
   e.register(C.literal('dune_camp').requires(s => s.hasPermission(2))
-    .executes(c => go(c, c.source.playerOrException))
-    .then(C.argument('joueur', A.PLAYER.create(e)).executes(c => go(c, A.PLAYER.getResult(c, 'joueur')))))
+    .executes(c => go(c, c.source.playerOrException, null))
+    .then(cible))
   e.register(C.literal('dune_camp_liste').requires(s => s.hasPermission(2))
     .executes(c => {
       const l = actifs(c.source.server)
-      c.source.sendSystemMessage((l.length ? Text.of(l.map(k => `${k.id} ${k.dim} ${k.x} ${k.z}`).join('\n')) : TR('camp.admin_none')))
+      c.source.sendSystemMessage((l.length ? Text.of(l.map(k => `${k.f} ${k.id} ${k.dim} ${k.x} ${k.z}`).join('\n')) : TR('camp.admin_none')))
       return l.length
     }))
 })
@@ -202,8 +391,8 @@ ServerEvents.tick(e => {
   s.players.forEach(p => {
     const at = `execute at ${p.username} as @e[type=marker,distance=..48,tag=`
     if (!resultat(s, `${at}dune_spawn,limit=1] if entity @s`)) return
-    s.runCommandSilent(`${at}harkonnen_g] at @s run ${soldat('~ ~ ~', '', Math.random() < 0.7)}`)
-    s.runCommandSilent(`${at}harkonnen_capitaine] at @s run ${capitaine('~ ~ ~', '')}`)
+    s.runCommandSilent(`${at}harkonnen_g] at @s run ${garde('harkonnen', '~ ~ ~', '', Math.random() < 0.7)}`)
+    s.runCommandSilent(`${at}harkonnen_capitaine] at @s run ${capitaine('harkonnen', '~ ~ ~', '')}`)
     s.runCommandSilent(`${at}fremen_chef] at @s run ${FREM('{"translate":"dune.npc.fremen_naib","color":"gold"}', 'cartographer')}`)
     s.runCommandSilent(`${at}fremen_g] at @s run ${FREM('{"text":"Fremen","color":"gold"}', 'leatherworker')}`)
     if (resultat(s, `${at}fremen_chef,limit=1] if entity @s`))

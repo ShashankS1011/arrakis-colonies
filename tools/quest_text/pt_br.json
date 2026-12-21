@@ -1,0 +1,461 @@
+{
+ "c00": "A Queda",
+ "c00/wake": [
+  "Sobreviventes",
+  "Sua fragata caiu em Arrakis. Fiquem juntos: em Duna, só se sobrevive em grupo. Pegue um pouco de areia para se orientar."
+ ],
+ "c00/tools": [
+  "Ferramentas improvisadas",
+  "Façam uma picareta de ferro. Arrakis não tem minério: o ferro vem dos destroços, das caravanas e dos acampamentos de guerra."
+ ],
+ "c00/shade": [
+  "Fora do sol",
+  "O sol mata. Juntem arenito e ergam um abrigo junto à rocha: a areia aberta é do verme."
+ ],
+ "c00/wood": [
+  "O primeiro esconderijo",
+  "Coloquem o primeiro baú da equipe. Aqui será a base: guardem água, ferro e especiaria e construam ao redor."
+ ],
+ "c00s": "O Juramento",
+ "c00s/o_info": [
+  "Seis caminhos",
+  "Seis poderes disputam Arrakis. Jurem lealdade a UM só: o juramento abre a história dele e fecha as outras. Fremen, Atreides, Harkonnen, Corrino, Contrabandistas ou Bene Gesserit."
+ ],
+ "c00s/o_fremen": [
+  "Juramento: Os Fremen",
+  "O povo livre do deserto. Stilgar, naib do Sietch Tabr, guarda o segredo da água e de Shai-Hulud. Os Fremen aguardam o Lisan al-Gaib, aquele que mudará Arrakis. Você começa como Amigo do Sietch (+15)."
+ ],
+ "c00s/o_atreides": [
+  "Juramento: Casa Atreides",
+  "O Duque Leto recebeu Arrakis do Imperador: um presente envenenado. Com Thufir Hawat, Gurney Halleck e Duncan Idaho, defenda Arrakeen e conquiste a confiança dos Fremen."
+ ],
+ "c00s/o_harkonnen": [
+  "Juramento: Casa Harkonnen",
+  "O Barão Vladimir Harkonnen quer retomar Arrakis e sua especiaria a qualquer preço. Os Fremen vão odiar você (-50): suas caravanas não virão mais."
+ ],
+ "c00s/o_corrino": [
+  "Juramento: Casa Corrino",
+  "O imperador Padixá governa pelo medo de seus Sardaukar. Sirvam o trono do Leão Dourado e mantenham a especiaria fluindo. Os Harkonnen são aliados; Atreides, Fremen e Contrabandistas são inimigos."
+ ],
+ "c00s/o_smugglers": [
+  "Juramento: os Contrabandistas",
+  "Vendedores de água e corredores de especiaria dos polos e das baixadas, na linha de Esmar Tuek. Sem estandarte, só lucro e um código. Os Harkonnen e o Imperador querem suas cabeças."
+ ],
+ "c00s/o_bene_gesserit": [
+  "Juramento: a Bene Gesserit",
+  "A Irmandade trabalha há gerações numa linhagem e semeou lendas entre o povo do deserto. Sem inimigos, sem guerra aberta: paciência, voz e veneno."
+ ],
+ "c01": "A Água É Vida",
+ "c01/literjon": [
+  "O Literjon",
+  "Cada gota conta. Encha seu primeiro literjon."
+ ],
+ "c01/cactus": [
+  "Orvalho e cactos",
+  "Não há água livre em Arrakis. Os cactos devolvem um pouco: consigam as primeiras mudas em caravanas ou acampamentos e cultivem-nas."
+ ],
+ "c01/windtrap": [
+  "O Coletor de Vento",
+  "Construam juntos um coletor de vento: ele condensa a umidade do ar. É o coração do acampamento da equipe."
+ ],
+ "c01/still": [
+  "Água recuperada",
+  "Cada gota que sai de um corpo pode voltar à tribo. Guardem frascos para a água recuperada."
+ ],
+ "c01/suit": [
+  "Traje Destilador",
+  "O traje recicla a água do corpo. Equipe toda a equipe."
+ ],
+ "c02": "O Primeiro Acampamento",
+ "c02/alloy": [
+  "Liga de Andesito",
+  "As primeiras máquinas do acampamento. Dividam o trabalho: um minerador, um construtor."
+ ],
+ "c02/press": [
+  "Prensa Mecânica",
+  "A base de toda a indústria do Create."
+ ],
+ "c02/pump": [
+  "Bomba e Tanque",
+  "Leve a água do coletor de vento até as plantações."
+ ],
+ "c02/farm": [
+  "Fazenda de Areia",
+  "A areia fértil permite cultivar longe dos oásis."
+ ],
+ "c02/brass": [
+  "Latão",
+  "Desbloqueia a automação avançada."
+ ],
+ "c03": "Aço e Plasteel",
+ "c03/iron": [
+  "Ferro recolhido",
+  "Não há minério sob a areia. Negociem com caravanas, ataquem acampamentos e desmontem os destroços até terem um bom estoque de ferro."
+ ],
+ "c03/plasteel": [
+  "Plasteel",
+  "O metal do Imperium. Refinem o minério em grupo: leva tempo."
+ ],
+ "c03/armor": [
+  "Armadura de Plasteel",
+  "Para o combatente da equipe."
+ ],
+ "c03/shield": [
+  "Escudo Holtzman",
+  "Detém projéteis rápidos, não a lâmina lenta. E nunca o ative perto de um laser."
+ ],
+ "c04": "A Especiaria",
+ "c04/thumper": [
+  "O Thumper",
+  "O verme segue as vibrações. Um thumper o afasta de você."
+ ],
+ "c04/spice": [
+  "Primeira Colheita",
+  "Uma erupção de especiaria sempre atrai o verme. Um vigia, alguns coletores, e partam antes que ele chegue."
+ ],
+ "c04/fuel": [
+  "Combustível de Especiaria",
+  "A especiaria move todo o Imperium."
+ ],
+ "c04/teeth": [
+  "Dentes de verme",
+  "A prova de Shai-Hulud. As caravanas às vezes trazem dentes de verme: fiquem de olho no estoque e comprem um."
+ ],
+ "c04/hook": [
+  "Os Ganchos do Criador",
+  "A prova suprema dos Fremen: montar o verme."
+ ],
+ "c045": "O Tributo do Imperador",
+ "c045/decree": [
+  "O Decreto Imperial",
+  "O Imperador exige a especiaria de Arrakis. Cada entrega de tributo zera o imposto imperial: passe três dias sem tributo e os Sardaukar desembarcam. Entregue-a à Guilda Espacial: em troca, ela vende seus esquemas. Sem esquema, sem tecnologia avançada. A especiaria entregue é consumida."
+ ],
+ "c045/s_orni": [
+  "Esquema: Ornitóptero",
+  "Desbloqueia as hélices inteligentes e o montador de física. Aplique o esquema com um implantador do Create sobre uma hélice ou um mecanismo de precisão: o esquema não é consumido."
+ ],
+ "c045/s_harv": [
+  "Esquema: Colheitadeira",
+  "Desbloqueia a roda de corte e o rolamento de broca (implantador sobre uma broca ou um rolamento mecânico)."
+ ],
+ "c045/s_carry": [
+  "Esquema: Carryall",
+  "Desbloqueia o queimador ajustável e o guincho (implantador sobre um queimador de blaze ou uma polia de corda)."
+ ],
+ "c045/quota1": [
+  "O Favor do Imperador",
+  "Os esquemas foram comprados: a Guilda confia em você. Agora precisará da colheitadeira para acompanhar as cotas."
+ ],
+ "c05": "Máquinas de Duna",
+ "c05/orni": [
+  "Ornitóptero",
+  "Monte o ornitóptero com o Create Aeronautics (planta no livro da equipe). Um piloto, um passageiro."
+ ],
+ "c05/harv": [
+  "Colheitadeira",
+  "A colheitadeira recolhe areia de especiaria sobre suas esteiras. Um grande projeto de equipe."
+ ],
+ "c05/carry": [
+  "O Carryall",
+  "Quando o verme chega, o carryall ergue a colheitadeira. São necessários dois jogadores: um colhendo, outro no céu."
+ ],
+ "c06": "Além de Arrakis",
+ "c06/quota2": [
+  "O Grande Comboio",
+  "Uma cota digna de uma Grande Casa: colheitadeira, carryall e toda a equipe na areia."
+ ],
+ "c06/s_guild": [
+  "Esquema: Licença da Guilda",
+  "A Guilda abre suas rotas: a exportação intergaláctica está liberada. O esquema permite construir o motor de foguete (implantador sobre uma estrutura de motor)."
+ ],
+ "c06/export": [
+  "Exportação Intergaláctica",
+  "Contrato repetível: cada carga de especiaria enviada para fora do mundo rende materiais do Imperium."
+ ],
+ "c06/rocket": [
+  "A Longa Jornada",
+  "Una-se aos outros mundos do Imperium."
+ ],
+ "cf_fremen": "Fremen: O Caminho do Deserto",
+ "cf_fremen/tabr": [
+  "Sietch Tabr",
+  "Stilgar observa você. Entre os Fremen, a água de um homem pertence à tribo. Leve água ao sietch."
+ ],
+ "cf_fremen/rings": [
+  "Anéis de Água",
+  "A água dos mortos vira anéis, que os Fremen usam como riqueza. Forje seu primeiro anel."
+ ],
+ "cf_fremen/krys": [
+  "A faca cris",
+  "A lâmina sagrada, talhada de um dente de Shai-Hulud. Uma lâmina fremen desembainhada precisa provar a vida antes de voltar à bainha."
+ ],
+ "cf_fremen/raid": [
+  "Ataque aos Harkonnen",
+  "Os Harkonnen caçam os Fremen como animais. Achem o acampamento deles e ataquem os soldados à noite."
+ ],
+ "cf_fremen/ride": [
+  "Monte Shai-Hulud",
+  "A prova que faz de um menino um homem: finque um thumper, espere o Criador, crave os ganchos e monte. Marque quando toda a equipe tiver montado."
+ ],
+ "cf_fremen/sardaukar": [
+  "O terror do Imperador",
+  "Os Sardaukar não usam suas cores quando lutam pelo Barão. Achem um acampamento Corrino e derrubem a guarda e o comandante."
+ ],
+ "cf_fremen/kynes": [
+  "O Sonho de Kynes",
+  "Liet-Kynes, o planetólogo, sonhava com um Arrakis verde: coletores de vento, dunas plantadas, água escondida nas bacias do sietch."
+ ],
+ "cf_fremen/muaddib": [
+  "Usul, Muad'Dib",
+  "A Água da Vida, veneno da especiaria transformado por uma Reverenda Madre, abre a porta da presciência. A tribo lhe dá seu nome secreto."
+ ],
+ "cf_fremen/contract": [
+  "Contrato: água para o sietch",
+  "Repetível. Entreguem oito literjons ao sietch em troca de Solari e estima."
+ ],
+ "cf_atreides": "Atreides: O Feudo Envenenado",
+ "cf_atreides/arrakeen": [
+  "Arrakeen",
+  "O duque Leto assume a Residência de Arrakeen. Todos sabem que é uma armadilha: levantem os muros mesmo assim."
+ ],
+ "cf_atreides/gurney": [
+  "As lições de Gurney Halleck",
+  "Gurney canta mal a guerra e a ensina bem: o escudo desvia o golpe rápido, então sua lâmina deve chegar com paciência. Tragam escudo e espada."
+ ],
+ "cf_atreides/hawat": [
+  "Thufir Hawat, mentat",
+  "O mestre dos assassinos da casa calcula olhos inimigos ao redor da Residência. Calem os arqueiros de um acampamento Harkonnen."
+ ],
+ "cf_atreides/duncan": [
+  "Duncan Idaho entre os Fremen",
+  "O duque quer uma aliança com o poder do deserto. Duncan vai viver no sietch: ofereçam água aos Fremen."
+ ],
+ "cf_atreides/yueh": [
+  "A traição de Yueh",
+  "Os escudos da casa falham por dentro. Soldados Harkonnen e Sardaukar com cores falsas caem sobre Arrakeen. Quebrem os dois."
+ ],
+ "cf_atreides/litany": [
+  "As lições de lady Jessica",
+  "Jessica ensina ao filho que o medo pode ser observado, suportado e deixado passar. Deem a ele um lugar de estudo."
+ ],
+ "cf_atreides/orni": [
+  "Fuga para o Deserto",
+  "Como Paul e Jessica, fuja de ornitóptero para o deserto profundo e una-se aos Fremen."
+ ],
+ "cf_atreides/allies": [
+  "O poder do deserto",
+  "Visitem como amigos um acampamento Fremen e dividam uma refeição com os Fedaykin. Marquem depois de estar com eles."
+ ],
+ "cf_atreides/stronghold": [
+  "O troco no Barão",
+  "A Casa Atreides não se esconde para sempre. Matem o capitão de um acampamento Harkonnen."
+ ],
+ "cf_atreides/contract": [
+  "Contrato: especiaria para a casa",
+  "Repetível. Os sobreviventes precisam de fundos: entreguem especiaria por Solari."
+ ],
+ "cf_harkonnen": "Harkonnen: O Punho do Barão",
+ "cf_harkonnen/carthag": [
+  "Carthag",
+  "O Barão Vladimir Harkonnen retomou Arrakis. Funde Carthag: ferro, ferro e mais ferro."
+ ],
+ "cf_harkonnen/rabban": [
+  "Rabban, a Besta",
+  "Glossu Rabban espreme Arrakis para o Barão. Extorqua a especiaria, toda ela."
+ ],
+ "cf_harkonnen/piter": [
+  "Piter de Vries",
+  "O mentat distorcido do Barão quer acabar com os contrabandistas que vendem aos Fremen. Achem o acampamento e derrubem-nos."
+ ],
+ "cf_harkonnen/purge": [
+  "A purga do deserto",
+  "O Barão quer sietches em silêncio e não perguntará como. Cacem os Fedaykin em seus acampamentos."
+ ],
+ "cf_harkonnen/feyd": [
+  "O troféu de Feyd-Rautha",
+  "O sobrinho do Barão quer uma vitória para exibir em Giedi Prime. Derrubem o capitão de um acampamento Atreides."
+ ],
+ "cf_harkonnen/harrow": [
+  "Nenhum Atreides sobra",
+  "Alguns soldados do duque fugiram para a areia. Persigam os lanceiros dos acampamentos deles."
+ ],
+ "cf_harkonnen/harv": [
+  "As Colheitadeiras do Barão",
+  "Produção acima de tudo: a colheitadeira nunca para, nem quando o verme chega."
+ ],
+ "cf_harkonnen/giedi": [
+  "Giedi Prime",
+  "Envie o tributo ao mundo sombrio dos Harkonnen. O Barão recompensa quem entrega."
+ ],
+ "cf_harkonnen/contract": [
+  "Contrato: a parte do Barão",
+  "Repetível. Entreguem especiaria e recebam em Solari, depois que o Barão se servir."
+ ],
+ "cf_corrino": "Corrino: a mão do Imperador",
+ "cf_corrino/salusa": [
+  "Forjados em Salusa",
+  "O planeta-prisão molda os Sardaukar. Empunhem a lâmina dos soldados do Imperador."
+ ],
+ "cf_corrino/drill": [
+  "Armadura da legião",
+  "Um Sardaukar nunca é visto despreparado. Deem a seu campeão uma couraça de plastiaço."
+ ],
+ "cf_corrino/ledger": [
+  "A parte do Imperador",
+  "O trono se paga em especiaria. Enviem o tributo e mantenham as contas limpas."
+ ],
+ "cf_corrino/mercy": [
+  "Uma clemência discreta",
+  "O caminho da princesa Irulan: deem água ao povo do deserto e anotem o que aprenderem. Escolham este caminho ou o outro."
+ ],
+ "cf_corrino/iron": [
+  "A ordem de ferro",
+  "O caminho de Shaddam: quebrem os Fedaykin antes que descubram a própria força. Escolham este caminho ou o outro."
+ ],
+ "cf_corrino/desert": [
+  "O problema Atreides",
+  "Os leais ao duque ainda têm acampamentos no deserto. Destruam a guarda e o capitão."
+ ],
+ "cf_corrino/throne": [
+  "O trono do Leão Dourado",
+  "Entreguem um tesouro em especiaria. Quem tem a especiaria é ouvido até por um Imperador."
+ ],
+ "cf_corrino/contract": [
+  "Contrato: tributo imperial",
+  "Repetível. Especiaria para o trono, Solari para vocês."
+ ],
+ "cf_smugglers": "Contrabandistas: água e silêncio",
+ "cf_smugglers/tuek": [
+  "Os termos de Tuek",
+  "Esmar Tuek vende água e discrição. Montem seu próprio esconderijo: barris, fora de vista."
+ ],
+ "cf_smugglers/run": [
+  "A primeira viagem",
+  "Passem um carregamento de especiaria debaixo da contagem imperial e recebam o pagamento."
+ ],
+ "cf_smugglers/water": [
+  "O mercador de água",
+  "Um contrabandista seco morre rico. Estoquem água para a tripulação."
+ ],
+ "cf_smugglers/blade": [
+  "Nunca desarmados",
+  "Uma lâmina para o corpo a corpo e uma pistola maula para o resto. Negócios dão errado."
+ ],
+ "cf_smugglers/raid": [
+  "Dívidas ruins",
+  "Os Harkonnen apreenderam uma carga do bando de Staban Tuek. Vão ao acampamento deles cobrar."
+ ],
+ "cf_smugglers/fremen": [
+  "O acordo do sietch",
+  "Negociem com os Fremen: anéis de água como prova de confiança, e eles deixam vocês cruzar suas areias. Escolham este caminho ou o outro."
+ ],
+ "cf_smugglers/guild": [
+  "O suborno à Guilda",
+  "Negociem com a Guilda: paguem em especiaria e nenhum satélite os verá. Escolham este caminho ou o outro."
+ ],
+ "cf_smugglers/hoard": [
+  "O tesouro escondido",
+  "Mostrem aos capitães uma bolsa cheia. Eles só seguem quem pode pagar."
+ ],
+ "cf_smugglers/contract": [
+  "Contrato: corrida noturna",
+  "Repetível. Especiaria sai, Solari entram, sem perguntas."
+ ],
+ "cf_bene_gesserit": "Bene Gesserit: o longo desígnio",
+ "cf_bene_gesserit/chapter": [
+  "A casa capitular",
+  "Uma Reverenda Madre os recebe. Marquem quando a equipe se reunir com calma para ouvir a tarefa."
+ ],
+ "cf_bene_gesserit/litany": [
+  "A memória das irmãs",
+  "A Irmandade não esquece nada. Montem um pequeno arquivo com um atril e estantes."
+ ],
+ "cf_bene_gesserit/weirding": [
+  "O modo estranho de lutar",
+  "Domínio do corpo antes da arte da lâmina. E levem a lâmina mesmo assim."
+ ],
+ "cf_bene_gesserit/protectiva": [
+  "A Missionaria Protectiva",
+  "Velhas lendas, bem semeadas, abrem as portas dos sietches. Acendam as lâmpadas da profecia."
+ ],
+ "cf_bene_gesserit/gom": [
+  "A prova",
+  "Uma agulha no pescoço e a mão na caixa: vocês são humanos? Segurem a agulha envenenada sem tremer."
+ ],
+ "cf_bene_gesserit/loyalty": [
+  "O interesse da Irmandade",
+  "A ordem vem primeiro: garantam especiaria às Madres. Escolham este caminho ou o outro."
+ ],
+ "cf_bene_gesserit/heart": [
+  "A escolha de Jessica",
+  "O amor contra o programa genético: fiquem com o povo do deserto e deem-lhe água. Escolham este caminho ou o outro."
+ ],
+ "cf_bene_gesserit/agony": [
+  "A agonia da especiaria",
+  "Transformem o veneno dentro de si e despertem as memórias de quem veio antes. Tragam muita especiaria."
+ ],
+ "cf_bene_gesserit/contract": [
+  "Contrato: recado da Madre",
+  "Repetível. Uma pequena medida de especiaria, entregue em silêncio, paga em Solari."
+ ],
+ "c07": "Segredos do deserto profundo",
+ "c07/d_eye": [
+  "As faixas brancas",
+  "Sob a areia há veios pálidos de calcita, o leito de mares desaparecidos. Extraiam um pouco. Este capítulo é opcional."
+ ],
+ "c07/d_brush": [
+  "Água escondida",
+  "Muito abaixo sobrevive um gelo antigo. Kynes teria dado tudo por ele: tragam um pouco à tona."
+ ],
+ "c07/d_neck": [
+  "Transe de especiaria",
+  "Reúnam uma grande massa de especiaria e respirem-na juntos."
+ ],
+ "c07/d_boss": [
+  "Uma noite ao relento",
+  "Passem juntos uma noite inteira no deserto profundo, sem muros. Marquem ao amanhecer, se todos ainda estiverem vivos."
+ ],
+ "c07/d_relic": [
+  "Os mortos são água",
+  "Oito anéis de água: cada um lembra alguém. O deserto não devolve nada, então a tribo mantém a conta."
+ ],
+ "c08": "Acampamentos de guerra",
+ "c08/scout": [
+  "Reconhecimento",
+  "Cada poder tem seu acampamento, com cores e guardas. Levem uma luneta e fiquem atentos ao chat: os acampamentos são avisados quando vocês se aproximam."
+ ],
+ "c08/clear": [
+  "Arrasar um acampamento",
+  "Escolham um acampamento inimigo, vençam a guarda e o capitão e saqueiem-no. Marquem quando ele cair."
+ ],
+ "c08/envoys": [
+  "Amigos no deserto",
+  "Visitem o acampamento de um aliado: o capitão divide água e rações. Marquem depois da visita."
+ ],
+ "c09": "Outros mundos",
+ "c09/depart": [
+  "Bagagem para as estrelas",
+  "Água e uma bússola: ninguém parte despreparado. A Guilda transporta quem tem a licença."
+ ],
+ "c09/caladan": [
+  "Caladan",
+  "Chuva, mar e falésias verdes: o lar que os Atreides deixaram. Pisem lá."
+ ],
+ "c09/giedi": [
+  "Giedi Prime",
+  "Céu negro e fumaça: o mundo dos Harkonnen. Pisem lá."
+ ],
+ "c09/home": [
+  "Volta a Duna",
+  "Voltem para casa e encham os porões. Arrakis é o único mundo que importa ao Império."
+ ],
+ "c10": "O veredicto do deserto",
+ "c10/gather": [
+  "O conselho",
+  "A história da sua facção foi contada. Reúnam toda a equipe na base e marquem juntos."
+ ],
+ "c10/chronicle": [
+  "Quem controla a especiaria",
+  "A entrega final: uma montanha de especiaria de todos os mundos que pisaram. Arrakis lembrará seus nomes."
+ ]
+}

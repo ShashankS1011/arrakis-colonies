@@ -1,0 +1,117 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "cf_corrino"
+	group: ""
+	icon: { id: "dune:lame_sardaukar" }
+	id: "59B5FC3F6ECEAAEF"
+	images: [ ]
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["46C23584AD4D3127"]
+			id: "1DECA7254C70170D"
+			rewards: [
+				{ count: 4, id: "3CEFFB4EAF710957", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
+			]
+			tasks: [
+				{ id: "05362D1E8A3C488E", item: { count: 1, id: "dune:lame_sardaukar" }, type: "item" }
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1DECA7254C70170D"]
+			id: "3C1E1CC28FC13420"
+			rewards: [
+				{ count: 16, id: "615EDC45EBEC8B73", item: { count: 1, id: "dunemm:spiced_ration" }, type: "item" }
+			]
+			tasks: [
+				{ id: "39B415897C844F69", item: { count: 1, id: "dunemm:plasteel_chestplate" }, type: "item" }
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C1E1CC28FC13420"]
+			id: "1721A481F93857B2"
+			rewards: [
+				{ count: 32, id: "1642E3CDD7086E4B", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 10 corrino", id: "15D894926D1C3B02", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ consume_items: true, count: 128L, id: "47E712EB1A9455EE", item: { count: 1, id: "dunemm:spice" }, type: "item" }
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1721A481F93857B2"]
+			id: "682A4B7EEDB8BAF0"
+			rewards: [
+				{ command: "/dune_rep {p} 15 fremen", id: "2AFFCD2194AEE5BD", permission_level: 2, silent: true, type: "command" }
+				{ count: 32, id: "30AE036E45F0544E", item: { count: 1, id: "dunemm:spice" }, type: "item" }
+			]
+			tasks: [
+				{ consume_items: true, count: 8L, id: "71DB6989FC53D5FD", item: { count: 1, id: "dune:literjon" }, type: "item" }
+			]
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["1721A481F93857B2"]
+			id: "71414565686EA83E"
+			rewards: [
+				{ command: "/dune_rep {p} 10 corrino", id: "1C2C786B38598D30", permission_level: 2, silent: true, type: "command" }
+				{ count: 16, id: "49940142426E1456", item: { count: 1, id: "dunemm:dart" }, type: "item" }
+			]
+			tasks: [
+				{ entity: "minecolonies:campmummy", id: "39AF52B0C2863F59", type: "kill", value: 12L }
+			]
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["682A4B7EEDB8BAF0", "71414565686EA83E"]
+			dependency_requirement: "one_completed"
+			id: "26A6E8BED1AAE7C7"
+			rewards: [
+				{ count: 2, id: "3A46F4572634F48B", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+			]
+			tasks: [
+				{ entity: "minecolonies:campamazon", id: "282800A22159A827", type: "kill", value: 10L }
+				{ entity: "minecolonies:campamazonchief", id: "10D7B537FDADD776", type: "kill", value: 1L }
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["26A6E8BED1AAE7C7"]
+			id: "0D2DD25D966F7080"
+			rewards: [
+				{ count: 64, id: "7165B902B0E0B184", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "36115859FEC0ADC0", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+			]
+			tasks: [
+				{ consume_items: true, count: 16L, id: "23883AE131271C6A", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["0D2DD25D966F7080"]
+			id: "3FB368E30F84EE99"
+			rewards: [
+				{ count: 16, id: "30D4CC1C3A2C18AD", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 3 corrino", id: "7B855EDD9415A4BE", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ consume_items: true, count: 64L, id: "37814BE2867A76B5", item: { count: 1, id: "dunemm:spice" }, type: "item" }
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+	]
+}

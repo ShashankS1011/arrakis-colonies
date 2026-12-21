@@ -1,0 +1,62 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c09"
+	group: ""
+	icon: { id: "minecraft:compass" }
+	id: "22D89FEE6A558936"
+	images: [ ]
+	order_index: 17
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["1CC93565678715DC"]
+			id: "7BD3689460133B1C"
+			rewards: [
+				{ count: 16, id: "49F1A322C6C444E4", item: { count: 1, id: "dunemm:spiced_ration" }, type: "item" }
+			]
+			tasks: [
+				{ count: 8L, id: "02343C53FB89EDAC", item: { count: 1, id: "dune:literjon" }, type: "item" }
+				{ id: "541AFD51F9C27DFC", item: { count: 1, id: "minecraft:compass" }, type: "item" }
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7BD3689460133B1C"]
+			id: "0F7BF1D797C09909"
+			rewards: [
+				{ count: 32, id: "5EC9FD1765572C97", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ dimension: "dune:caladan", id: "2860FF9621881EDB", type: "dimension" }
+			]
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["7BD3689460133B1C"]
+			id: "149C12B5C25760B9"
+			rewards: [
+				{ count: 32, id: "2000ECD5A58CBA18", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ dimension: "dune:giedi_prime", id: "61F294C1D92E204F", type: "dimension" }
+			]
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["0F7BF1D797C09909", "149C12B5C25760B9"]
+			id: "2837C0A74761E1D4"
+			rewards: [
+				{ count: 4, id: "7A6346570651FDCC", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+			]
+			tasks: [
+				{ consume_items: true, count: 16L, id: "4AE79069D7103CBA", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+}

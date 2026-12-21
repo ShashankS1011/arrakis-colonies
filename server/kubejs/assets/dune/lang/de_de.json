@@ -1,7 +1,7 @@
 {
   "dune.welcome.header": "====== Willkommen auf Arrakis ======",
   "dune.welcome.guide": "Öffne den Arrakis-Führer (Rechtsklick): Wasser, Würmer, Spice, Stürme, Teams. Das Questbuch folgt deinem Fortschritt.",
-  "dune.welcome.oath": "Nach dem Absturz lässt dich das Kapitel \"Der Eid\" deine Fraktion wählen: Fremen, Atreides oder Harkonnen. Jede hat ihre eigene Geschichte.",
+  "dune.welcome.oath": "Nach dem Absturz lässt dich das Kapitel \"Der Eid\" deine Seite wählen: Fremen, Atreides, Harkonnen, Corrino, Schmuggler oder Bene Gesserit. Jede hat ihre eigene Geschichte.",
   "dune.welcome.subtitle": "Dune, der Wüstenplanet",
   "dune.welcome.arrived": "%s ist gerade auf Arrakis angekommen.",
   "dune.welcome.back": "Zurück auf Arrakis.",

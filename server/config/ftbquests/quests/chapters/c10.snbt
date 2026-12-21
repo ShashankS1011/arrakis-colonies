@@ -1,0 +1,39 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c10"
+	group: ""
+	icon: { id: "dunemm:spice_block" }
+	id: "47CFC27C36F07700"
+	images: [ ]
+	order_index: 18
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["12BB06B69539E688", "796F2F3377672667", "5A6784D946DCEEBC", "0D2DD25D966F7080", "522E67C6FC49A3AF", "0B0C32145C64C61F"]
+			dependency_requirement: "one_completed"
+			id: "341A8F633D394AB8"
+			rewards: [
+				{ count: 64, id: "2FE3CE2DA73B965A", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ id: "771709A789ABBEC5", type: "checkmark" }
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["341A8F633D394AB8", "2837C0A74761E1D4"]
+			id: "13B9F517DDED0EBA"
+			rewards: [
+				{ count: 128, id: "0196D350F2CEAB67", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ id: "4C93605FB1853FE8", item: { count: 1, id: "dunemm:paul_dream_music_disc" }, type: "item" }
+			]
+			tasks: [
+				{ consume_items: true, count: 64L, id: "71819E84F3D00255", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+	]
+}

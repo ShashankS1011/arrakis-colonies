@@ -1,7 +1,7 @@
 {
   "dune.welcome.header": "====== Bienvenue sur Arrakis ======",
   "dune.welcome.guide": "Ouvre le Guide d'Arrakis (clic droit) : eau, ver, épice, tempêtes, équipes. Le livre de quêtes suit ta progression.",
-  "dune.welcome.oath": "Après le crash, le chapitre « Le serment » te fera choisir ta faction : Fremen, Atréides ou Harkonnen. Chacune a son histoire.",
+  "dune.welcome.oath": "Après le crash, le chapitre « Le serment » te fera choisir ton camp : Fremen, Atréides, Harkonnen, Corrino, contrebandiers ou Bene Gesserit. Chacun a son histoire.",
   "dune.welcome.subtitle": "Dune, la planète des sables",
   "dune.welcome.arrived": "%s vient d'arriver sur Arrakis.",
   "dune.welcome.back": "De retour sur Arrakis.",

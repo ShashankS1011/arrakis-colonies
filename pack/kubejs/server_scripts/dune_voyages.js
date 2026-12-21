@@ -112,12 +112,14 @@ function dvPort(server, key) {
   const P = DV_PLANETS[key]
   const lvl = server.getLevel(P.dim)
   if (!lvl) { console.error('[dune] dimension missing: ' + P.dim); return null }
+  const o = key === 'arrakis' ? duneOrigin(server) : { x: 0, z: 0 }
+  const z = o.z + P.z
   var i, x
   for (i = 0; i < 12; i++) {
-    x = P.x + i * 80
-    dvForce(server, P.dim, x, P.z, true)
-    if (!dvTaken(lvl, x, P.z)) return dvBuild(server, key, x, P.z)
-    dvForce(server, P.dim, x, P.z, false)
+    x = o.x + P.x + i * 80
+    dvForce(server, P.dim, x, z, true)
+    if (!dvTaken(lvl, x, z)) return dvBuild(server, key, x, z)
+    dvForce(server, P.dim, x, z, false)
   }
   console.error(`[dune] no free site for the ${key} spaceport, use /dune_voyage port ${key} here`)
   return null

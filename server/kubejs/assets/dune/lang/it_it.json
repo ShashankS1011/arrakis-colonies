@@ -1,7 +1,7 @@
 {
   "dune.welcome.header": "====== Benvenuto su Arrakis ======",
   "dune.welcome.guide": "Apri la Guida di Arrakis (clic destro): acqua, vermi, spezia, tempeste, squadre. Il libro delle missioni segue i tuoi progressi.",
-  "dune.welcome.oath": "Dopo lo schianto, il capitolo \"Il Giuramento\" ti permetterà di scegliere la tua fazione: Fremen, Atreides o Harkonnen. Ognuna ha la sua storia.",
+  "dune.welcome.oath": "Dopo lo schianto, il capitolo \"Il Giuramento\" ti permetterà di scegliere da che parte stare: Fremen, Atreides, Harkonnen, Corrino, contrabbandieri o Bene Gesserit. Ognuna ha la sua storia.",
   "dune.welcome.subtitle": "Dune, il pianeta delle sabbie",
   "dune.welcome.arrived": "%s è appena arrivato su Arrakis.",
   "dune.welcome.back": "Di nuovo su Arrakis.",

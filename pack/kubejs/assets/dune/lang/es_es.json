@@ -1,7 +1,7 @@
 {
   "dune.welcome.header": "====== Bienvenido a Arrakis ======",
   "dune.welcome.guide": "Abre la Guía de Arrakis (clic derecho): agua, gusanos, especia, tormentas, equipos. El libro de misiones sigue tu progreso.",
-  "dune.welcome.oath": "Tras el accidente, el capítulo «El Juramento» te permitirá elegir tu facción: Fremen, Atreides o Harkonnen. Cada una tiene su propia historia.",
+  "dune.welcome.oath": "Tras el accidente, el capítulo «El Juramento» te permitirá elegir bando: Fremen, Atreides, Harkonnen, Corrino, contrabandistas o Bene Gesserit. Cada uno tiene su propia historia.",
   "dune.welcome.subtitle": "Dune, el planeta de las arenas",
   "dune.welcome.arrived": "%s acaba de llegar a Arrakis.",
   "dune.welcome.back": "De vuelta en Arrakis.",
