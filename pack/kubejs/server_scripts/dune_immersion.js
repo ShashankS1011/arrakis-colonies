@@ -103,6 +103,7 @@ ServerEvents.recipes(e => {
   make('string', '2x minecraft:string', ['2x minecraft:cactus'])
   make('paper', '2x minecraft:paper', ['3x minecraft:cactus'])
   make('dried_kelp', '3x minecraft:dried_kelp', ['minecraft:cactus', 'minecraft:dead_bush'])
+  make('phantom_membrane', 'minecraft:phantom_membrane', ['2x minecraft:leather', '2x minecraft:string'])
   make('bone', 'minecraft:bone', ['3x minecraft:rotten_flesh'])
   make('dead_bush', 'minecraft:dead_bush', ['3x minecraft:stick'])
   make('wheat_seeds', '2x minecraft:wheat_seeds', ['minecraft:dead_bush', spice])

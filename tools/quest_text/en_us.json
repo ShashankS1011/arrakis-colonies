@@ -457,5 +457,22 @@
  "c10/chronicle": [
   "He Who Controls the Spice",
   "The final delivery: a mountain of spice from every world you touched. Arrakis will remember your names."
+ ],
+ "c11": "Wheels and Wings",
+ "c11/rubber": [
+  "Rubber from the Desert",
+  "Cactus and dead bush make dried kelp, and kelp blocks make tyres. Bring four to the workshop and the smith adds a precision mechanism."
+ ],
+ "c11/sandbike": [
+  "The Sandbike",
+  "Fast, light, one seat. Feed it coal with a right-click. Sand still carries the noise of an engine: keep moving, and stop on rock."
+ ],
+ "c11/buggy": [
+  "The Dune Buggy",
+  "Two seats and a trunk: sneak and right-click to open it. Sneak and punch an empty, parked vehicle with a bare hand to pack it up."
+ ],
+ "c11/ornithopter": [
+  "The Ornithopter",
+  "Leather and string make a wing membrane. Jump climbs, sprint descends. It flies over Arrakis, never between worlds: for that, see the Guild."
  ]
 }

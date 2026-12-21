@@ -457,5 +457,22 @@
  "c10/chronicle": [
   "Quien controla la especia",
   "La entrega final: una montaña de especia de todos los mundos que pisasteis. Arrakis recordará vuestros nombres."
+ ],
+ "c11": "Ruedas y alas",
+ "c11/rubber": [
+  "Caucho del desierto",
+  "El cactus y el arbusto seco dan algas secas, y los bloques de algas sirven de neumáticos. Lleva cuatro al taller y el herrero añade un mecanismo de precisión."
+ ],
+ "c11/sandbike": [
+  "La moto de arena",
+  "Rápida, ligera, una plaza. Clic derecho con carbón para repostar. La arena transmite el ruido del motor: no te detengas, y para sobre roca."
+ ],
+ "c11/buggy": [
+  "El buggy de las dunas",
+  "Dos plazas y un maletero: agáchate y haz clic derecho para abrirlo. Agáchate y golpea con la mano vacía un vehículo vacío y aparcado para guardarlo."
+ ],
+ "c11/ornithopter": [
+  "El ornitóptero",
+  "Cuero e hilo dan una membrana de ala. Saltar sube, correr baja. Vuela sobre Arrakis, nunca entre mundos: para eso está la Cofradía."
  ]
 }

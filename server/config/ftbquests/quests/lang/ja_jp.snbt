@@ -1,4 +1,5 @@
 {
+	chapter.19C91B979D234058.title: "車輪と翼"
 	chapter.1C5BAD3F170DD163.title: "深砂漠の秘密"
 	chapter.1E9502C8EB7297D7.title: "皇帝の貢納"
 	chapter.214CDFF76552A9E1.title: "ベネ・ゲセリット：長き計画"
@@ -26,6 +27,8 @@
 	quest.04031629292ED53D.title: "アンデサイト合金"
 	quest.04F5C5CAE47AF635.quest_desc: ["家のシールドが内側から落とされた。ハルコンネン兵と偽装したサルダウカーがアラキーンに襲いかかる。両方を打ち破れ。"]
 	quest.04F5C5CAE47AF635.title: "ユエの裏切り"
+	quest.0AEDCF96C0EEF774.quest_desc: ["速くて軽い一人乗り。石炭を持って右クリックで給油。砂はエンジン音を伝える。走り続け、止まるなら岩の上で。"]
+	quest.0AEDCF96C0EEF774.title: "サンドバイク"
 	quest.0B0C32145C64C61F.quest_desc: ["体内の毒を変化させ、先人たちの記憶を呼び覚ませ。大量のスパイスを持参せよ。"]
 	quest.0B0C32145C64C61F.title: "スパイスの苦悶"
 	quest.0B5E556A5D121624.quest_desc: ["チームの戦士のために。"]
@@ -126,6 +129,8 @@
 	quest.4090B42DAB67E5A2.title: "星間輸出"
 	quest.4106348254AC6E83.quest_desc: ["スーツは体の水を再利用する。チーム全員に装備させよ。"]
 	quest.4106348254AC6E83.title: "スティルスーツ"
+	quest.42BE5D6AA8624856.quest_desc: ["サボテンと枯れ木から乾燥した昆布ができ、昆布ブロックはタイヤになる。4個を工房へ持ち込めば、鍛冶屋が精密機構を付けてくれる。"]
+	quest.42BE5D6AA8624856.title: "砂漠のゴム"
 	quest.42FCBD586FCA80AC.quest_desc: ["味方の野営地を訪ねよう。隊長が水と糧食を分けてくれる。訪問したらチェック。"]
 	quest.42FCBD586FCA80AC.title: "砂漠の友"
 	quest.43AB77D6BD67D68D.quest_desc: ["首に毒針、手は箱の中。お前は人間か。毒針を手に取り、震えるな。"]
@@ -150,6 +155,8 @@
 	quest.5150DF55B07BFDEB.title: "男爵への反撃"
 	quest.51565A6BAA8BEAD1.quest_desc: ["繰り返し可能。生き残りには資金が要る。スパイスを納めてソラリを得る。"]
 	quest.51565A6BAA8BEAD1.title: "契約：家のためのスパイス"
+	quest.51A2472A4034B7E4.quest_desc: ["革と糸で翼膜ができる。ジャンプで上昇、ダッシュで下降。アラキスの空は飛べるが、星の間は飛べない。それはギルドの仕事だ。"]
+	quest.51A2472A4034B7E4.title: "オーニソプター"
 	quest.5221E0609FC927F2.quest_desc: ["スマート・プロペラとフィジックス・アセンブラを解放する。Createのデプロイヤーでプロペラまたは精密機構に設計図を適用する。設計図は消費されない。"]
 	quest.5221E0609FC927F2.title: "設計図:オーニソプター"
 	quest.522E67C6FC49A3AF.quest_desc: ["船長たちに膨らんだ財布を見せろ。払える者にしかついて来ない。"]
@@ -208,6 +215,8 @@
 	quest.71414565686EA83E.title: "鉄の命令"
 	quest.71FB8C94ECAB12CA.quest_desc: ["どの勢力にも独自の色と衛兵を持つ野営地がある。望遠鏡を携え、チャットに注意しよう。近づくと野営地が知らされる。"]
 	quest.71FB8C94ECAB12CA.title: "偵察"
+	quest.725A56BBAD98EFCF.quest_desc: ["二人乗りでトランク付き。スニークしながら右クリックで開く。誰も乗っていない車両は、スニークして素手で殴ると収納できる。"]
+	quest.725A56BBAD98EFCF.title: "砂丘バギー"
 	quest.7430BDEA390E016B.quest_desc: ["帝国の金属。鉱石を皆で精錬せよ。時間がかかる。"]
 	quest.7430BDEA390E016B.title: "プラスチール"
 	quest.744BD355C84F3DB2.quest_desc: ["大量のスパイスを集め、全員でその香りを吸い込もう。"]

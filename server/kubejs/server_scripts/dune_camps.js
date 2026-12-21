@@ -57,12 +57,20 @@ const DUNE_CAMPS = {
 const DUNE_CAMP_SUPPLIES = [['minecraft:andesite', 24], ['create:zinc_ingot', 6], ['minecraft:copper_ingot', 12],
   ['minecraft:iron_ingot', 6], ['dunemm:plastic_fibers', 6], ['minecraft:cactus', 4], ['dunemm:mesquite_planks', 24]]
 
+// Look of a camp fighter: the name carries a marker that the dune-pillards client mod reads to draw the House's own people
+// (without it Fremen would be Egyptian mummies and Atreides amazons). Harkonnen and Sardaukar are already dressed.
+const CAMP_LOOK = { fremen: ['fremen', 'knight', 'noble'], atreides: ['atreides', 'knight', 'knight'], smugglers: ['contrebande', 'citizen', 'noble'] }
+const campLook = (f, job) => {
+  const l = CAMP_LOOK[f]
+  return l ? `,"insertion":"dune:${l[0]}/${job == 'archer' ? 'archer' : job == 'chief' ? l[2] : l[1]}"` : ''
+}
+
 const attribut = (id, v) => `{id:"${id}",base:${v}d}`
 const campTags = (f, tags) => `"dune_camp","camp_${f}"${f == 'harkonnen' ? ',"harkonnen"' : ''}${tags}`
 const garde = (f, pos, tags, tireur) => {
   const k = DUNE_CAMPS[f]
   return `summon minecolonies:${tireur ? k.archer : k.sword} ${pos} ` +
-    `{CustomName:'${k.name}',Tags:[${campTags(f, tags)}],PersistenceRequired:1b,` +
+    `{CustomName:'${k.name.slice(0, -1)}${campLook(f, tireur ? 'archer' : 'sword')}}',Tags:[${campTags(f, tags)}],PersistenceRequired:1b,` +
     `HandItems:[{id:"${tireur ? 'minecraft:bow' : k.blade}",count:1},{}],HandDropChances:[0f,0f],Health:${k.hp}f,` +
     `attributes:[${attribut('minecraft:generic.max_health', k.hp)},${attribut('minecraft:generic.armor', 6)},${attribut('minecolonies:mc_mob_damage', 4)}]}`
 }
@@ -70,7 +78,7 @@ const garde = (f, pos, tags, tireur) => {
 const capitaine = (f, pos, tags) => {
   const k = DUNE_CAMPS[f]
   return `summon minecolonies:${k.chief} ${pos} ` +
-    `{CustomName:'{"translate":"dune.npc.${f}_captain","color":"${k.color}","bold":true}',` +
+    `{CustomName:'{"translate":"dune.npc.${f}_captain","color":"${k.color}","bold":true${campLook(f, 'chief')}}',` +
     `Tags:[${campTags(f, ',"dune_capitaine"' + (f == 'harkonnen' ? ',"harkonnen_capitaine"' : '') + tags)}],PersistenceRequired:1b,` +
     `HandItems:[{id:"${k.chiefBlade}",count:1},{}],HandDropChances:[0f,0f],Health:${k.chiefHp}f,` +
     `attributes:[${attribut('minecraft:generic.max_health', k.chiefHp)},${attribut('minecraft:generic.armor', 14)},` +

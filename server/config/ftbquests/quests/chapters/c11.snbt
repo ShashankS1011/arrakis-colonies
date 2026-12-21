@@ -1,0 +1,64 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c11"
+	group: ""
+	icon: { id: "dune_vehicles:sandbike" }
+	id: "19C91B979D234058"
+	images: [ ]
+	order_index: 18
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7430BDEA390E016B"]
+			id: "42BE5D6AA8624856"
+			rewards: [
+				{ id: "7919A48D20C5DA6E", item: { count: 1, id: "create:precision_mechanism" }, type: "item" }
+			]
+			tasks: [
+				{ count: 4L, id: "530E41D84201196F", item: { count: 1, id: "minecraft:dried_kelp_block" }, type: "item" }
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42BE5D6AA8624856"]
+			id: "0AEDCF96C0EEF774"
+			rewards: [
+				{ count: 16, id: "34EC0EB6B17AA741", item: { count: 1, id: "minecraft:coal" }, type: "item" }
+				{ count: 8, id: "2C74027A7137DEBD", item: { count: 1, id: "dunemm:spiced_ration" }, type: "item" }
+			]
+			tasks: [
+				{ id: "7C7392BBE349BEA2", item: { count: 1, id: "dune_vehicles:sandbike" }, type: "item" }
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0AEDCF96C0EEF774"]
+			id: "725A56BBAD98EFCF"
+			rewards: [
+				{ count: 32, id: "230AD722DDB9A751", item: { count: 1, id: "minecraft:coal" }, type: "item" }
+				{ count: 2, id: "50D658D8AA2AC583", item: { count: 1, id: "dune:literjon" }, type: "item" }
+			]
+			tasks: [
+				{ id: "49BED5E6546F1D3F", item: { count: 1, id: "dune_vehicles:buggy" }, type: "item" }
+			]
+			x: 4.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["0AEDCF96C0EEF774"]
+			id: "51A2472A4034B7E4"
+			rewards: [
+				{ count: 16, id: "6084E624ADEC3200", item: { count: 1, id: "dunemm:spice" }, type: "item" }
+				{ count: 32, id: "4ABBA236B71DCCFD", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ id: "3EF29201B1FA9310", item: { count: 1, id: "dune_vehicles:ornithopter" }, type: "item" }
+			]
+			x: 4.0d
+			y: 1.0d
+		}
+	]
+}

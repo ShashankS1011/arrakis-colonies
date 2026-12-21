@@ -10,7 +10,7 @@ BIOMES = {  # name: (temperature, sky, fog, (temp, humidity, continentalness, er
  "erg":         (2.0, 0xEBC08A, 0xE0B080, (0.6, -0.6, 0.2, 0.2)),
  "shield_wall": (1.6, 0xD8B490, 0xC8A080, (0.6, -0.6, 0.9, -0.8)),
  "salt_flats":  (1.8, 0xF0E0C8, 0xF2E6D2, (0.6, -0.6, -0.3, 0.8)),
- "polar_cap":   (0.2, 0xC8C8D8, 0xD0D0E0, (-1.0, 0.0, 0.3, 0.3)),
+ "polar_cap":   (0.2, 0xC8C8D8, 0xD0D0E0, (-2.15, 0.0, 0.3, 0.3)),  # far below the noise range: the ice must stay rare
 }
 ORES = ["minecraft:ore_coal_upper", "minecraft:ore_coal_lower", "minecraft:ore_iron_upper", "minecraft:ore_iron_middle", "minecraft:ore_iron_small",
   "minecraft:ore_copper", "minecraft:ore_gold", "minecraft:ore_gold_lower", "minecraft:ore_redstone", "minecraft:ore_redstone_lower",
@@ -22,7 +22,7 @@ for b, (t, sky, fog, _) in BIOMES.items():
       "effects": {"sky_color": sky, "fog_color": fog, "water_color": 0x3F76E4, "water_fog_color": 0x050533,
                   "grass_color": 0xBFA060, "foliage_color": 0xAE9050},
       "spawners": {}, "spawn_costs": {}, "carvers": {"air": ["minecraft:cave", "minecraft:cave_extra_underground", "minecraft:canyon"]}, "features": FEATURES})
-def rng(v, s=0.35): return [round(v - s, 2), round(v + s, 2)]
+def rng(v, s=0.35): return [max(-2.0, round(v - s, 2)), min(2.0, round(v + s, 2))]  # the codec refuses values past 2
 w(f"{ns}/dimension/arrakis.json", {"type": f"{ns}:arrakis", "generator": {"type": "minecraft:noise", "settings": f"{ns}:arrakis",
   "biome_source": {"type": "minecraft:multi_noise", "biomes": [{"biome": f"{ns}:{b}", "parameters": {
     "temperature": rng(p[0]), "humidity": rng(p[1]), "continentalness": rng(p[2]), "erosion": rng(p[3]),

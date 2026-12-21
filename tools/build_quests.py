@@ -217,6 +217,12 @@ CH = [
         Q('giedi', ['dim:dune:giedi_prime'], [('dune:solari', 32)], ['depart'], 2, 1),
         Q('home', [('dunemm:spice_block', 16)], [('dunemm:plasteel_block', 4)], ['caladan', 'giedi'], 4, 0, consume=1),
     ]),
+    ('c11', 'dune_vehicles:sandbike', [
+        Q('rubber', [('minecraft:dried_kelp_block', 4)], [('create:precision_mechanism', 1)], ['c03/plasteel'], 0, 0),
+        Q('sandbike', [('dune_vehicles:sandbike', 1)], [('minecraft:coal', 16), ('dunemm:spiced_ration', 8)], ['rubber'], 2, 0),
+        Q('buggy', [('dune_vehicles:buggy', 1)], [('minecraft:coal', 32), ('dune:literjon', 2)], ['sandbike'], 4, -1),
+        Q('ornithopter', [('dune_vehicles:ornithopter', 1)], [('dunemm:spice', 16), ('dune:solari', 32)], ['sandbike'], 4, 1),
+    ]),
     ('c10', 'dunemm:spice_block', [
         Q('gather', ['check'], [('dune:solari', 64)],
           ['cf_fremen/muaddib', 'cf_atreides/orni', 'cf_harkonnen/giedi', 'cf_corrino/throne',
@@ -227,7 +233,7 @@ CH = [
 ]
 
 # chapters whose first quest states its own dependencies; the others follow the previous chapter
-NOCHAIN = {'c00', 'c00s', 'c01', 'c07', 'c08', 'c09', 'c10'} | {'cf_' + f for f in FACTIONS}
+NOCHAIN = {'c00', 'c00s', 'c01', 'c07', 'c08', 'c09', 'c10', 'c11'} | {'cf_' + f for f in FACTIONS}
 
 
 def chain():

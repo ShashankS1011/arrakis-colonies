@@ -457,5 +457,22 @@
  "c10/chronicle": [
   "Qui contrôle l'épice",
   "La livraison finale : une montagne d'épice venue de tous les mondes foulés. Arrakis retiendra vos noms."
+ ],
+ "c11": "Roues et ailes",
+ "c11/rubber": [
+  "Le caoutchouc du désert",
+  "Cactus et buisson mort donnent du varech séché, et les blocs de varech font des pneus. Apportez-en quatre à l'atelier : le forgeron ajoute un mécanisme de précision."
+ ],
+ "c11/sandbike": [
+  "La moto des sables",
+  "Rapide, légère, une place. Clic droit avec du charbon pour le plein. Le sable porte le bruit du moteur : ne traînez pas, et arrêtez-vous sur la roche."
+ ],
+ "c11/buggy": [
+  "Le buggy des dunes",
+  "Deux places et un coffre : accroupi + clic droit pour l'ouvrir. Accroupi + frapper à main nue un véhicule vide et garé pour le ranger."
+ ],
+ "c11/ornithopter": [
+  "L'ornithoptère",
+  "Cuir et ficelle donnent une membrane d'aile. Saut pour monter, sprint pour descendre. Il survole Arrakis, jamais d'un monde à l'autre : pour cela, voyez la Guilde."
  ]
 }

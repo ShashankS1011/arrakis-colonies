@@ -1,4 +1,5 @@
 {
+	chapter.19C91B979D234058.title: "Räder und Flügel"
 	chapter.1C5BAD3F170DD163.title: "Geheimnisse der tiefen Wüste"
 	chapter.1E9502C8EB7297D7.title: "Der Tribut des Imperators"
 	chapter.214CDFF76552A9E1.title: "Bene Gesserit: Der lange Plan"
@@ -26,6 +27,8 @@
 	quest.04031629292ED53D.title: "Andesitlegierung"
 	quest.04F5C5CAE47AF635.quest_desc: ["Die Hausschilde versagen von innen. Harkonnen-Soldaten und Sardaukar in fremden Farben fallen über Arrakeen her. Brecht beide."]
 	quest.04F5C5CAE47AF635.title: "Yuehs Verrat"
+	quest.0AEDCF96C0EEF774.quest_desc: ["Schnell, leicht, ein Sitz. Rechtsklick mit Kohle zum Tanken. Der Sand trägt den Motorlärm: Bleib in Bewegung und halte auf Fels."]
+	quest.0AEDCF96C0EEF774.title: "Das Sandbike"
 	quest.0B0C32145C64C61F.quest_desc: ["Wandelt das Gift in euch und weckt die Erinnerungen derer vor euch. Bringt eine große Menge Gewürz."]
 	quest.0B0C32145C64C61F.title: "Die Gewürzagonie"
 	quest.0B5E556A5D121624.quest_desc: ["Für den Kämpfer des Teams."]
@@ -126,6 +129,8 @@
 	quest.4090B42DAB67E5A2.title: "Interstellarer Export"
 	quest.4106348254AC6E83.quest_desc: ["Der Anzug recycelt das Körperwasser. Rüste das ganze Team aus."]
 	quest.4106348254AC6E83.title: "Destillanzug"
+	quest.42BE5D6AA8624856.quest_desc: ["Kaktus und toter Busch ergeben getrockneten Seetang, Seetangblöcke ergeben Reifen. Bring vier in die Werkstatt, der Schmied legt einen Präzisionsmechanismus dazu."]
+	quest.42BE5D6AA8624856.title: "Gummi aus der Wüste"
 	quest.42FCBD586FCA80AC.quest_desc: ["Besucht das Lager eines Verbündeten: Der Hauptmann teilt Wasser und Rationen. Hakt dies nach dem Besuch ab."]
 	quest.42FCBD586FCA80AC.title: "Freunde in der Wüste"
 	quest.43AB77D6BD67D68D.quest_desc: ["Eine Nadel am Hals und die Hand in der Kiste: Seid ihr Mensch? Haltet die Giftnadel ohne zu zucken."]
@@ -150,6 +155,8 @@
 	quest.5150DF55B07BFDEB.title: "Gegenschlag gegen den Baron"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Wiederholbar. Die Überlebenden brauchen Mittel: Liefert Gewürz für Solari."]
 	quest.51565A6BAA8BEAD1.title: "Auftrag: Gewürz für das Haus"
+	quest.51A2472A4034B7E4.quest_desc: ["Leder und Faden ergeben eine Flügelmembran. Springen steigt, Sprinten sinkt. Er fliegt über Arrakis, nie zwischen den Welten: Dafür gibt es die Gilde."]
+	quest.51A2472A4034B7E4.title: "Der Ornithopter"
 	quest.5221E0609FC927F2.quest_desc: ["Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht."]
 	quest.5221E0609FC927F2.title: "Bauplan: Ornithopter"
 	quest.522E67C6FC49A3AF.quest_desc: ["Zeigt den Kapitänen eine volle Börse. Sie folgen nur dem, der zahlen kann."]
@@ -208,6 +215,8 @@
 	quest.71414565686EA83E.title: "Der eiserne Befehl"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Jede Macht hat ihr Lager mit eigenen Farben und Wachen. Nehmt ein Fernrohr mit und achtet auf den Chat: Lager werden gemeldet, wenn ihr euch nähert."]
 	quest.71FB8C94ECAB12CA.title: "Aufklärung"
+	quest.725A56BBAD98EFCF.quest_desc: ["Zwei Sitze und ein Kofferraum: Schleichen und Rechtsklick öffnet ihn. Schleichen und mit leerer Hand auf ein leeres, geparktes Fahrzeug schlagen packt es ein."]
+	quest.725A56BBAD98EFCF.title: "Der Dünenbuggy"
 	quest.7430BDEA390E016B.quest_desc: ["Das Metall des Imperiums. Raffiniert das Erz gemeinsam, es dauert eine Weile."]
 	quest.7430BDEA390E016B.title: "Plasstahl"
 	quest.744BD355C84F3DB2.quest_desc: ["Tragt eine große Menge Gewürz zusammen und atmet es als Team gemeinsam ein."]

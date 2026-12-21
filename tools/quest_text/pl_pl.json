@@ -457,5 +457,22 @@
  "c10/chronicle": [
   "Kto włada przyprawą",
   "Ostatnia dostawa: góra przyprawy ze wszystkich odwiedzonych światów. Arrakis zapamięta wasze imiona."
+ ],
+ "c11": "Koła i skrzydła",
+ "c11/rubber": [
+  "Guma z pustyni",
+  "Kaktus i uschnięty krzew dają suszone wodorosty, a bloki wodorostów to opony. Przynieś cztery do warsztatu, a kowal dołoży mechanizm precyzyjny."
+ ],
+ "c11/sandbike": [
+  "Motocykl piaskowy",
+  "Szybki, lekki, jedno miejsce. Prawy przycisk z węglem, by zatankować. Piasek niesie hałas silnika: nie zatrzymuj się, a postój rób na skale."
+ ],
+ "c11/buggy": [
+  "Łazik wydmowy",
+  "Dwa miejsca i bagażnik: kucnij i kliknij prawym, by go otworzyć. Kucnij i uderz pustą ręką w pusty, zaparkowany pojazd, by go spakować."
+ ],
+ "c11/ornithopter": [
+  "Ornitopter",
+  "Skóra i nić dają błonę skrzydła. Skok wznosi, sprint obniża. Lata nad Arrakis, nigdy między światami: od tego jest Gildia."
  ]
 }

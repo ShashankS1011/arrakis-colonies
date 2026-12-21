@@ -457,5 +457,22 @@
  "c10/chronicle": [
   "Wer das Gewürz beherrscht",
   "Die letzte Lieferung: ein Berg Gewürz von allen Welten, die ihr betreten habt. Arrakis wird sich eure Namen merken."
+ ],
+ "c11": "Räder und Flügel",
+ "c11/rubber": [
+  "Gummi aus der Wüste",
+  "Kaktus und toter Busch ergeben getrockneten Seetang, Seetangblöcke ergeben Reifen. Bring vier in die Werkstatt, der Schmied legt einen Präzisionsmechanismus dazu."
+ ],
+ "c11/sandbike": [
+  "Das Sandbike",
+  "Schnell, leicht, ein Sitz. Rechtsklick mit Kohle zum Tanken. Der Sand trägt den Motorlärm: Bleib in Bewegung und halte auf Fels."
+ ],
+ "c11/buggy": [
+  "Der Dünenbuggy",
+  "Zwei Sitze und ein Kofferraum: Schleichen und Rechtsklick öffnet ihn. Schleichen und mit leerer Hand auf ein leeres, geparktes Fahrzeug schlagen packt es ein."
+ ],
+ "c11/ornithopter": [
+  "Der Ornithopter",
+  "Leder und Faden ergeben eine Flügelmembran. Springen steigt, Sprinten sinkt. Er fliegt über Arrakis, nie zwischen den Welten: Dafür gibt es die Gilde."
  ]
 }

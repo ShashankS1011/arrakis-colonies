@@ -1,4 +1,5 @@
 {
+	chapter.19C91B979D234058.title: "Rodas e asas"
 	chapter.1C5BAD3F170DD163.title: "Segredos do deserto profundo"
 	chapter.1E9502C8EB7297D7.title: "O Tributo do Imperador"
 	chapter.214CDFF76552A9E1.title: "Bene Gesserit: o longo desígnio"
@@ -26,6 +27,8 @@
 	quest.04031629292ED53D.title: "Liga de Andesito"
 	quest.04F5C5CAE47AF635.quest_desc: ["Os escudos da casa falham por dentro. Soldados Harkonnen e Sardaukar com cores falsas caem sobre Arrakeen. Quebrem os dois."]
 	quest.04F5C5CAE47AF635.title: "A traição de Yueh"
+	quest.0AEDCF96C0EEF774.quest_desc: ["Rápida, leve, um lugar. Clique direito com carvão para abastecer. A areia leva o barulho do motor: não pare, e estacione na rocha."]
+	quest.0AEDCF96C0EEF774.title: "A moto de areia"
 	quest.0B0C32145C64C61F.quest_desc: ["Transformem o veneno dentro de si e despertem as memórias de quem veio antes. Tragam muita especiaria."]
 	quest.0B0C32145C64C61F.title: "A agonia da especiaria"
 	quest.0B5E556A5D121624.quest_desc: ["Para o combatente da equipe."]
@@ -126,6 +129,8 @@
 	quest.4090B42DAB67E5A2.title: "Exportação Intergaláctica"
 	quest.4106348254AC6E83.quest_desc: ["O traje recicla a água do corpo. Equipe toda a equipe."]
 	quest.4106348254AC6E83.title: "Traje Destilador"
+	quest.42BE5D6AA8624856.quest_desc: ["Cacto e arbusto morto dão alga seca, e blocos de alga viram pneus. Leve quatro à oficina e o ferreiro acrescenta um mecanismo de precisão."]
+	quest.42BE5D6AA8624856.title: "Borracha do deserto"
 	quest.42FCBD586FCA80AC.quest_desc: ["Visitem o acampamento de um aliado: o capitão divide água e rações. Marquem depois da visita."]
 	quest.42FCBD586FCA80AC.title: "Amigos no deserto"
 	quest.43AB77D6BD67D68D.quest_desc: ["Uma agulha no pescoço e a mão na caixa: vocês são humanos? Segurem a agulha envenenada sem tremer."]
@@ -150,6 +155,8 @@
 	quest.5150DF55B07BFDEB.title: "O troco no Barão"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Repetível. Os sobreviventes precisam de fundos: entreguem especiaria por Solari."]
 	quest.51565A6BAA8BEAD1.title: "Contrato: especiaria para a casa"
+	quest.51A2472A4034B7E4.quest_desc: ["Couro e linha dão uma membrana de asa. Pular sobe, correr desce. Ele voa sobre Arrakis, nunca entre mundos: para isso, procure a Guilda."]
+	quest.51A2472A4034B7E4.title: "O ornitóptero"
 	quest.5221E0609FC927F2.quest_desc: ["Desbloqueia as hélices inteligentes e o montador de física. Aplique o esquema com um implantador do Create sobre uma hélice ou um mecanismo de precisão: o esquema não é consumido."]
 	quest.5221E0609FC927F2.title: "Esquema: Ornitóptero"
 	quest.522E67C6FC49A3AF.quest_desc: ["Mostrem aos capitães uma bolsa cheia. Eles só seguem quem pode pagar."]
@@ -208,6 +215,8 @@
 	quest.71414565686EA83E.title: "A ordem de ferro"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Cada poder tem seu acampamento, com cores e guardas. Levem uma luneta e fiquem atentos ao chat: os acampamentos são avisados quando vocês se aproximam."]
 	quest.71FB8C94ECAB12CA.title: "Reconhecimento"
+	quest.725A56BBAD98EFCF.quest_desc: ["Dois lugares e um porta-malas: agache e clique direito para abrir. Agache e bata com a mão vazia em um veículo vazio e parado para guardá-lo."]
+	quest.725A56BBAD98EFCF.title: "O buggy das dunas"
 	quest.7430BDEA390E016B.quest_desc: ["O metal do Imperium. Refinem o minério em grupo: leva tempo."]
 	quest.7430BDEA390E016B.title: "Plasteel"
 	quest.744BD355C84F3DB2.quest_desc: ["Reúnam uma grande massa de especiaria e respirem-na juntos."]

@@ -1,4 +1,5 @@
 {
+	chapter.19C91B979D234058.title: "Ruote e ali"
 	chapter.1C5BAD3F170DD163.title: "Segreti del deserto profondo"
 	chapter.1E9502C8EB7297D7.title: "Il tributo dell'Imperatore"
 	chapter.214CDFF76552A9E1.title: "Bene Gesserit: il lungo disegno"
@@ -26,6 +27,8 @@
 	quest.04031629292ED53D.title: "Lega di andesite"
 	quest.04F5C5CAE47AF635.quest_desc: ["Gli scudi della casa cedono dall'interno. Soldati Harkonnen e Sardaukar sotto falsi colori piombano su Arrakeen. Spezzate gli uni e gli altri."]
 	quest.04F5C5CAE47AF635.title: "Il tradimento di Yueh"
+	quest.0AEDCF96C0EEF774.quest_desc: ["Veloce, leggera, un posto. Clic destro con il carbone per il pieno. La sabbia trasmette il rumore del motore: non fermarti, e sosta sulla roccia."]
+	quest.0AEDCF96C0EEF774.title: "La moto da sabbia"
 	quest.0B0C32145C64C61F.quest_desc: ["Trasformate il veleno dentro di voi e risvegliate le memorie di chi vi ha preceduto. Portate molta spezia."]
 	quest.0B0C32145C64C61F.title: "L'agonia della spezia"
 	quest.0B5E556A5D121624.quest_desc: ["Per il combattente della squadra."]
@@ -126,6 +129,8 @@
 	quest.4090B42DAB67E5A2.title: "Esportazione intergalattica"
 	quest.4106348254AC6E83.quest_desc: ["La tuta ricicla l'acqua del corpo. Equipaggia tutta la squadra."]
 	quest.4106348254AC6E83.title: "Tuta distillante"
+	quest.42BE5D6AA8624856.quest_desc: ["Cactus e cespuglio secco danno alghe essiccate, e i blocchi di alghe fanno gli pneumatici. Portane quattro in officina: il fabbro aggiunge un meccanismo di precisione."]
+	quest.42BE5D6AA8624856.title: "Gomma dal deserto"
 	quest.42FCBD586FCA80AC.quest_desc: ["Visitate l'accampamento di un alleato: il capitano divide acqua e razioni. Spuntate dopo la visita."]
 	quest.42FCBD586FCA80AC.title: "Amici nel deserto"
 	quest.43AB77D6BD67D68D.quest_desc: ["Un ago alla gola e la mano nella scatola: siete umani? Tenete l'ago avvelenato senza tremare."]
@@ -150,6 +155,8 @@
 	quest.5150DF55B07BFDEB.title: "Restituire il colpo al Barone"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Ripetibile. I superstiti hanno bisogno di fondi: consegnate spezia per Solari."]
 	quest.51565A6BAA8BEAD1.title: "Contratto: spezia per la casa"
+	quest.51A2472A4034B7E4.quest_desc: ["Cuoio e filo danno una membrana alare. Salto per salire, corsa per scendere. Vola su Arrakis, mai tra i mondi: per quello c'è la Gilda."]
+	quest.51A2472A4034B7E4.title: "L'ornitottero"
 	quest.5221E0609FC927F2.quest_desc: ["Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato."]
 	quest.5221E0609FC927F2.title: "Schema: ornitottero"
 	quest.522E67C6FC49A3AF.quest_desc: ["Mostrate ai capitani una borsa piena. Seguono solo chi può pagare."]
@@ -208,6 +215,8 @@
 	quest.71414565686EA83E.title: "L'ordine di ferro"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Ogni potenza ha il suo accampamento, con colori e guardie. Portate un cannocchiale e guardate la chat: gli accampamenti vengono segnalati quando vi avvicinate."]
 	quest.71FB8C94ECAB12CA.title: "Ricognizione"
+	quest.725A56BBAD98EFCF.quest_desc: ["Due posti e un bagagliaio: accovacciati e clic destro per aprirlo. Accovacciati e colpisci a mano nuda un veicolo vuoto e fermo per riporlo."]
+	quest.725A56BBAD98EFCF.title: "Il buggy delle dune"
 	quest.7430BDEA390E016B.quest_desc: ["Il metallo dell'Imperium. Raffinate il minerale in gruppo, ci vuole del tempo."]
 	quest.7430BDEA390E016B.title: "Plasteel"
 	quest.744BD355C84F3DB2.quest_desc: ["Radunate una grande massa di spezia e respiratela insieme."]

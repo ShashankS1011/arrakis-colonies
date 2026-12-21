@@ -1,4 +1,5 @@
 {
+	chapter.19C91B979D234058.title: "Roues et ailes"
 	chapter.1C5BAD3F170DD163.title: "Les secrets du grand désert"
 	chapter.1E9502C8EB7297D7.title: "Le tribut de l'Empereur"
 	chapter.214CDFF76552A9E1.title: "Bene Gesserit : le long dessein"
@@ -26,6 +27,8 @@
 	quest.04031629292ED53D.title: "Alliage d'andésite"
 	quest.04F5C5CAE47AF635.quest_desc: ["Les boucliers de la maison tombent de l'intérieur. Des soldats harkonnen et des Sardaukar sous de fausses couleurs fondent sur Arrakeen. Brisez les uns et les autres."]
 	quest.04F5C5CAE47AF635.title: "La trahison de Yueh"
+	quest.0AEDCF96C0EEF774.quest_desc: ["Rapide, légère, une place. Clic droit avec du charbon pour le plein. Le sable porte le bruit du moteur : ne traînez pas, et arrêtez-vous sur la roche."]
+	quest.0AEDCF96C0EEF774.title: "La moto des sables"
 	quest.0B0C32145C64C61F.quest_desc: ["Transformez le poison en vous et éveillez la mémoire de celles qui vous précèdent. Apportez une grande masse d'épice."]
 	quest.0B0C32145C64C61F.title: "L'agonie de l'épice"
 	quest.0B5E556A5D121624.quest_desc: ["Pour le combattant de l'équipe."]
@@ -126,6 +129,8 @@
 	quest.4090B42DAB67E5A2.title: "Exportation intergalactique"
 	quest.4106348254AC6E83.quest_desc: ["Le distille recycle l'eau du corps. Équipez toute l'équipe."]
 	quest.4106348254AC6E83.title: "Distille"
+	quest.42BE5D6AA8624856.quest_desc: ["Cactus et buisson mort donnent du varech séché, et les blocs de varech font des pneus. Apportez-en quatre à l'atelier : le forgeron ajoute un mécanisme de précision."]
+	quest.42BE5D6AA8624856.title: "Le caoutchouc du désert"
 	quest.42FCBD586FCA80AC.quest_desc: ["Visitez le camp d'un allié : le capitaine partage eau et rations. Cochez après votre visite."]
 	quest.42FCBD586FCA80AC.title: "Des amis dans le désert"
 	quest.43AB77D6BD67D68D.quest_desc: ["Une aiguille à la gorge et la main dans la boîte : êtes-vous humain ? Tenez l'aiguille empoisonnée sans frémir."]
@@ -150,6 +155,8 @@
 	quest.5150DF55B07BFDEB.title: "Rendre coup pour coup au Baron"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Répétable. Les survivants ont besoin de fonds : livrez de l'épice contre des Solari."]
 	quest.51565A6BAA8BEAD1.title: "Contrat : de l'épice pour la maison"
+	quest.51A2472A4034B7E4.quest_desc: ["Cuir et ficelle donnent une membrane d'aile. Saut pour monter, sprint pour descendre. Il survole Arrakis, jamais d'un monde à l'autre : pour cela, voyez la Guilde."]
+	quest.51A2472A4034B7E4.title: "L'ornithoptère"
 	quest.5221E0609FC927F2.quest_desc: ["Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé."]
 	quest.5221E0609FC927F2.title: "Schéma : Ornithoptère"
 	quest.522E67C6FC49A3AF.quest_desc: ["Montrez aux capitaines une bourse pleine. Ils ne suivent que qui peut payer."]
@@ -208,6 +215,8 @@
 	quest.71414565686EA83E.title: "L'ordre de fer"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Chaque puissance a son camp, ses couleurs et sa garde. Emportez une longue-vue et surveillez le chat : les camps sont signalés à votre approche."]
 	quest.71FB8C94ECAB12CA.title: "Reconnaissance"
+	quest.725A56BBAD98EFCF.quest_desc: ["Deux places et un coffre : accroupi + clic droit pour l'ouvrir. Accroupi + frapper à main nue un véhicule vide et garé pour le ranger."]
+	quest.725A56BBAD98EFCF.title: "Le buggy des dunes"
 	quest.7430BDEA390E016B.quest_desc: ["Le métal de l'Imperium. Raffinez le minerai en groupe, cela prend du temps."]
 	quest.7430BDEA390E016B.title: "Plastacier"
 	quest.744BD355C84F3DB2.quest_desc: ["Réunissez une grande masse d'épice et que l'équipe la respire ensemble."]

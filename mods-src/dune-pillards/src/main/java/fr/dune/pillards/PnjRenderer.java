@@ -144,6 +144,9 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
 
     static boolean tireur(LivingEntity e) {
         var id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
-        return id.getNamespace().equals("minecolonies") && id.getPath().contains("archer");
+        if (!id.getNamespace().equals("minecolonies")) return false;
+        // amazon archers have no "archer" in their id: the House marker tells
+        String m = marque(e);
+        return id.getPath().contains("archer") || m != null && m.endsWith("/archer");
     }
 }

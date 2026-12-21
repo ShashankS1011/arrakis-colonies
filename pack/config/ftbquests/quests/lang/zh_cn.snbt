@@ -1,4 +1,5 @@
 {
+	chapter.19C91B979D234058.title: "车轮与羽翼"
 	chapter.1C5BAD3F170DD163.title: "深漠秘密"
 	chapter.1E9502C8EB7297D7.title: "皇帝的贡赋"
 	chapter.214CDFF76552A9E1.title: "贝尼·杰瑟里特：漫长的计划"
@@ -26,6 +27,8 @@
 	quest.04031629292ED53D.title: "安山合金"
 	quest.04F5C5CAE47AF635.quest_desc: ["家族屏蔽场从内部失效。哈克南士兵和改换旗号的萨多卡扑向阿拉基恩。把两者都打垮。"]
 	quest.04F5C5CAE47AF635.title: "岳的背叛"
+	quest.0AEDCF96C0EEF774.quest_desc: ["快速、轻便、单座。手持煤炭右键加燃料。沙地会传出引擎声：不要停留，要停就停在岩石上。"]
+	quest.0AEDCF96C0EEF774.title: "沙地摩托"
 	quest.0B0C32145C64C61F.quest_desc: ["在体内转化毒素，唤醒先辈的记忆。带来大量香料。"]
 	quest.0B0C32145C64C61F.title: "香料之痛"
 	quest.0B5E556A5D121624.quest_desc: ["给队伍的战士。"]
@@ -126,6 +129,8 @@
 	quest.4090B42DAB67E5A2.title: "星际出口"
 	quest.4106348254AC6E83.quest_desc: ["这套服装回收身体的水分。让全队都装备上。"]
 	quest.4106348254AC6E83.title: "蒸馏服"
+	quest.42BE5D6AA8624856.quest_desc: ["仙人掌和枯萎的灌木可制成干海带，干海带块可作轮胎。带四块到工坊，铁匠会附赠一个精密构件。"]
+	quest.42BE5D6AA8624856.title: "沙漠橡胶"
 	quest.42FCBD586FCA80AC.quest_desc: ["造访盟友营地：队长会分给你们水和口粮。到访后勾选。"]
 	quest.42FCBD586FCA80AC.title: "沙漠中的朋友"
 	quest.43AB77D6BD67D68D.quest_desc: ["毒针抵喉，手入盒中：你是人吗？握住毒针，不要颤抖。"]
@@ -150,6 +155,8 @@
 	quest.5150DF55B07BFDEB.title: "回击男爵"
 	quest.51565A6BAA8BEAD1.quest_desc: ["可重复。幸存者需要资金：交付香料换取索拉里。"]
 	quest.51565A6BAA8BEAD1.title: "契约：为家族筹香料"
+	quest.51A2472A4034B7E4.quest_desc: ["皮革和线可制成翼膜。跳跃上升，疾跑下降。它能飞越厄拉科斯，却不能往返于星球之间：那是公会的事。"]
+	quest.51A2472A4034B7E4.title: "扑翼机"
 	quest.5221E0609FC927F2.quest_desc: ["解锁智能螺旋桨与物理装配器。用 Create 部署器对螺旋桨或精密机构使用图纸：图纸不会被消耗。"]
 	quest.5221E0609FC927F2.title: "图纸：扑翼机"
 	quest.522E67C6FC49A3AF.quest_desc: ["让船长们看看鼓鼓的钱袋。他们只跟付得起钱的人走。"]
@@ -208,6 +215,8 @@
 	quest.71414565686EA83E.title: "铁令"
 	quest.71FB8C94ECAB12CA.quest_desc: ["每股势力都有自己的营地、旗色和卫兵。带上望远镜，留意聊天栏：靠近时会通报营地。"]
 	quest.71FB8C94ECAB12CA.title: "侦察"
+	quest.725A56BBAD98EFCF.quest_desc: ["双座，带后备箱：潜行并右键打开。潜行并空手击打无人的停放载具即可收起。"]
+	quest.725A56BBAD98EFCF.title: "沙丘越野车"
 	quest.7430BDEA390E016B.quest_desc: ["帝国的金属。矿石需要集体精炼，耗时不短。"]
 	quest.7430BDEA390E016B.title: "塑钢"
 	quest.744BD355C84F3DB2.quest_desc: ["聚集大量香料，全队一起吸入它的气息。"]

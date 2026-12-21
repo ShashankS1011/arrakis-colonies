@@ -457,5 +457,22 @@
  "c10/chronicle": [
   "Chi controlla la spezia",
   "L'ultima consegna: una montagna di spezia da tutti i mondi calpestati. Arrakis ricorderà i vostri nomi."
+ ],
+ "c11": "Ruote e ali",
+ "c11/rubber": [
+  "Gomma dal deserto",
+  "Cactus e cespuglio secco danno alghe essiccate, e i blocchi di alghe fanno gli pneumatici. Portane quattro in officina: il fabbro aggiunge un meccanismo di precisione."
+ ],
+ "c11/sandbike": [
+  "La moto da sabbia",
+  "Veloce, leggera, un posto. Clic destro con il carbone per il pieno. La sabbia trasmette il rumore del motore: non fermarti, e sosta sulla roccia."
+ ],
+ "c11/buggy": [
+  "Il buggy delle dune",
+  "Due posti e un bagagliaio: accovacciati e clic destro per aprirlo. Accovacciati e colpisci a mano nuda un veicolo vuoto e fermo per riporlo."
+ ],
+ "c11/ornithopter": [
+  "L'ornitottero",
+  "Cuoio e filo danno una membrana alare. Salto per salire, corsa per scendere. Vola su Arrakis, mai tra i mondi: per quello c'è la Gilda."
  ]
 }

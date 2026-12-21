@@ -11,7 +11,7 @@ F = lambda n: ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', n)
 FB = lambda n: ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf', n)
 COL = {'cf_fremen': (70,140,200), 'cf_atreides': (60,150,90), 'cf_harkonnen': (190,60,50), 'c00s': (200,170,60),
        'cf_corrino': (190,150,230), 'cf_smugglers': (210,140,60), 'cf_bene_gesserit': (120,180,180),
-       'c08': (230,120,90), 'c09': (110,170,220), 'c10': (240,210,120)}
+       'c08': (230,120,90), 'c09': (110,170,220), 'c10': (240,210,120), 'c11': (200,150,100)}
 SX, SY, PW, PH = 150, 80, 460, 0
 panels = []
 for cid, icon, qs in CH:
