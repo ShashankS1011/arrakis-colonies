@@ -132,9 +132,9 @@ The pack was assembled from general mods, so many items do not belong to the set
 - **TaCZ** (modern firearms) has been removed: the pack has its own dart guns and lasguns.
 - **MineColonies**: raiders are pirates, pharaohs, amazons and norsemen, and the 13 Stylecolonies styles are fantasy or non-Dune. Replace by House raiders and Dune styles.
 - **Waystones** (free teleport) and **Diesel Generators** (oil) conflict with the economy. Remove or rework.
-- **Packaging**: the release files are built by `tools/build_release.py`. Our own jars still need to be published or approved on CurseForge, and two mods have duplicate version entries.
+- **Packaging**: the release files are built by `tools/build_release.py`. Our own jars still need to be published or approved on CurseForge.
 - **Home worlds** use vanilla biomes, so villages, pillagers and Cataclysm structures can appear there.
-- **Missing for the vision**: Create Aeronautics and Dimensional Sable are not installed yet (tracked in the issues). Ad Astra already covers oxygen, rockets and planets, to be reconciled with them.
+- **Missing for the vision**: Create Aeronautics and Sable are installed but not yet tested with Ad Astra and our dimensions. Ad Astra already covers oxygen, rockets and planets, to be reconciled with them.
 
 Unverified points are marked as such in the audit. All of this is tracked as issues in the project board.
 
