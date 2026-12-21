@@ -1,0 +1,73 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.8,
+ "downfall": 0.5,
+ "effects": {
+  "sky_color": 7977215,
+  "fog_color": 14214911,
+  "water_color": 4175576,
+  "water_fog_color": 674406,
+  "mood_sound": {
+   "block_search_extent": 8,
+   "offset": 2.0,
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000
+  },
+  "grass_color": 7981402,
+  "foliage_color": 6274890
+ },
+ "spawners": {
+  "creature": [
+   {
+    "type": "minecraft:sheep",
+    "weight": 8,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:rabbit",
+    "weight": 6,
+    "minCount": 2,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:chicken",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 4
+   }
+  ]
+ },
+ "spawn_costs": {},
+ "carvers": {
+  "air": [
+   "minecraft:cave",
+   "minecraft:cave_extra_underground",
+   "minecraft:canyon"
+  ]
+ },
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "minecraft:spring_water",
+   "minecraft:spring_lava"
+  ],
+  [
+   "minecraft:glow_lichen",
+   "minecraft:patch_tall_grass_2",
+   "minecraft:patch_grass_plain",
+   "minecraft:flower_cherry",
+   "minecraft:trees_cherry"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ]
+}
