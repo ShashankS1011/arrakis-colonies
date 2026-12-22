@@ -50,7 +50,8 @@ FORBIDDEN_PATHS = [
     r"resourceful-config-web\.json$",
     r"web_server\.json$",
     r"dune_voix/model/",
-    r"assets/minecraft/textures/entity/",
+    # the four illager skins are original (tools/illagers_dune.py), anything else here is derived
+    r"assets/minecraft/textures/entity/(?!illager/(pillager|vindicator|evoker|ravager)\.png$)",
     r"assets/sandworm_mod/",
     r"assets/dune_pillards/textures/entity/citizen/",
     r"assets/minecolonies/textures/entity/raiders/norsemen_",
