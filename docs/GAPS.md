@@ -133,7 +133,7 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 | Quests | 2 | Chapter `cf_fremen`; Fremen reputation (ranks 0/10/25/50), caravan, maker hook |
 | World | 2 | Arrakis dimension, 5 biomes, sandworm v4, storm, windtrap |
 | Vehicles, ships | 1 | No craft of their own |
-| Voices, names | 1 | First name "Bashar" must become "Bachir" (L11, ROADMAP Phase 6) |
+| Voices, names | 2 | First name "Bachir" in place of the Sardaukar rank "Bashar" (L11) |
 
 ### Missing according to the lore
 
@@ -141,7 +141,7 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 |---|---|---|---|---|
 | 1 | Sietch structure: water rings, deathstill, communal hall | L06 | High | MAP |
 | 2 | Naib and Fedaykin roles; Fedaykin only under Muad'Dib | L02 | High | DEV, WRI |
-| 3 | Fix name "Bashar" -> "Bachir" | L11 name check | High | DEV |
+| 3 | Done: name "Bashar" replaced by "Bachir" | L11 name check | - | - |
 | 4 | Stillsuit parts consistent with game mechanic | L05, L12 | Medium | 3D, DEV |
 | 5 | Jubba cloak, stilltent, paracompass, sandwalk items | L05 | Medium | 3D, DEV |
 | 6 | Worm master role and Fremen merchants | ROADMAP Phase 3 | Medium | DEV |
@@ -335,7 +335,7 @@ Items flagged as written from memory (to re-verify before shipping): spitting gr
 ## Suggested order
 
 1. Heads and in-game verification of the Atreides, Fremen, Corrino, Smugglers NPC and armour (Phase 6 blockers, 2D + 3D).
-2. Name fix "Bashar" -> "Bachir"; settle the Harkonnen and Sardaukar contradictions.
+2. Settle the Harkonnen and Sardaukar contradictions.
 3. Sietch, Arrakeen, Carthag structures (mapper).
 4. Corrino, Smugglers, Bene Gesserit chapters (scriptwriter) and Guild / CHOAM NPCs (dev).
 5. Caladan, Giedi Prime, Kaitain content and Guild travel (mapper + dev).
