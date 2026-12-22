@@ -15,7 +15,9 @@ This note records the verified sandworm spawn trigger mechanics when walking, ru
    - **Attack Threshold (Noise >= 20)**: Rhythm noise resets to 6, alerts player (`surv.steps_heard`), and summons a sandworm within 30 blocks (`callWorm(p, 30)`).
 4. **Drum Sand & Soft Sand**:
    - **Drum Sand (`dune:drum_sand`)**: Un-crouched movement produces a loud bassdrum sound and triggers `callWorm(p, 30)` immediately (with a 60-second cooldown per player).
-   - **Soft Sand (`dune:soft_sand`)**: Applies Slowness III and Mining Fatigue I unless crouching.
+   - **Soft Sand (`dune:soft_sand`)**: Applies Slowness III (including while crouching) and Mining Fatigue I unless crouching.
 5. **Holtzman Shield & Thumper Interaction**:
-   - **Holtzman Shield**: Active shield on sand has a 20% chance every 20 seconds to vibrate and summon a sandworm within 35 blocks (`callWorm(p, 35)`).
-   - **Thumper (`sandworm_mod:thumper`)**: Placed thumper block draws the sandworm away from the player.
+   - **Holtzman Shield**: Carrying the shield in the inventory is enough (it does not have to be active): on sand it has a 20% chance every 20 seconds to vibrate and summon a sandworm within 35 blocks (`callWorm(p, 35)`).
+   - **Thumper (`sandworm_mod:thumper`)**: Its effect on worm behaviour is untested and not confirmed.
+6. **Worm Sign Gauge (`sandworm_mod`)**:
+   - The `sandworm_mod` mod has its own worm sign gauge, separate from the `sandRhythm` tracking above, and it can also summon a worm.
