@@ -88,7 +88,7 @@ Legend: [x] done and verified in game, [~] done but to be verified or incomplete
 - [~] Preparation repository D:\Dev\dune-modpack-github: cleaned copy, README (EN/FR), CONTRIBUTING, AI guide (ai/ folder), visuals in progress
 - [x] RCON password in an environment variable (DUNE_RCON_PASSWORD) in tools/
 - [ ] Replace the 5 pillager textures derived from MineColonies (ARR) and 4 Minecraft villager textures
-- [x] Sort the film images in lore/ (not publishable, verified 0 film images remaining), check the licence of the 363 Space Wars/Fortress plans
+- [ ] Sort the film images in lore/ (not publishable), check the licence of the 363 Space Wars/Fortress plans
 - [ ] User decisions: neutral project name, licences (GPL-3.0 code, CC BY-SA 4.0 assets), contact, online-mode/whitelist, sandworm (LGPL-3.0)
 - [ ] Explicit user agreement BEFORE creating the GitHub repository and pushing
 - [ ] CurseForge: not as it stands (licences, name), to revisit after cleanup
@@ -102,4 +102,4 @@ Legend: [x] done and verified in game, [~] done but to be verified or incomplete
 
 ### Sandworm (note of 2026-12-21)
 - [ ] Replace the pack's sandworm 3D with the one from "Desert Behemoths: Sandworms!" (jellycarbonara, LGPL-3.0, modpacks allowed, GeckoLib + Lodestone + AAAParticles) if it is better: the pack's jar is `sandworm_mod` 1.2.0 (pack `sandworms-unofficial`), the CurseForge page only advertises 1.20.1. Compare in game (side-by-side screenshots with the DuneCraft worm) before deciding.
-- [x] Test the trigger: walking or running on desert sand calls a random worm via rhythm noise tracking (sandRhythm: straight walking +1, sprinting +2, jumping +2, crouching -1) at threshold 20, soft/drum sand reactions, and Holtzman shield vibration.
+- [ ] Test the trigger: walking or running on desert sand must call a random worm that attacks the player without warning. Never verified in game: test on Arrakis, with and without a thumper, and tune the frequency.
