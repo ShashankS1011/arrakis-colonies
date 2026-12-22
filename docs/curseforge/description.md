@@ -1,18 +1,70 @@
-# Arrakis Colonies (beta)
+![Arrakis Colonies](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/header.jpg)
+
+**A cooperative desert-planet pack for Minecraft 1.21.1 (NeoForge). Crash in the deep desert, find water, swear an oath to a House, and grow a colony with your friends while the worms circle outside.**
+
+![A crash site at sunset, with fires around the wreck](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/arrival.jpg)
+
+## One click to play
+
+Press **Install** in the CurseForge App, then **Play**. The app downloads every mod for you, DuneCraft included. There is nothing to fetch by hand.
+
+## Survive the desert
+
+Heat and thirst matter, and shade is worth fighting for. Sandworms hunt on the open sand: stay on the rock, or be quick.
+
+![A giant sandworm bursting out of the sand](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/sandworm.jpg)
+
+## Harvest the spice
+
+Drive out to a spice field, gather what you can, and leave before something hears you. Trade it, or spend it on a Guild fare.
+
+![A player and a buggy in an orange spice field](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/spice.jpg)
+
+## Found a colony
+
+Start with a wreck and a few supplies. With MineColonies you recruit citizens, guards and caravans, and build with Create.
+
+![A desert colony with blue domes, awnings and citizens in the street](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/colony.jpg)
+
+## Choose your side
+
+Swear your oath in the quest book. Reputation with each faction unlocks trades and gear. Each one has its own people, armour, weapons, banners, camps and quest chapter.
+
+![House Atreides](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_at.jpg)
+
+![House Harkonnen](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_hk.jpg)
+
+![The Fremen](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_fr.jpg)
+
+![House Corrino](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_co.jpg)
+
+![The Smugglers](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_ct.jpg)
+
+![Bene Gesserit](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/house_bg.jpg)
+
+![Harkonnen guards lined up on the rocks at dusk](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/guards.jpg)
+
+## Arm yourself
+
+![Rifles, blades and faction armour](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/gear.jpg)
+
+## Cross the sand, or fly over it
+
+![Sandbike, dune buggy and ornithopter](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/vehicles.jpg)
+
+![An ornithopter flying over the desert](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/flight.jpg)
+
+## Leave the planet
+
+Pay the Guild in Solari or spice and visit Caladan, Giedi Prime and Kaitain. Build your own ships with Create Aeronautics to fly within a planet; only the Guild travels between worlds.
+
+![Ships of the Spacing Guild, Atreides, Harkonnen, Corrino and Smugglers](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/ships.jpg)
+
+---
 
 **Unofficial fan project. Not affiliated with, endorsed by or sponsored by Herbert Properties, Legendary Entertainment or any other rights holder of *Dune*.**
 
 **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
-
-A cooperative desert-planet pack for Minecraft 1.21.1 (NeoForge). You arrive next to a wreck in the deep desert, find water and shade, swear an oath to a House, and grow a colony with your friends.
-
-## What you do
-
-- **Survive the desert.** Heat and thirst matter. Sandworms hunt on the open sand.
-- **Found a colony** with MineColonies: citizens, guards, caravans.
-- **Choose a side.** Swear your oath in the quest book. Reputation with each faction unlocks trades and gear.
-- **Harvest spice**, trade it, and build with Create.
-- **Take to the air** with Create Aeronautics.
 
 ## Honest state of the beta
 
@@ -46,7 +98,7 @@ This is version 0.1.0, a first public test. Expect rough edges.
 
 1. Download the **server pack** listed under the additional files of the same release.
 2. Unzip it into an empty folder. You need Java 21.
-3. DuneCraft cannot be redistributed: download `dunemm` 1.1.0 from [its CurseForge page](https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod) and put it in the `mods` folder.
+3. DuneCraft: if this pack is installed on the same computer through the CurseForge App, the installer copies the file from there. Otherwise, download `dunemm` 1.1.0 from [its CurseForge page](https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod) and put it in the `mods` folder.
 4. Read the Minecraft EULA, then set `eula=true` in `eula.txt`.
 5. Run `start.bat` (Windows) or `sh start.sh` (Linux). The first run downloads the mods and installs NeoForge.
 6. Open TCP port 25565. For voice chat, also open UDP port 24454.
@@ -61,7 +113,7 @@ Part of this project (code, scripts, configuration, translations, textures, 3D s
 
 - Code and scripts: GPL-3.0. Original assets: CC BY-SA 4.0.
 - Every mod in the pack belongs to its authors and keeps its own licence. The full list is on the pack's dependencies page.
-- **DuneCraft** is All Rights Reserved. The pack only references its CurseForge file and does not redistribute it.
+- **DuneCraft** is All Rights Reserved. Many thanks to its author. The pack lists it as a dependency, so the CurseForge App downloads it from [its own page](https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod); we do not redistribute it.
 - **Sandworm Mod**, unofficial NeoForge 1.21.1 port, is under LGPL-3.0-or-later. Source: https://git.tilera.org/Anvilcraft/desert-behemoths-sandworms
 - *Dune* names and settings belong to their owners. Our licences grant no right to them.
 

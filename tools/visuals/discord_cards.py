@@ -96,4 +96,5 @@ def wanted():
     ptext(img, (0, 796), 'Pick your roles, then say hello', 11, 4, WHITE, w_center=W)
     img.save(OUT+'discord_wanted.png')
 
-intro(); progress(); wanted()
+if __name__ == '__main__':
+    intro(); progress(); wanted()

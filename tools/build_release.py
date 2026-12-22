@@ -224,6 +224,35 @@ public class Install {
         Files.move(part, target, StandardCopyOption.REPLACE_EXISTING);
     }
 
+    /** Looks for a jar this computer already has: CurseForge App instances, then the Downloads folder. */
+    static Path findLocal(String name, String algo, String expected) {
+        Path home = Path.of(System.getProperty("user.home"));
+        List<Path> folders = new ArrayList<>();
+        String custom = System.getenv("CURSEFORGE_INSTANCES");
+        List<Path> roots = new ArrayList<>();
+        if (custom != null && !custom.isBlank()) roots.add(Path.of(custom));
+        roots.add(home.resolve("curseforge/minecraft/Instances"));
+        roots.add(home.resolve("Documents/curseforge/minecraft/Instances"));
+        for (Path root : roots) {
+            if (!Files.isDirectory(root)) continue;
+            try (DirectoryStream<Path> instances = Files.newDirectoryStream(root)) {
+                for (Path instance : instances) folders.add(instance.resolve("mods"));
+            } catch (IOException ignored) {
+                // unreadable folder: try the next one
+            }
+        }
+        folders.add(home.resolve("Downloads"));
+        for (Path folder : folders) {
+            Path jar = folder.resolve(name);
+            try {
+                if (Files.isRegularFile(jar) && hash(jar, algo).equals(expected)) return jar;
+            } catch (Exception ignored) {
+                // unreadable file: try the next one
+            }
+        }
+        return null;
+    }
+
     public static void main(String[] args) throws Exception {
         Files.createDirectories(Path.of("mods"));
         List<String> problems = new ArrayList<>();
@@ -233,6 +262,12 @@ public class Install {
             Path jar = Path.of("mods", f[2]);
             if (Files.exists(jar) && hash(jar, f[0]).equals(f[1])) continue;
             if (f[3].equals("manual")) {
+                Path found = findLocal(f[2], f[0], f[1]);
+                if (found != null) {
+                    Files.copy(found, jar, StandardCopyOption.REPLACE_EXISTING);
+                    System.out.println("Copied " + f[2] + " from " + found);
+                    continue;
+                }
                 problems.add("Download " + f[2] + " yourself from " + f[4] + " and put it in the mods folder.");
                 continue;
             }
@@ -271,9 +306,11 @@ Requirements: a Java 21 JDK (for example https://adoptium.net/temurin/releases/?
 8 GB of RAM for the server, port 25565 open for players outside your network.
 
 1. Unzip into an empty folder.
-2. DuneCraft is All Rights Reserved, so this pack cannot ship or fetch it. Download
-   dunemm from @DUNECRAFT@
-   (file for Minecraft 1.21.1 NeoForge) and put the jar in the mods folder.
+2. DuneCraft is All Rights Reserved, so this pack cannot ship it. If the client pack is
+   installed on this computer with the CurseForge App, the first start copies dunemm
+   from there and you have nothing to do. Otherwise, download it from @DUNECRAFT@
+   (file for Minecraft 1.21.1 NeoForge) and leave it in Downloads or put it in mods.
+   Instances in another folder: set CURSEFORGE_INSTANCES to that folder.
 3. Read the Minecraft EULA (https://aka.ms/MinecraftEULA). If you accept it, set
    eula=true in eula.txt.
 4. Run start.bat (Windows) or ./start.sh (Linux, macOS). The first start downloads the
