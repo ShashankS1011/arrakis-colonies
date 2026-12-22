@@ -58,7 +58,8 @@ class Tirs {
         var arme = BuiltInRegistries.ITEM.getKey(v.getMainHandItem().getItem());
         if (arme.getNamespace().equals("dune") && arme.getPath().startsWith("fusil_"))
             return arme.getPath().equals("fusil_lasgun") ? Genre.RAYON : Genre.FLECHETTE;
-        if (!PnjRenderer.tireur(v)) return Genre.FLECHE;
+        // l'arbalete a l'apparence du fusil Harkonnen (kubejs/assets/minecraft/models/item/crossbow.json)
+        if (!PnjRenderer.tireur(v)) return v.getMainHandItem().is(net.minecraft.world.item.Items.CROSSBOW) ? Genre.FLECHETTE : Genre.FLECHE;
         String p = BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()).getPath();
         return p.contains("barbarian") ? Genre.FLECHETTE : p.contains("norsemen") ? Genre.RAYON : Genre.FLECHE;
     }
@@ -119,7 +120,7 @@ class Tirs {
     /** MineColonies joue le son d'un arc : muet quand le tireur a une de nos armes, notre son part avec le projectile. */
     static void son(PlaySoundEvent ev) {
         var s = ev.getSound();
-        if (s == null || !ev.getName().equals("entity.skeleton.shoot")) return;
+        if (s == null || !ev.getName().equals("entity.skeleton.shoot") && !ev.getName().equals("item.crossbow.shoot")) return;
         var monde = Minecraft.getInstance().level;
         if (monde == null) return;
         var zone = AABB.ofSize(new Vec3(s.getX(), s.getY(), s.getZ()), 3, 5, 3);
