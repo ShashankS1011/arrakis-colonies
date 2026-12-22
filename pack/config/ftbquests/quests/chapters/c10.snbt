@@ -12,6 +12,7 @@
 		{
 			dependencies: ["12BB06B69539E688", "796F2F3377672667", "5A6784D946DCEEBC", "0D2DD25D966F7080", "522E67C6FC49A3AF", "0B0C32145C64C61F"]
 			dependency_requirement: "one_completed"
+			icon: { count: 1, id: "dunemm:spice_block" }
 			id: "341A8F633D394AB8"
 			rewards: [
 				{ count: 64, id: "2FE3CE2DA73B965A", item: { count: 1, id: "dune:solari" }, type: "item" }

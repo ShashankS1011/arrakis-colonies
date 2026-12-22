@@ -24,6 +24,7 @@
 		}
 		{
 			dependencies: ["71FB8C94ECAB12CA"]
+			icon: { count: 1, id: "dune:lame_harkonnen" }
 			id: "0EA1515E4F7708DF"
 			rewards: [
 				{ count: 48, id: "7C490E7C665DAFA0", item: { count: 1, id: "dune:solari" }, type: "item" }
@@ -37,6 +38,7 @@
 		}
 		{
 			dependencies: ["0EA1515E4F7708DF"]
+			icon: { count: 1, id: "dune:solari" }
 			id: "42FCBD586FCA80AC"
 			rewards: [
 				{ count: 2, id: "60984A12E65FA988", item: { count: 1, id: "dune:literjon" }, type: "item" }

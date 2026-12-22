@@ -101,6 +101,7 @@
 		}
 		{
 			dependencies: ["796F2F3377672667"]
+			icon: { count: 1, id: "dune:etendard_fremen" }
 			id: "195FB436B09F267B"
 			rewards: [
 				{ count: 16, id: "6AFBD9282CAF79A2", item: { count: 1, id: "dune:solari" }, type: "item" }

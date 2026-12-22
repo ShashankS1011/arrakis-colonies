@@ -48,6 +48,7 @@
 		}
 		{
 			dependencies: ["744BD355C84F3DB2"]
+			icon: { count: 1, id: "dunemm:crysknife" }
 			id: "31D8F4ED2DC1FAFE"
 			rewards: [
 				{ count: 16, id: "0FCB32F44D553C91", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }

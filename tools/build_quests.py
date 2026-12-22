@@ -42,7 +42,8 @@ def sub_id(ck, qk, kind, i):
 def Q(key, tasks, rewards, deps, x, y, **flags):
     """tasks: (item, count) | 'check' | ('kill:<entity>', count) | 'dim:<dimension>'
     rewards: (item, count) | '/command'; deps: 'quest' (same chapter) or 'chapter/quest'.
-    flags: consume, repeat, any_dep (one dependency is enough)."""
+    flags: consume, repeat, any_dep (one dependency is enough), icon (item shown instead of the plain
+    check mark), size."""
     return {'key': key, 'tasks': tasks, 'rewards': rewards, 'deps': deps, 'x': x, 'y': y, 'flags': flags}
 
 
@@ -67,13 +68,13 @@ CH = [
         Q('wood', [('minecraft:chest', 1)], [('minecraft:bone_meal', 16)], ['shade'], 6, 0),
     ]),
     ('c00s', 'dunemm:crysknife', [
-        Q('o_info', ['check'], [], ['c00/wood'], 0, 0),
-        Q('o_fremen', ['check'], ['/dune_serment {p} fremen', ('dune:literjon', 1)], ['o_info'], 2, -5),
-        Q('o_atreides', ['check'], ['/dune_serment {p} atreides', ('dunemm:plasteel_sword', 1)], ['o_info'], 2, -3),
-        Q('o_harkonnen', ['check'], ['/dune_serment {p} harkonnen', ('dunemm:maula_pistol', 1)], ['o_info'], 2, -1),
-        Q('o_corrino', ['check'], ['/dune_serment {p} corrino', ('dune:lame_sardaukar', 1)], ['o_info'], 2, 1),
-        Q('o_smugglers', ['check'], ['/dune_serment {p} smugglers', ('dune:lame_contrebande', 1)], ['o_info'], 2, 3),
-        Q('o_bene_gesserit', ['check'], ['/dune_serment {p} bene_gesserit', ('dune:lame_kindjal', 1)], ['o_info'], 2, 5),
+        Q('o_info', ['check'], [], ['c00/wood'], 0, 0, icon='dunemm:crysknife', size=1.5),
+        Q('o_fremen', ['check'], ['/dune_serment {p} fremen', ('dune:literjon', 1)], ['o_info'], 2, -5, icon='dune:etendard_fremen', size=1.5),
+        Q('o_atreides', ['check'], ['/dune_serment {p} atreides', ('dunemm:plasteel_sword', 1)], ['o_info'], 2, -3, icon='dune:etendard_atreides', size=1.5),
+        Q('o_harkonnen', ['check'], ['/dune_serment {p} harkonnen', ('dunemm:maula_pistol', 1)], ['o_info'], 2, -1, icon='dune:etendard_harkonnen', size=1.5),
+        Q('o_corrino', ['check'], ['/dune_serment {p} corrino', ('dune:lame_sardaukar', 1)], ['o_info'], 2, 1, icon='dune:etendard_corrino', size=1.5),
+        Q('o_smugglers', ['check'], ['/dune_serment {p} smugglers', ('dune:lame_contrebande', 1)], ['o_info'], 2, 3, icon='dune:etendard_contrebande', size=1.5),
+        Q('o_bene_gesserit', ['check'], ['/dune_serment {p} bene_gesserit', ('dune:lame_kindjal', 1)], ['o_info'], 2, 5, icon='dune:etendard_bene_gesserit', size=1.5),
     ]),
     ('c01', 'dune:literjon', [
         Q('literjon', [('dune:literjon', 1)], [('minecraft:glass_bottle', 4)], ['c00/wood'], 0, 0),
@@ -130,7 +131,7 @@ CH = [
         Q('krys', [('dunemm:wormteeth', 2)], [('dunemm:crysknife', 1), rep(5, 'fremen')], ['rings'], 4, 0),
         Q('raid', [('kill:' + MC + 'campbarbarian', 12), ('kill:' + MC + 'camparcherbarbarian', 5)],
           [('dune:maker_hook', 2), rep(10, 'fremen')], ['krys'], 6, -1),
-        Q('ride', ['check'], [('dunemm:spice_block', 4), rep(10, 'fremen')], ['krys'], 6, 1),
+        Q('ride', ['check'], [('dunemm:spice_block', 4), rep(10, 'fremen')], ['krys'], 6, 1, icon='sandworm_mod:thumper'),
         Q('sardaukar', [('kill:' + MC + 'campshieldmaiden', 8), ('kill:' + MC + 'campnorsemenchief', 1)],
           [('dune:solari', 32), rep(5, 'fremen')], ['raid'], 8, -2),
         Q('kynes', [('dune:windtrap', 4), ('dunemm:mesquite_sapling', 32), ('dunemm:farmsand', 64)],
@@ -148,7 +149,7 @@ CH = [
           [('dunemm:plasteel_chestplate', 1)], ['hawat', 'duncan'], 6, 0),
         Q('litany', [('minecraft:lectern', 1), ('minecraft:bookshelf', 4)], [('dunemm:spice_block', 4)], ['yueh'], 8, -1),
         Q('orni', [('aeronautics:smart_propeller', 4)], [('dunemm:spice_fuel', 16), rep(10, 'fremen')], ['yueh'], 8, 1),
-        Q('allies', ['check'], [('dune:solari', 16), rep(5, 'fremen')], ['orni'], 10, -1),
+        Q('allies', ['check'], [('dune:solari', 16), rep(5, 'fremen')], ['orni'], 10, -1, icon='dune:etendard_fremen'),
         Q('stronghold', [('kill:' + MC + 'campchiefbarbarian', 1)], [('dune:solari', 48), rep(10, 'atreides')], ['orni'], 10, 1),
         contract('atreides', 'dunemm:spice', 64, 16, ['stronghold'], 12, 1),
     ]),
@@ -186,7 +187,7 @@ CH = [
         contract('smugglers', 'dunemm:spice', 64, 20, ['hoard'], 12, 0),
     ]),
     ('cf_bene_gesserit', 'minecraft:lectern', [
-        Q('chapter', ['check'], [('dune:literjon', 1)], ['c00s/o_bene_gesserit'], 0, 0),
+        Q('chapter', ['check'], [('dune:literjon', 1)], ['c00s/o_bene_gesserit'], 0, 0, icon='dune:etendard_bene_gesserit'),
         Q('litany', [('minecraft:lectern', 1), ('minecraft:bookshelf', 4)], [('dunemm:spiced_ration', 16)], ['chapter'], 2, 0),
         Q('weirding', [('dune:lame_kindjal', 1)], [('dunemm:dart', 16), rep(5, 'bene_gesserit')], ['litany'], 4, -1),
         Q('protectiva', [('minecraft:lantern', 8)], [rep(5, 'fremen'), ('dunemm:spice', 16)], ['litany'], 4, 1),
@@ -202,14 +203,14 @@ CH = [
         Q('d_eye', [('minecraft:calcite', 32)], [('dune:literjon', 2), ('minecraft:torch', 32)], ['c03/armor'], 0, 0),
         Q('d_brush', [('minecraft:packed_ice', 16)], [('dunemm:spiced_ration', 8)], ['d_eye'], 2, 0),
         Q('d_neck', [('dunemm:spice_lamp', 8)], [('dune:holtzman_shield', 1)], ['d_brush'], 4, 0),
-        Q('d_boss', ['check'], [('dunemm:spice_block', 16), ('dune:solari', 64)], ['d_neck'], 6, 0),
+        Q('d_boss', ['check'], [('dunemm:spice_block', 16), ('dune:solari', 64)], ['d_neck'], 6, 0, icon='dunemm:crysknife'),
         Q('d_relic', [('dune:water_ring', 8)], [('dunemm:spice', 64), ('dune:solari', 32)], ['d_boss'], 8, 0),
     ]),
     ('c08', 'minecraft:spyglass', [
         Q('scout', [('minecraft:spyglass', 1)], [('dunemm:spiced_ration', 8)],
           ['c00s/o_' + f for f in FACTIONS], 0, 0, any_dep=1),
-        Q('clear', ['check'], [('dune:solari', 48), ('dunemm:plasteel_ingot', 8)], ['scout'], 2, 0),
-        Q('envoys', ['check'], [('dune:literjon', 2), ('dune:solari', 16)], ['clear'], 4, 0),
+        Q('clear', ['check'], [('dune:solari', 48), ('dunemm:plasteel_ingot', 8)], ['scout'], 2, 0, icon='dune:lame_harkonnen'),
+        Q('envoys', ['check'], [('dune:literjon', 2), ('dune:solari', 16)], ['clear'], 4, 0, icon='dune:solari'),
     ]),
     ('c09', 'minecraft:compass', [
         Q('depart', [('dune:literjon', 8), ('minecraft:compass', 1)], [('dunemm:spiced_ration', 16)], ['c06/s_guild'], 0, 0),
@@ -226,7 +227,7 @@ CH = [
     ('c10', 'dunemm:spice_block', [
         Q('gather', ['check'], [('dune:solari', 64)],
           ['cf_fremen/muaddib', 'cf_atreides/orni', 'cf_harkonnen/giedi', 'cf_corrino/throne',
-           'cf_smugglers/hoard', 'cf_bene_gesserit/agony'], 0, 0, any_dep=1),
+           'cf_smugglers/hoard', 'cf_bene_gesserit/agony'], 0, 0, any_dep=1, icon='dunemm:spice_block'),
         Q('chronicle', [('dunemm:spice_block', 64)], [('dune:solari', 128), ('dunemm:paul_dream_music_disc', 1)],
           ['gather', 'c09/home'], 2, 0, consume=1),
     ]),
@@ -287,8 +288,12 @@ def quest_snbt(ck, d):
     lines.append('dependencies: [%s]' % ', '.join(q(x) for x in deps))
     if fl.get('any_dep'):
         lines.append('dependency_requirement: "one_completed"')
+    if fl.get('icon'):
+        lines.append('icon: %s' % stack(fl['icon']))
     lines.append('id: "%s"' % quest_id(ck, qk))
     lines.append('rewards: ' + array([reward(sub_id(ck, qk, 'rewards', i), r) for i, r in enumerate(d['rewards'])]))
+    if fl.get('size'):
+        lines.append('size: %.1fd' % fl['size'])
     lines.append('tasks: ' + array([task(sub_id(ck, qk, 'tasks', i), t, fl.get('consume')) for i, t in enumerate(d['tasks'])]))
     lines.append('x: %.1fd' % d['x'])
     lines.append('y: %.1fd' % d['y'])

@@ -11,6 +11,7 @@
 	quests: [
 		{
 			dependencies: ["11BB28ACE300213D"]
+			icon: { count: 1, id: "dune:etendard_bene_gesserit" }
 			id: "648D47A06BC0E10A"
 			rewards: [
 				{ id: "0FBDC2501277E0C6", item: { count: 1, id: "dune:literjon" }, type: "item" }

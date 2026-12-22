@@ -14,7 +14,7 @@ hash = "cb75902a5d8477bb91eb1abc99546ca058d7271acb1ecde87507c59d63c96d68"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c00s.snbt"
-hash = "adabf026970dabdbc09c67acf3986c81b0aeaff9906b10a609ecf88f0ebdf565"
+hash = "b5cf3a418c326efe0792c703823f51c0bea81e8c6669048de034c82c746ea808"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c01.snbt"
@@ -46,11 +46,11 @@ hash = "811f48ebbdcf95eac8eae2fd9e1a944cd85941dad0b6e142ffe9556cd541513f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c07.snbt"
-hash = "05e2d89830be99a7f3712e99ab0f49553ce172eb9e0662547bdc443fdb0ca9da"
+hash = "0f54ab59b8d01a828b072a3d27ab924b9352fd142858f3e04372f71efbd54c5a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c08.snbt"
-hash = "9e74bf00dae52cb51bb34c19b11688aace51c63a179b6e1b8357e778a6f0302f"
+hash = "13dae04e7b420ccafc30f153eda9dc4a13c769ae28e16dd180af08d32c1490b8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c09.snbt"
@@ -58,7 +58,7 @@ hash = "ca1a5bff31f9258f46e83dd805902a8967bec5c3a389de7472b7f0420f735687"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c10.snbt"
-hash = "830862f0407fdc67ecb551a44df9199db974af2936b25aba387ba8eeebaa77d7"
+hash = "9ce7474155db7ad44acd40790244a61d0c5ca4e3806db8c71c6047012eda79fe"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c11.snbt"
@@ -66,11 +66,11 @@ hash = "1f845a09442a8ca8d23c883a20b1d6493c387fb5473607bef9e5d5ced1831b71"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_atreides.snbt"
-hash = "030e26d865fcbaff052618fa98f8fcf32eacd5c48d2c9e2493373c8d07cef2df"
+hash = "4582c63a8b60e4e52db59264ebb56fc54bb3d64b0d1425cd5f931b13a08f7a90"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_bene_gesserit.snbt"
-hash = "a272b1f211142ac741620c99230a4ba19be7c743535f349170befc6bcdd40184"
+hash = "4330999bc9c0d294b97b06ef313a49bda4174c962996132e5dbbd0f090c9f593"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_corrino.snbt"
@@ -78,7 +78,7 @@ hash = "22deb897c37c468f8716b678ce5b7e115ae387eb06c0cde5b0a1d2e5c5a9b037"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_fremen.snbt"
-hash = "f564c535eb6e93a6aeb134eb77be437cc5794d8e2da413dcbd6b01134b93979a"
+hash = "a5b1ec66c0a9d53bc7f00bc6152b7039afb9f16a962d841332eccda3dd903ea3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_harkonnen.snbt"
