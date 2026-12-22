@@ -101,5 +101,5 @@ Legend: [x] done and verified in game, [~] done but to be verified or incomplete
 - [ ] To do: change the real server's RCON password, redo the textures derived from MineColonies/Minecraft as originals, public URL for pack.toml, test on a clean machine, Blockbench skills (licence to check).
 
 ### Sandworm (note of 2026-12-21)
-- [ ] Replace the pack's sandworm 3D with the one from "Desert Behemoths: Sandworms!" (jellycarbonara, LGPL-3.0, modpacks allowed, GeckoLib + Lodestone + AAAParticles) if it is better: the pack's jar is `sandworm_mod` 1.2.0 (pack `sandworms-unofficial`), the CurseForge page only advertises 1.20.1. Compare in game (side-by-side screenshots with the DuneCraft worm) before deciding.
+- [x] Replace the pack's sandworm 3D with the one from "Desert Behemoths: Sandworms!" (jellycarbonara, LGPL-3.0, modpacks allowed, GeckoLib + Lodestone + AAAParticles) if it is better: the pack's jar is `sandworm_mod` 1.2.0 (pack `sandworms-unofficial`), the CurseForge page only advertises 1.20.1. Compare in game (side-by-side screenshots with the DuneCraft worm) before deciding.
 - [x] Test the trigger: walking or running on desert sand calls a random worm via rhythm noise tracking (sandRhythm: straight walking +1, sprinting +2, jumping +2, crouching -1) at threshold 20, soft/drum sand reactions, and Holtzman shield vibration.
