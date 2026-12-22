@@ -26,7 +26,7 @@
 			id: "3E2678E1AD8799E1"
 			rewards: [
 				{ count: 24, id: "3DEA03BCE10004F4", item: { count: 1, id: "dune:solari" }, type: "item" }
-				{ command: "/dune_rep {p} 5 smugglers", id: "4A06749854EAC139", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "4A06749854EAC139", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 64L, id: "0FA4C724CDEA50AC", item: { count: 1, id: "dunemm:spice" }, type: "item" }
@@ -64,7 +64,7 @@
 			id: "157E8D33770C66A9"
 			rewards: [
 				{ count: 32, id: "0B3839FFF5184585", item: { count: 1, id: "dune:solari" }, type: "item" }
-				{ command: "/dune_rep {p} 5 smugglers", id: "189CF1B2710D8ED1", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "189CF1B2710D8ED1", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ entity: "minecolonies:campbarbarian", id: "59698655E735D935", type: "kill", value: 10L }
@@ -76,7 +76,7 @@
 			dependencies: ["157E8D33770C66A9"]
 			id: "6D511415EE25B728"
 			rewards: [
-				{ command: "/dune_rep {p} 15 fremen", id: "45D78D67FBDCDD08", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 15 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "45D78D67FBDCDD08", permission_level: 2, silent: true, type: "command" }
 				{ id: "11B89D9571F02A34", item: { count: 1, id: "dunemm:wormteeth" }, type: "item" }
 			]
 			tasks: [
@@ -103,7 +103,7 @@
 			id: "522E67C6FC49A3AF"
 			rewards: [
 				{ count: 4, id: "7AF0D359680808AA", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
-				{ command: "/dune_rep {p} 10 smugglers", id: "25E9F3BB0E987825", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 10 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "25E9F3BB0E987825", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ count: 64L, id: "7B00628D8550C998", item: { count: 1, id: "dune:solari" }, type: "item" }
@@ -117,7 +117,7 @@
 			id: "6BE17DC831B78417"
 			rewards: [
 				{ count: 20, id: "3C49A569BB7AE6C9", item: { count: 1, id: "dune:solari" }, type: "item" }
-				{ command: "/dune_rep {p} 3 smugglers", id: "17EA24E4FAB324CE", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 3 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "17EA24E4FAB324CE", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 64L, id: "41AEE412510B6752", item: { count: 1, id: "dunemm:spice" }, type: "item" }

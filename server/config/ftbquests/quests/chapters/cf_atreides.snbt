@@ -51,7 +51,7 @@
 			dependencies: ["524461CDE1B45518"]
 			id: "3777A45EDA08D365"
 			rewards: [
-				{ command: "/dune_rep {p} 15 fremen", id: "1B9C5B4A080C73ED", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 15 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "1B9C5B4A080C73ED", permission_level: 2, silent: true, type: "command" }
 				{ id: "58AE4AAD98CD08C9", item: { count: 1, id: "sandworm_mod:thumper" }, type: "item" }
 			]
 			tasks: [
@@ -91,7 +91,7 @@
 			id: "796F2F3377672667"
 			rewards: [
 				{ count: 16, id: "1EBB292FB36D7FB2", item: { count: 1, id: "dunemm:spice_fuel" }, type: "item" }
-				{ command: "/dune_rep {p} 10 fremen", id: "15256AEEEE5ACDA2", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 10 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "15256AEEEE5ACDA2", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ count: 4L, id: "12E06FBD8328DD3D", item: { count: 1, id: "aeronautics:smart_propeller" }, type: "item" }
@@ -105,7 +105,7 @@
 			id: "195FB436B09F267B"
 			rewards: [
 				{ count: 16, id: "6AFBD9282CAF79A2", item: { count: 1, id: "dune:solari" }, type: "item" }
-				{ command: "/dune_rep {p} 5 fremen", id: "302C7CDF1FDE6928", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 5 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "302C7CDF1FDE6928", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ id: "02ADF45EF6AAF407", type: "checkmark" }
@@ -118,7 +118,7 @@
 			id: "5150DF55B07BFDEB"
 			rewards: [
 				{ count: 48, id: "6BB122195471A261", item: { count: 1, id: "dune:solari" }, type: "item" }
-				{ command: "/dune_rep {p} 10 atreides", id: "74B9C87BDCA6A4FC", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 10 atreides", icon: { count: 1, id: "dune:fanion_atreides" }, id: "74B9C87BDCA6A4FC", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ entity: "minecolonies:campchiefbarbarian", id: "2DA6F6CCD16B24B0", type: "kill", value: 1L }
@@ -132,7 +132,7 @@
 			id: "51565A6BAA8BEAD1"
 			rewards: [
 				{ count: 16, id: "21586F3555F96A21", item: { count: 1, id: "dune:solari" }, type: "item" }
-				{ command: "/dune_rep {p} 3 atreides", id: "756D9A5CEFC07995", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 3 atreides", icon: { count: 1, id: "dune:fanion_atreides" }, id: "756D9A5CEFC07995", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 64L, id: "2B697AECEA79DE2F", item: { count: 1, id: "dunemm:spice" }, type: "item" }

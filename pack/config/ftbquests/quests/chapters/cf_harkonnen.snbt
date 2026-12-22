@@ -74,7 +74,7 @@
 			id: "348B242C56F9003D"
 			rewards: [
 				{ count: 32, id: "0B707D4689D375C9", item: { count: 1, id: "dune:solari" }, type: "item" }
-				{ command: "/dune_rep {p} 5 harkonnen", id: "0720703CD4DB81B6", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 5 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "0720703CD4DB81B6", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ entity: "minecolonies:campamazonspearman", id: "4BDA2215D86361B3", type: "kill", value: 8L }
@@ -100,7 +100,7 @@
 			id: "5A6784D946DCEEBC"
 			rewards: [
 				{ count: 4, id: "62F758EA9001CB21", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
-				{ command: "/scoreboard players set @a dune_tax 0", id: "751816C31D75CF27", permission_level: 2, silent: true, type: "command" }
+				{ command: "/scoreboard players set @a dune_tax 0", icon: { count: 1, id: "dune:solari" }, id: "751816C31D75CF27", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 64L, id: "6D5278E68F47911F", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
@@ -114,7 +114,7 @@
 			id: "68FBCADA972C3C58"
 			rewards: [
 				{ count: 16, id: "43243CABD7AB500C", item: { count: 1, id: "dune:solari" }, type: "item" }
-				{ command: "/dune_rep {p} 3 harkonnen", id: "1233FCD648E4BF74", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 3 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "1233FCD648E4BF74", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 64L, id: "289BA6F618EEEAC6", item: { count: 1, id: "dunemm:spice" }, type: "item" }

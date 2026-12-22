@@ -268,9 +268,46 @@ def task(tid, spec, consume):
         'consume_items: true, ' if consume else '', 'count: %dL, ' % n if n > 1 else '', tid, stack(what))
 
 
+# A command reward would show a command block; give it the banner of its House instead.
+FLAG = {'smugglers': 'contrebande'}
+
+
+def reward_icon(command):
+    words = command.split()
+    if words[0] == '/dune_serment':
+        return 'dune:etendard_' + FLAG.get(words[2], words[2])
+    if words[0] == '/dune_rep':
+        return 'dune:fanion_' + FLAG.get(words[3], words[3])
+    return 'dune:solari'
+
+
+TRIBUTE_PAID = {
+    'en_us': 'Tribute paid', 'fr_fr': 'Tribut payé', 'de_de': 'Tribut bezahlt',
+    'es_es': 'Tributo pagado', 'it_it': 'Tributo pagato', 'pl_pl': 'Trybut zapłacony',
+    'pt_br': 'Tributo pago', 'ru_ru': 'Дань уплачена', 'ja_jp': '貢納済み',
+    'ko_kr': '공물 납부 완료', 'zh_cn': '贡赋已缴',
+}
+
+
+def reward_title(command, locale):
+    """Reward names reuse the House names already translated in the dune language files."""
+    names = {}
+    for path in glob.glob(os.path.join(ROOT, 'server/kubejs/assets/dune*/lang', locale + '.json')):
+        with io.open(path, encoding='utf-8') as f:
+            names.update(json.load(f))
+    words = command.split()
+    if words[0] == '/dune_serment':
+        oath = names['dune.rep.header_oath'].strip('\u2500 ').split(' \u2014 ', 1)[1]
+        return oath[0].upper() + oath[1:] % names['dune.house.' + words[2]]
+    if words[0] == '/dune_rep':
+        return '%s +%s (%s)' % (names['dune.house.' + words[3]], words[2], names['dune.rep.header'].strip('\u2500 '))
+    return TRIBUTE_PAID[locale]
+
+
 def reward(rid, spec):
     if isinstance(spec, str):
-        return '{ command: %s, id: "%s", permission_level: 2, silent: true, type: "command" }' % (q(spec), rid)
+        return '{ command: %s, icon: %s, id: "%s", permission_level: 2, silent: true, type: "command" }' % (
+            q(spec), stack(reward_icon(spec)), rid)
     item, n = spec
     return '{ %sid: "%s", item: %s, type: "item" }' % ('count: %d, ' % n if n > 1 else '', rid, stack(item))
 
@@ -307,7 +344,7 @@ def chapter_snbt(order, ck, icon, quests):
     return head + ''.join(quest_snbt(ck, d) for d in quests) + '\t]\n}\n'
 
 
-def lang_snbt(text):
+def lang_snbt(text, locale):
     lines = []
     for ck, _, quests in CH:
         lines.append('\tchapter.%s.title: %s' % (chapter_id(ck), q(text[ck])))
@@ -316,6 +353,9 @@ def lang_snbt(text):
             qid = quest_id(ck, d['key'])
             lines.append('\tquest.%s.quest_desc: [%s]' % (qid, q(desc)))
             lines.append('\tquest.%s.title: %s' % (qid, q(title)))
+            for i, spec in enumerate(d['rewards']):
+                if isinstance(spec, str):
+                    lines.append('\treward.%s.title: %s' % (sub_id(ck, d['key'], 'rewards', i), q(reward_title(spec, locale))))
     return '{\n' + '\n'.join(sorted(lines)) + '\n}\n'
 
 
@@ -341,7 +381,7 @@ def main():
         for i, (ck, icon, quests) in enumerate(CH):
             write(os.path.join(out, 'chapters', ck + '.snbt'), chapter_snbt(i, ck, icon, quests))
         for locale, text in texts.items():
-            write(os.path.join(out, 'lang', locale + '.snbt'), lang_snbt(text))
+            write(os.path.join(out, 'lang', locale + '.snbt'), lang_snbt(text, locale))
     print('chapters %d, quests %d, locales %d' % (len(CH), sum(len(c[2]) for c in CH), len(texts)))
 
 

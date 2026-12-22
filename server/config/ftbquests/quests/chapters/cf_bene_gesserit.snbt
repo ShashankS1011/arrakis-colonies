@@ -40,7 +40,7 @@
 			id: "4BE9131DD01C3873"
 			rewards: [
 				{ count: 16, id: "75C7A2AADDF374ED", item: { count: 1, id: "dunemm:dart" }, type: "item" }
-				{ command: "/dune_rep {p} 5 bene_gesserit", id: "46C0A97979DDBB25", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 5 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "46C0A97979DDBB25", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ id: "2037BCE4D3C2A789", item: { count: 1, id: "dune:lame_kindjal" }, type: "item" }
@@ -52,7 +52,7 @@
 			dependencies: ["3AC9CBD833F8F361"]
 			id: "4D86A801E9B36E3B"
 			rewards: [
-				{ command: "/dune_rep {p} 5 fremen", id: "63AFF701524A58F1", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 5 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "63AFF701524A58F1", permission_level: 2, silent: true, type: "command" }
 				{ count: 16, id: "319894C35F8C2719", item: { count: 1, id: "dunemm:spice" }, type: "item" }
 			]
 			tasks: [
@@ -65,7 +65,7 @@
 			dependencies: ["4BE9131DD01C3873", "4D86A801E9B36E3B"]
 			id: "43AB77D6BD67D68D"
 			rewards: [
-				{ command: "/dune_rep {p} 10 bene_gesserit", id: "2935EF5DF4C4715F", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 10 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "2935EF5DF4C4715F", permission_level: 2, silent: true, type: "command" }
 				{ count: 24, id: "4035FA208B2FC40D", item: { count: 1, id: "dune:solari" }, type: "item" }
 			]
 			tasks: [
@@ -78,7 +78,7 @@
 			dependencies: ["43AB77D6BD67D68D"]
 			id: "27136BDC7CD1F219"
 			rewards: [
-				{ command: "/dune_rep {p} 15 bene_gesserit", id: "3374E83E741BFFBE", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 15 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "3374E83E741BFFBE", permission_level: 2, silent: true, type: "command" }
 				{ count: 32, id: "60DE964D516B5E45", item: { count: 1, id: "dune:solari" }, type: "item" }
 			]
 			tasks: [
@@ -91,7 +91,7 @@
 			dependencies: ["43AB77D6BD67D68D"]
 			id: "7CF9AE62F8854F7A"
 			rewards: [
-				{ command: "/dune_rep {p} 15 fremen", id: "399BCC8F2FC372B9", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 15 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "399BCC8F2FC372B9", permission_level: 2, silent: true, type: "command" }
 				{ id: "7FFE74ECA7E1EDE6", item: { count: 1, id: "dunemm:wormteeth" }, type: "item" }
 			]
 			tasks: [
@@ -106,7 +106,7 @@
 			id: "0B0C32145C64C61F"
 			rewards: [
 				{ count: 2, id: "0298EBE01E9DF4CD", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
-				{ command: "/dune_rep {p} 10 bene_gesserit", id: "2B9B8BF6CB61C810", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 10 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "2B9B8BF6CB61C810", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 8L, id: "3D2E1E369E6FAF3F", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
@@ -120,7 +120,7 @@
 			id: "1584014434D1AD92"
 			rewards: [
 				{ count: 8, id: "4BC516180827E8E7", item: { count: 1, id: "dune:solari" }, type: "item" }
-				{ command: "/dune_rep {p} 3 bene_gesserit", id: "1A7930670918C5EB", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 3 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "1A7930670918C5EB", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 32L, id: "407D9C3E5D37EB94", item: { count: 1, id: "dunemm:spice" }, type: "item" }

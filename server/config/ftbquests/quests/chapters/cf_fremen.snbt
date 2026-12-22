@@ -38,7 +38,7 @@
 			id: "7A9E5264B3593AC9"
 			rewards: [
 				{ id: "3F3952F2B448D305", item: { count: 1, id: "dunemm:crysknife" }, type: "item" }
-				{ command: "/dune_rep {p} 5 fremen", id: "69FED4FD9F6016B2", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 5 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "69FED4FD9F6016B2", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ count: 2L, id: "577B4F5B0C7DD159", item: { count: 1, id: "dunemm:wormteeth" }, type: "item" }
@@ -51,7 +51,7 @@
 			id: "5A4591F8A987D04A"
 			rewards: [
 				{ count: 2, id: "3C6DD93F8F7CFC9F", item: { count: 1, id: "dune:maker_hook" }, type: "item" }
-				{ command: "/dune_rep {p} 10 fremen", id: "5C5216F2F43772D9", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 10 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "5C5216F2F43772D9", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ entity: "minecolonies:campbarbarian", id: "7BF6AA334B2892E3", type: "kill", value: 12L }
@@ -66,7 +66,7 @@
 			id: "61923CE29F455CF7"
 			rewards: [
 				{ count: 4, id: "16237FCDE4B471BB", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
-				{ command: "/dune_rep {p} 10 fremen", id: "362078AEE2B7101A", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 10 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "362078AEE2B7101A", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ id: "3AC52B1D6173F90E", type: "checkmark" }
@@ -79,7 +79,7 @@
 			id: "54F1CDF697D42CEB"
 			rewards: [
 				{ count: 32, id: "1AAE9D5CBA0FF16C", item: { count: 1, id: "dune:solari" }, type: "item" }
-				{ command: "/dune_rep {p} 5 fremen", id: "509AB752840B26EA", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 5 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "509AB752840B26EA", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ entity: "minecolonies:campshieldmaiden", id: "19C04BA2C3978590", type: "kill", value: 8L }
@@ -107,7 +107,7 @@
 			id: "12BB06B69539E688"
 			rewards: [
 				{ id: "358572417E3CF38E", item: { count: 1, id: "dunemm:paul_dream_music_disc" }, type: "item" }
-				{ command: "/dune_rep {p} 20 fremen", id: "6F3DBDAF91BC302F", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 20 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "6F3DBDAF91BC302F", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 16L, id: "67134876516D1417", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
@@ -121,7 +121,7 @@
 			id: "6A05E5321C3EEB75"
 			rewards: [
 				{ count: 24, id: "55424B42CF9F1073", item: { count: 1, id: "dune:solari" }, type: "item" }
-				{ command: "/dune_rep {p} 3 fremen", id: "74237101165E7CEF", permission_level: 2, silent: true, type: "command" }
+				{ command: "/dune_rep {p} 3 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "74237101165E7CEF", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 8L, id: "5C694FFC0C504BE3", item: { count: 1, id: "dune:literjon" }, type: "item" }
