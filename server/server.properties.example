@@ -8,6 +8,8 @@ allow-flight=true
 # The Nether is not part of this setting.
 allow-nether=false
 difficulty=normal
+# Co-op pack: players and House members cannot hurt each other.
+pvp=false
 spawn-protection=0
 view-distance=10
 simulation-distance=8

@@ -27,12 +27,12 @@ Lore file shorthand: L01 Houses, L02 ranks, L03 armour, L04 weapons, L05 stillsu
 
 | House / group | NPCs and classes | Armour | Weapons | Shields | Banners | Structures, camps | Quests | World | Vehicles, ships | Voices, names |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Harkonnen | 3 | 3 | 3 | 1 | 3 | 2 | 2 | 2 | 2 | 2 |
-| Atreides | 2 | 2 | 2 | 1 | 2 | 2 | 2 | 2 | 2 | 2 |
-| Fremen | 2 | 2 | 2 | 1 | 2 | 2 | 2 | 2 | 1 | 1 |
-| Corrino | 2 | 2 | 2 | 1 | 2 | 2 | 2 | 2 | 1 | 1 |
-| Smugglers | 2 | 2 | 2 | 0 | 2 | 2 | 2 | 1 | 2 | 1 |
-| Bene Gesserit | 2 | 2 | 2 | 0 | 2 | 2 | 2 | 1 | 1 | 2 |
+| Harkonnen | 3 | 3 | 3 | 2 | 3 | 2 | 2 | 2 | 2 | 2 |
+| Atreides | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| Fremen | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 1 |
+| Corrino | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 1 |
+| Smugglers | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 2 | 1 |
+| Bene Gesserit | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 2 |
 | Guild | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | Mentats | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | CHOAM | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -44,6 +44,7 @@ Reading notes:
 - "World" level 2 means the dimension generates its own biomes, has a spaceport and can be reached and left with the Guild. Smugglers and the Bene Gesserit have no home world, hence level 1.
 - "Vehicles, ships" counts the drivable craft (`docs/SHIPS.md`) and the House ships placed in the worlds.
 - Levels were raised on 2026-12-22 after checks in a running game with one player: colonist outfits, armour on stands, camps, oaths, travel, vehicles, night spawns. Not checked: wearing and crafting every armour piece, repeating a contract, guards of the Smugglers and Bene Gesserit receiving their weapons, camps outside Arrakis, several players at once.
+- "Shields" level 2 means the shared Holtzman shield works for any player (arrows stopped, slow blades and hunter-seekers pass, a lasgun beam explodes at both ends). There is no per-House look, and NPCs do not use it.
 - The matrix above is current. In the per-House sections below, the "State" tables were updated the same day; the "Missing" tables come from the first audit and may list items that now exist.
 
 ---
@@ -58,8 +59,8 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 |---|---|---|
 | NPCs and classes | 3 | 12 `hk_*` reliefs, 25 inhabitants in village "Giedi", guards mapped to barbarian / chiefbarbarian (`guardsoldat`, `guardcapitaine`) in `_regles.json` |
 | Armour | 3 | 3D Harkonnen armour done (ROADMAP Phase 6 done list) |
-| Weapons | 3 | `arme_lame_harkonnen` (black ribbed sword); lasgun/maula reliefs shared |
-| Shields | 1 | `holtzman_shield` item, `dune_survival.js`; no per-House look |
+| Weapons | 3 | `arme_lame_harkonnen` (black ribbed sword), dart rifle and pistol, hunter-seeker; lasgun/maula reliefs shared |
+| Shields | 2 | Holtzman shield and lasgun explosion checked in game (`dune_survival.js`); no per-House look |
 | Banners | 3 | Full set: banner, emblem, pennant, pole, cloth; `/dune_drapeau` commands |
 | Structures, camps | 2 | Village "Giedi" 23/23 buildings; `dune_camps.js` spawns Harkonnen camps (our own soldiers and weapons). No outposts, no Carthag |
 | Quests | 2 | Chapter `cf_harkonnen`; faction reputation `rep_harkonnen` in `dune_factions.js` |
@@ -74,10 +75,9 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 | 1 | Rank ladder: only trooper-to-officer is deduced; no Captain of the Guard, Master of Assassins, Warmaster, Mentat/Twisted Mentat roles | L02 "Attested" ranks | High | WRI, DEV |
 | 2 | Giedi Prime dimension content (industrial, dark, smoke) | L07 Giedi Prime; L10 architecture | High | MAP |
 | 3 | Carthag city and Arrakis outposts | L07 Carthag; ROADMAP Phase 3 and 4 | High | MAP |
-| 4 | Slip-tip and kindjal-style knives as usable items | L04 weapons table | Medium | 3D, DEV |
+| 4 | Slip-tip knife as a usable item (the kindjal exists) | L04 weapons table | Medium | 3D, DEV |
 | 5 | Heads: at least 20 deterministic variants per family | ROADMAP Phase 6; user request | High | 2D |
-| 6 | Hunter-seeker and lasgun as gameplay items | L04; ROADMAP Phase 5 | Medium | DEV, 3D |
-| 7 | Harkonnen vehicles (ornithopter variant, harvester) | L10 vehicles | Medium | 3D |
+| 7 | Harkonnen harvester as a drivable craft | L10 vehicles | Medium | 3D |
 | 8 | Voice lines | not in lore notes | Low | WRI |
 | 9 | Harkonnen colours settled (see contradictions) | L12 | High | WRI |
 
@@ -94,7 +94,7 @@ Reference: L01 (Caladan, hawk, green/black, bull's head), L02, L03 plates 08-10 
 | NPCs and classes | 2 | 12 `at_*` reliefs, seen in game |
 | Armour | 2 | `dune:atreides_*` armour set with recipes, seen on stands |
 | Weapons | 2 | `arme_lame_atreides` relief; rapier not separate (unverified) |
-| Shields | 1 | Shared item only |
+| Shields | 2 | Shared shield, checked in game; no per-House look |
 | Banners | 2 | Five textures (banner, emblem, pennant, pole, cloth) |
 | Structures, camps | 2 | Camp in `dune_camps.js`; no Arrakeen |
 | Quests | 2 | Chapter `cf_atreides`, reputation `rep_atreides` |
@@ -107,11 +107,9 @@ Reference: L01 (Caladan, hawk, green/black, bull's head), L02, L03 plates 08-10 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
 | 1 | Arrakeen residency and Atreides buildings | L07 Arrakeen; L10 architecture | High | MAP |
-| 2 | Caladan dimension (ocean, green) as start world | VISION start worlds; L07 Caladan | High | MAP |
-| 3 | In-game check and fix of Atreides NPC and armour rendering | ROADMAP Phase 6 | High | 3D |
+| 2 | Caladan as a start world (#37; the dimension exists) | VISION start worlds; L07 Caladan | High | MAP |
 | 4 | Guard mapping (swordmaster, house guard, officer) | L02 deduced scale | Medium | DEV, 3D |
 | 5 | Swordmaster and rapier | L02, L04 | Medium | 3D |
-| 6 | Atreides ornithopter and vehicles | L10 | Medium | 3D |
 | 7 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
 | 8 | Standard bearers for the other Houses | ROADMAP Phase 6 | Medium | DEV |
 | 9 | Hawk / bull's head emblem consistency | L12 | Low | 2D |
@@ -129,7 +127,7 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 | NPCs and classes | 2 | 12 `fr_*` reliefs, seen in game |
 | Armour | 2 | `dune:fremen_*` armour set with recipes, seen on stands |
 | Weapons | 2 | `arme_lame_crys`, `arme_fusil_maula` reliefs, thumper item |
-| Shields | 1 | Lore: Fremen avoid shields near worms; no distinct handling (L04) |
+| Shields | 2 | Shared shield, checked in game. Lore: Fremen avoid shields near worms; no distinct handling (L04) |
 | Banners | 2 | Five textures |
 | Structures, camps | 2 | `dune:fremen_village` (vanilla desert village override), biomes erg / shield_wall / salt_flats; no real sietch |
 | Quests | 2 | Chapter `cf_fremen`; Fremen reputation (ranks 0/10/25/50), caravan, maker hook |
@@ -164,7 +162,7 @@ Reference: L01 (golden lion, Sardaukar from Salusa Secundus), L02 (soldier, Leve
 | NPCs and classes | 2 | 12 `co_*` reliefs plus `shieldmaiden`; `guardsardaukar` mapped |
 | Armour | 2 | `dune:corrino_*` armour set with recipes, seen on stands |
 | Weapons | 2 | `arme_lame_sardaukar` relief |
-| Shields | 1 | Shared item only |
+| Shields | 2 | Shared shield, checked in game; no per-House look |
 | Banners | 2 | Five textures |
 | Structures, camps | 2 | Sardaukar camp |
 | Quests | 2 | Chapter `cf_corrino`, repeatable contract |
@@ -196,7 +194,7 @@ Reference: L01 (Esmar and Staban Tuek, Kirab), L02 (labourer, raider, henchman, 
 | NPCs and classes | 2 | 12 `ct_*` reliefs, seen on a full colony |
 | Armour | 2 | `dune:smugglers_*` armour set with recipes, seen on stands |
 | Weapons | 2 | `arme_lame_contrebande` relief |
-| Shields | 0 | None |
+| Shields | 2 | Shared shield, checked in game; no per-House look |
 | Banners | 2 | Five textures (`contrebande`) |
 | Structures, camps | 2 | Camp in `dune_camps.js` |
 | Quests | 2 | Chapter `cf_smugglers` |
@@ -228,7 +226,7 @@ Reference: L08 (acolyte, sister, Reverend Mother, Voice, Missionaria Protectiva)
 | NPCs and classes | 2 | Black robes for the 12 colonist types, seen on a full colony |
 | Armour | 2 | `dune:bene_gesserit_*` armour set with recipes, seen on stands |
 | Weapons | 2 | Gom jabbar |
-| Shields | 0 | None |
+| Shields | 2 | Shared shield, checked in game; no per-House look |
 | Banners | 2 | Banner, emblem and cloth |
 | Structures, camps | 2 | Camp in `dune_camps.js` |
 | Quests | 2 | Chapter `cf_bene_gesserit` |
@@ -305,14 +303,14 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 | Topic | State | Missing | Skill |
 |---|---|---|---|
 | Heads and variety | Reliefs are one body per type; deterministic random heads for ALL Houses, per-individual size variation: unchecked in ROADMAP Phase 6 | At least 20 heads per family (user request), seeded by citizen id; faces must differ so colonies are not repetitive | 2D, DEV |
-| Dimensions | `arrakis` plus 3 JSON stubs; 4 Ad Astra planets; whether Create Aeronautics works with Ad Astra and custom dimensions is an open question | Caladan, Giedi Prime, Kaitain content; Guild-priced travel; Wallach IX, Salusa (proposals) | MAP, DEV |
+| Dimensions | `arrakis`, `caladan`, `giedi_prime`, `kaitain` with their own biomes and ports; Guild travel paid in Solari or spice. Create ships stay inside one planet (`docs/SHIPS.md`) | More content beyond the ports; Wallach IX, Salusa (proposals) | MAP, DEV |
 | Ships | VISION: travel by ship, Guild sells portals and safe routes; `ornithopter`, `spice_harvester`, `carryall` NBT and voxel designs exist | Aeronautics craft for quests, heighliner, per-House vehicle skins, crusher (L10) | 3D, DEV |
 | Skills per player | 5 class trees (bene_gesserit, ginaz, mentat, planetologue, troupier); skills are per player in VISION | Not tied to Houses; per-House trees not designed. Whether class trees map to the Houses is not in lore notes | DEV, WRI |
 | Quests per House | 6 House chapters plus the faction choice "The Oath" | Per story version (book / 1984 / 2021 / 2024) is unchecked in ROADMAP |
-| Translation | Quest lang only `en_us.snbt`; reputation texts, NPC and message strings in several scripts are in French | A single language policy; `fr_fr` lang for quests and Patchouli | WRI |
-| Items out of universe | Pillager textures derived from MineColonies still to replace (5 textures) | Audit installed mods (TACZ guns, Create, Ad Astra, MineColonies blocks) and hide or reskin items not in the universe | DEV |
+| Translation | Quests, messages, items and guide book in 11 languages | Proofreading by native speakers | WRI |
+| Items out of universe | Audit done (`docs/MOD_AUDIT.md`), TaCZ removed, illagers redrawn, Nether and End closed | Norse raiders (#27) | DEV |
 | Sandworm | sandworm_mod 1.2.0 (GeckoLib) | Compare with "Desert Behemoths" (ROADMAP) | DEV |
-| Multiplayer | Not verified (VISION gaps) | Test with several players: reputation, skills, camps | DEV |
+| Multiplayer | Two players checked one after the other: own oath and reputation, shared Landsraad goal | Test with several players online at the same time: colony rights, team quests, camps | DEV |
 
 ---
 

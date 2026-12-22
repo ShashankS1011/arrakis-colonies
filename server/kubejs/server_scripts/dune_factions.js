@@ -151,7 +151,7 @@ function offers(f, r) {
   } else {
     list.push(o(3, 'minecraft:cooked_beef', 4, 16), o(5, 'minecraft:iron_ingot', 4, 8), o(6, 'minecraft:iron_nugget', 24, 8))
     if (r >= 10) list.push(o(12, 'dune:fusil_pistolet_harkonnen', 1, 2), o(10, 'minecraft:tnt', 2, 4))
-    if (r >= 25) list.push(o(24, 'dune:holtzman_shield', 1, 1))
+    if (r >= 25) list.push(o(24, 'dune:holtzman_shield', 1, 1), o(8, 'dune:hunter_seeker', 2, 4))
     if (r >= 50) list.push(o(40, 'dune:fusil_harkonnen', 1, 1))
   }
   return list.join(',')

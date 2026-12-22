@@ -34,6 +34,7 @@ StartupEvents.registry('item', e => {
   e.create('dune:fusil_lasgun').displayName('Lasgun').maxStackSize(1)
   e.create('dune:fusil_harkonnen').displayName('Harkonnen Dart Rifle').maxStackSize(1)
   e.create('dune:fusil_pistolet_harkonnen').displayName('Harkonnen Dart Pistol').maxStackSize(1)
+  e.create('dune:hunter_seeker').displayName('Hunter-Seeker').maxStackSize(16)
 })
 
 // Wind trap: camp block, condenses water (logic in server_scripts/dune_survival.js)

@@ -41,7 +41,7 @@ Principle: reuse existing mods and improve them with KubeJS; Create for all the 
 - [x] Weekly Landsraad board (team objectives)
 - [ ] Roles / schools (Bene Gesserit, Mentat, Swordmaster, Planetologist)
 - [x] Solari currency (loot + merchant change)
-- [ ] Lasgun (+ shield explosion), hunter-seeker
+- [x] Lasgun (+ shield explosion), hunter-seeker
 
 ## Inspired by Dune: Awakening (research 2026-12-19)
 - [ ] Heat/sun: overheating outside shade in the desert (check legendary-survival-overhaul first)

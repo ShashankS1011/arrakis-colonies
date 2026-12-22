@@ -51,7 +51,7 @@ This is version 0.1.0, a first public test. Expect rough edges.
 5. Run `start.bat` (Windows) or `sh start.sh` (Linux). The first run downloads the mods and installs NeoForge.
 6. Open TCP port 25565. For voice chat, also open UDP port 24454.
 
-Everyone must use the same pack version as the server.
+Everyone must use the same pack version as the server. The pack is made for co-op: the server pack turns player-versus-player combat off (`pvp` in `server.properties`).
 
 ## AI assistance
 

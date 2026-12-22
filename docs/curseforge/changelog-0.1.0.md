@@ -8,6 +8,7 @@
 - Travel between Arrakis, Caladan, Giedi Prime and Kaitain aboard Guild ships.
 - Sandbike, buggy and ornithopter.
 - Dart guns, lasguns and Holtzman shields. A lasgun beam that meets a shield explodes at both ends.
+- Hunter-seeker: a poisoned drone that loses anyone who stands still.
 - Desert survival (heat, water) and sandworms.
 - Create and Create Aeronautics for machines and flight.
 - Server pack with an installer that downloads and checks the mods.
