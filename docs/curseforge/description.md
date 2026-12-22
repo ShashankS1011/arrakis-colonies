@@ -114,7 +114,7 @@ Part of this project (code, scripts, configuration, translations, textures, 3D s
 - Code and scripts: GPL-3.0. Original assets: CC BY-SA 4.0.
 - Every mod in the pack belongs to its authors and keeps its own licence. The full list is on the pack's dependencies page.
 - **DuneCraft** is All Rights Reserved. Many thanks to its author. The pack lists it as a dependency, so the CurseForge App downloads it from [its own page](https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod); we do not redistribute it.
-- **Sandworm Mod**, unofficial NeoForge 1.21.1 port, is under LGPL-3.0-or-later. Source: https://git.tilera.org/Anvilcraft/desert-behemoths-sandworms
+- **Sandworm Mod**, unofficial NeoForge 1.21.1 port, is under LGPL-3.0-or-later. [Port page](https://modrinth.com/mod/sandworms-unofficial), [original source](https://github.com/frozenhamburgers/desert-behemoths-sandworms).
 - *Dune* names and settings belong to their owners. Our licences grant no right to them.
 
 ## Help and feedback
