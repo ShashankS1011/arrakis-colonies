@@ -141,6 +141,10 @@ file = "config/legendarysurvivaloverhaul-common.toml"
 hash = "ffbbfcb7f084447cf319d91b9e92c468dbce6c3db68ce36496cc17d5c19d458f"
 
 [[files]]
+file = "config/minecolonies-client.toml"
+hash = "5a7291a7ce9717f24031837b97cf53fffed8d056d976b2b176c4322606dbbf4d"
+
+[[files]]
 file = "config/minecolonies-common.toml"
 hash = "552997c64c67252063c3ea798abb4441946aa7dc16e69b09cc9357704ce6f70c"
 
