@@ -23,7 +23,8 @@ spaceports are scenery: static blocks, not flyable.
 
 ## Building your own airship (Create Aeronautics 1.3.3, Sable 2.0.6)
 
-Notes read from the shipped jars (block names and in-game Ponder texts); not flight-tested here.
+Block names and steps come from the shipped jars (in-game Ponder texts). A small balloon was flown on
+a dedicated server; see "Flight test" below for what that covers.
 Hold the Ponder key (W) on any of these blocks for the animated tutorial.
 
 1. Build the hull, then select it with Super Glue or Honey Glue (Honey Glue avoids unwanted links).
@@ -40,6 +41,20 @@ Hold the Ponder key (W) on any of these blocks for the animated tutorial.
    Gimbal and Velocity sensors.
 6. Extras: Docking Connectors (two lock together), Rope Winch, and the bundled Offroad wheels and
    bores for ground vehicles.
+
+### Flight test (2026-12-22, dedicated server, one player)
+
+Craft: 7x7 oak deck, hollow envelope, one Hot Air Burner powered by a redstone block, all glued.
+
+- It climbs from y=111 to about y=287 with the player standing on the deck.
+- Breaking the redstone block in flight cuts the burner: the craft sinks and lands softly in about
+  25 seconds, player still on board. Putting the block back makes it take off again.
+- The server averaged 6 ms per tick during the flight.
+- A craft left in the air is still there, and still moving, after a server restart.
+
+Not tested yet: assembling with the lever by hand (the test triggered the same assembly from the
+server), taking a craft apart, propellers and horizontal flight, two players on board, a craft built
+and flown in survival. Tip: use a lever rather than a redstone block to control the burner.
 
 ## Dune vehicles
 
