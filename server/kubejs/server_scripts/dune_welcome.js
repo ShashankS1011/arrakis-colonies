@@ -51,13 +51,36 @@ function sendToArrakis(server, p) {
   server.runCommandSilent(`execute in dune:arrakis run tp ${p.username} ${x + 0.5} ${h} ${z + 0.5} 180 0`)
   server.runCommandSilent(`execute in dune:arrakis run spawnpoint ${p.username} ${x} ${h} ${z}`)
 }
-PlayerEvents.respawned(e => { if (String(e.player.level.dimension) === 'minecraft:overworld') sendToArrakis(e.server, e.player) })
+// ---------- Safe arrival ----------
+// A new player used to be killed by a husk within 30 s of landing, then again on respawn.
+// No husk spawns by itself around the crash site, and arriving or respawning gives a short grace period.
+const SAFE_RADIUS = 64
+const SAFE_CLEAR = 24
+const SAFE_SECONDS = 20
+function graceful(server, p) {
+  server.runCommandSilent(`effect give ${p.username} minecraft:resistance ${SAFE_SECONDS} 4 true`)
+  server.runCommandSilent(`effect give ${p.username} minecraft:fire_resistance ${SAFE_SECONDS} 0 true`)
+  // Unnamed, untagged husks only: quest targets are left alone
+  server.runCommandSilent(`execute at ${p.username} as @e[type=minecraft:husk,distance=..${SAFE_CLEAR},tag=] run tp @s ~ -400 ~`)
+}
+EntityEvents.checkSpawn('minecraft:husk', e => {
+  if (IMM_WORLD_SPAWNS.indexOf(String(e.type)) < 0 || String(e.level.dimension) !== 'dune:arrakis') return
+  const o = duneOrigin(e.level.server)
+  const dx = e.x - o.x, dz = e.z - o.z
+  if (dx * dx + dz * dz < SAFE_RADIUS * SAFE_RADIUS) e.cancel()
+})
+
+PlayerEvents.respawned(e => {
+  if (String(e.player.level.dimension) === 'minecraft:overworld') sendToArrakis(e.server, e.player)
+  graceful(e.server, e.player)
+})
 
 PlayerEvents.loggedIn(e => {
   const p = e.player
   if (String(p.level.dimension) === 'minecraft:overworld') sendToArrakis(e.server, p)
   if (!p.persistentData.getBoolean('dune_arrived')) {
     p.persistentData.putBoolean('dune_arrived', true)
+    graceful(e.server, p)
     showGuide(p)
     ;[GUIDE_BOOK(), 'ftbquests:book', 'legendarysurvivaloverhaul:canteen', '4x legendarysurvivaloverhaul:purified_water_bottle', '8x minecraft:bread', 'minecraft:torch']
       .forEach(i => p.give(i))

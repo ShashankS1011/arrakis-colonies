@@ -152,6 +152,11 @@ The pack is in early beta. Until the first release is approved on CurseForge, yo
 2. Set the memory for the pack to about 8192 MB.
 3. Press Play and create a new world: you arrive on Arrakis with a guide book.
 
+If you import the pack from a zip file instead (Create Custom Profile > Import):
+
+- "Invalid file" means the CurseForge App is too old. A fresh download of the app can start on an old version: let it update, restart it, then import again.
+- The app warns about files that are not on CurseForge: these are our configuration files and our own mods. Tick the box, then choose **All Files**. "CurseForge Files Only" gives a broken pack.
+
 To play together, open your world to LAN, or join a dedicated server running the same pack version. Create a team from the inventory screen (FTB Teams): teammates share quest progress and become officers of each other's colonies while online. They may swear to different Houses.
 
 ### Server owners

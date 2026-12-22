@@ -310,7 +310,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 | Translation | Quests, messages, items and guide book in 11 languages | Proofreading by native speakers | WRI |
 | Items out of universe | Audit done (`docs/MOD_AUDIT.md`), TaCZ removed, illagers redrawn, Nether and End closed | Norse raiders (#27) | DEV |
 | Sandworm | sandworm_mod 1.2.0 (GeckoLib) | Compare with "Desert Behemoths" (ROADMAP) | DEV |
-| Multiplayer | Two players checked one after the other: own oath and reputation, shared Landsraad goal | Test with several players online at the same time: colony rights, team quests, camps | DEV |
+| Multiplayer | Two players online at the same time (2026-12-22): own oath and reputation, colony rights through the FTB team, shared house quests, claims, and a safe arrival (no husks within 64 blocks, 20 s of protection on respawn) | Camps with several players; first arrival of a brand new player with the safe arrival | DEV |
 
 ---
 
