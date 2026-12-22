@@ -13062,7 +13062,7 @@ hash = "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
 
 [[files]]
 file = "licenses/THIRD-PARTY.txt"
-hash = "057b5ddb0bdabc2a4b1222ac417435a2dfdef7f08aa581ec359a4466037f1f39"
+hash = "55f6ed66a8505dba8b3f956aa1db0e817cf34300be4f8ab437831664efc83ee1"
 
 [[files]]
 file = "mods/aaa-particles.pw.toml"
