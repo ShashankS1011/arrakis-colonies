@@ -59,6 +59,8 @@ public class DunePillards {
             e.registerItem(ext, o.getValue());
             n++;
         }
+        // l'arbalete vanilla (celle des pillards) prend l'allure du fusil Harkonnen
+        e.registerItem(ext, net.minecraft.world.item.Items.CROSSBOW);
         LOG.info("{} drapeaux et armes dessines en relief", n);
     }
 

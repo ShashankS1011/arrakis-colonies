@@ -7,7 +7,7 @@ Research is in `research/` (01 to 05), the plan in `PLAN.md`, the roadmap in `RO
 - Quests: `tools/build_quests.py` generates 8 chapters and 35 quests.
 - Spice economy: tribute to the Emperor, Guild blueprints, intergalactic export.
 - `server/kubejs/server_scripts/dune_imperium.js`: tribute, and a Sardaukar raid if the tribute is unpaid.
-- Pillagers retextured as Harkonnen (`tools/harkonnen_skins.py`), with pillager, vindicator, evoker and sardaukar loot tables, and language files.
+- Pillagers retextured as Harkonnen (originally derived from the vanilla sheets; since 2026-12-22 painted from scratch by `tools/illagers_dune.py`), with pillager, vindicator, evoker and sardaukar loot tables, and language files.
 - Sandworm v4 in 3D (`tools/sandworm_model.py`): octagonal head, 92 radial teeth, scaled skin. Override in `kubejs/assets/sandworm_mod`. Sheet rendering with `tools/geo_render.py`.
 - Vehicle design sheets (harvester, carrier, ornithopter): `tools/vehicle_designs.py`, `tools/boards.py`, references in `refs/`, screenshots in `shots/`.
 

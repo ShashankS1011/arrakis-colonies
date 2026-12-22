@@ -68,7 +68,7 @@ Possible design **[PROPOSAL]**: our own dimensions (data packs) + Dimensional Sa
 
 ## What exists today
 
-- Arrakis dimension (5 biomes), sandworms, spice, quests (7 chapters, 28 quests, FTB Quests), MineColonies village "Giedi" (23 buildings), Create + Aeronautics + Ad Astra installed.
+- Arrakis dimension (5 biomes), sandworms, spice, quests (20 chapters, 114 quests, FTB Quests), MineColonies village "Giedi" (23 buildings), Create + Aeronautics + Ad Astra installed.
 - Layered 3D outfits and weapons for Harkonnen and Sardaukar; random heads; banners.
 - English repository, issues and project board.
 

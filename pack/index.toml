@@ -11990,11 +11990,15 @@ hash = "021f9ec17d2d3d1c1484d2bbda2cb701daaef5ccc0b4e403428d3b2af4babec9"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
-hash = "6620d69f861bddc584509aa0d1c8ea2c162679a2c36cd6e0b85e02e6cb8a6f02"
+hash = "171a248a179657131baea657da24c907035de92ac02261a0afab338eac8efb90"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/fr_fr.json"
-hash = "20579ab5be706a1ef43cf32796c5f8f484e06878544511303e81dd24765b4dc9"
+hash = "3ac0aeddc9c373f94faca641e4a4f80b81fadac37d993e1dffa8f10cd7336731"
+
+[[files]]
+file = "kubejs/assets/minecraft/models/item/crossbow.json"
+hash = "a213b0d6f2f84be9ea5f5c0d0b42c7851dc199da06496a3d8fbf3463c62133b6"
 
 [[files]]
 file = "kubejs/client_scripts/dune_immersion.js"

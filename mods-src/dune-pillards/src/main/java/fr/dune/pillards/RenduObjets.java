@@ -50,6 +50,7 @@ class RenduObjets extends BlockEntityWithoutLevelRenderer {
     @Override
     public void renderByItem(ItemStack pile, ItemDisplayContext ctx, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
         String nom = BuiltInRegistries.ITEM.getKey(pile.getItem()).getPath();
+        if (nom.equals("crossbow")) nom = "fusil_harkonnen";
         pose.pushPose();
         pose.translate(.5f, .5f, .5f);
         int i = nom.indexOf('_');

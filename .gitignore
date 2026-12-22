@@ -47,7 +47,6 @@ research/userimg_*
 
 # Textures dérivées, exclues tant qu'il n'y a ni accord ni refonte
 **/assets/minecolonies/textures/entity/raiders/norsemen_*
-**/assets/minecraft/textures/entity/illager/
 
 # Plans dérivés de MineColonies, exclus jusqu'à confirmation de la licence
 server/blueprints/
