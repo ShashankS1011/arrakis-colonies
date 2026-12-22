@@ -8,7 +8,7 @@ This note records the RCON password configuration and server operator rotation p
 2. **Setting the Variable**:
    - Bash / Linux / macOS: `export DUNE_RCON_PASSWORD='your_strong_password'`
    - PowerShell: `$env:DUNE_RCON_PASSWORD='your_strong_password'`
-3. **Server Configuration**: Set `rcon.password` in `server/server.properties` (or `server.properties.example`) to match `DUNE_RCON_PASSWORD`. Never commit raw passwords to Git.
+3. **Server Configuration**: Set `rcon.password` in the untracked `server.properties` file only, to match `DUNE_RCON_PASSWORD`. Never put a real password in the tracked `server.properties.example`, and never commit raw passwords to Git.
 
 ## Rotation Steps for Server Operators
 
