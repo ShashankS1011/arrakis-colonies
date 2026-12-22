@@ -12001,6 +12001,22 @@ file = "kubejs/assets/minecraft/models/item/crossbow.json"
 hash = "a213b0d6f2f84be9ea5f5c0d0b42c7851dc199da06496a3d8fbf3463c62133b6"
 
 [[files]]
+file = "kubejs/assets/minecraft/textures/entity/illager/evoker.png"
+hash = "014645b5276892dcffae5e0c76f775e07340c3511544e1d85c36fefa498a6611"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/entity/illager/pillager.png"
+hash = "19e318a3e9794565c3fcc3b94add6742b07cc317499675d74c8a1af9ad623636"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/entity/illager/ravager.png"
+hash = "f65d72c122d9b6862233c71e4b00929d86551359903dcfe5740bc7566b947d36"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/entity/illager/vindicator.png"
+hash = "c5bdbd0e21c905065b87e39a825a660418ecce7a37de0fefdae8d620c66f3924"
+
+[[files]]
 file = "kubejs/client_scripts/dune_immersion.js"
 hash = "2560e49f8cc7a3adaad39cd3dbdbf274083d74e392911bb1889ae463f3fd2f8c"
 
