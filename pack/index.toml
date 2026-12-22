@@ -13034,7 +13034,7 @@ hash = "d5fa278299a23ba0ee4a5d77fef286fb41021a5b5b5b7b621748a9754671161f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_welcome.js"
-hash = "b137c07ed171cabc2160c0a793487a860ef0c936e02dedafe8f70c4489d14ba8"
+hash = "648d3acf6eba826b6501430d0a2cb9b1f4567f07bad5787f998251f338969c91"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"
