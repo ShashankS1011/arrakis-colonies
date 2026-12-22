@@ -39,7 +39,7 @@ function addRep(p, n, why, f) {
   if (rank(after, f) != rank(before, f)) p.tell(TR('rep.rank_up', TR('faction.' + f), TR(rankKey(after, f))).color(REP[f].couleur))
 }
 // several factions at once: { fremen: 1, atreides: 1, harkonnen: -1 }
-function addReps(p, m, why) { for (const f in m) addRep(p, m[f], why, f) }
+function addReps(p, m, why) { for (let f in m) addRep(p, m[f], why, f) }
 
 const HARKONNEN = ['minecraft:pillager', 'minecraft:vindicator', 'minecraft:evoker',
   'minecolonies:barbarian', 'minecolonies:archerbarbarian', 'minecolonies:chiefbarbarian',
@@ -166,7 +166,7 @@ ServerEvents.tick(e => {
   const choix = []
   s.players.forEach(p => {
     if (p.isSpectator()) return
-    for (const f in REP) if (getRep(p, f) >= 5 && (f != 'fremen' || night || p.level.dimension != 'minecraft:overworld')) choix.push([p, f])
+    for (let f in REP) if (getRep(p, f) >= 5 && (f != 'fremen' || night || p.level.dimension != 'minecraft:overworld')) choix.push([p, f])
   })
   if (choix.length == 0) return
   const [p, f] = choix[Math.floor(Math.random() * choix.length)]
@@ -208,7 +208,7 @@ function serment(p, f) {
   }
   p.persistentData.putString('faction', f)
   p.tags.add('faction_' + f)
-  for (const k in F.rep) p.persistentData.putInt('rep_' + k, F.rep[k])
+  for (let k in F.rep) p.persistentData.putInt('rep_' + k, F.rep[k])
   p.server.runCommandSilent(`title ${p.username} title ${TJ('house.' + f, F.couleur)}`)
   p.server.runCommandSilent(`title ${p.username} subtitle ${TJ('oath.subtitle')}`)
   p.tell(TR('oath.' + f).color(F.couleur))
@@ -271,7 +271,7 @@ function lrAdd(p, obj, n) {
 function lrReward(q, o, part) {
   const n = 16 + Math.min(48, part)
   q.give(Item.of('dunemm:spice', n))
-  for (const f in o.rep) q.server.runCommandSilent(`dune_rep ${q.username} ${o.rep[f]} ${f}`)
+  for (let f in o.rep) q.server.runCommandSilent(`dune_rep ${q.username} ${o.rep[f]} ${f}`)
   q.tell(TR('landsraad.reward', n).color('gold'))
 }
 

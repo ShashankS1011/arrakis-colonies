@@ -63,7 +63,7 @@ function lancerVoix(p, ordre) {
   const t = cibleVisee(p)
   if (!t) return 0
   data.putLong('voix_t', now)
-  p.level.playSound(null, p.x, p.y, p.z, 'minecraft:entity.warden.sonic_charge', 'players', 0.6, 1.6)
+  soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.warden.sonic_charge', 'players', 0.6, 1.6)
   if (t.player && t.tags.contains('dune_voix')) {
     t.tell(TR('voice.resisted_target', p.username).color('gold'))
     p.tell(TR('voice.resists', t.username).color('red'))

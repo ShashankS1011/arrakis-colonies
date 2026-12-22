@@ -18,9 +18,10 @@ A cooperative desert-planet pack for Minecraft 1.21.1 (NeoForge). You arrive nex
 
 This is version 0.1.0, a first public test. Expect rough edges.
 
-- House Harkonnen has by far the most content. Other Houses have first-pass outfits and banners, and little else.
-- Other planets are mostly empty placeholders.
-- Quests are written in English only. Some texts, including the guide book title, are in French.
+- Six factions have their own outfits, armour, weapons, banners, camps and quest chapter. House Harkonnen is the most detailed; the others still need polish.
+- Caladan, Giedi Prime and Kaitain can be visited by Guild ship, for a fare in Solari or spice. They have terrain, a port and local dangers, but few buildings beyond the port.
+- Ships you build with Create Aeronautics fly within one planet. Only the Guild travels between worlds.
+- The quest book is available in 11 languages. The translations need review by native speakers, and the guide book title is still in French.
 - The colony loop (combat, work, spice blows, reputation) has had little play testing.
 - Performance with many players has not been measured.
 - Worlds from this beta may not carry over to later versions. Back up before updating.

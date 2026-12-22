@@ -3,7 +3,11 @@
 - Minecraft 1.21.1, NeoForge 21.1.268.
 - Arrakis arrival: crash site, starter kit, guide book.
 - House oath in the quest book, faction reputation, caravan trades.
-- MineColonies colony loop with House outfits and banners (Harkonnen is the most complete).
+- Six Houses and factions, each with its people, armour, weapons, banners, camps and quests: Harkonnen, Atreides, Fremen, Corrino, Smugglers and Bene Gesserit.
+- MineColonies colony loop with House outfits and banners.
+- Travel between Arrakis, Caladan, Giedi Prime and Kaitain aboard Guild ships.
+- Sandbike, buggy and ornithopter.
+- Dart guns, lasguns and Holtzman shields. A lasgun beam that meets a shield explodes at both ends.
 - Desert survival (heat, water) and sandworms.
 - Create and Create Aeronautics for machines and flight.
 - Server pack with an installer that downloads and checks the mods.

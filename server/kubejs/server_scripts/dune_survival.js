@@ -49,7 +49,7 @@ BlockEvents.rightClicked('dune:windtrap', e => {
     hydrate(p, night ? 8 : 4)
   } else return
   p.persistentData.putLong('dune_windtrap', now)
-  p.level.playSound(null, e.block.pos, 'minecraft:item.bottle.fill', 'blocks', 1, 1)
+  soundAt(p.level, e.block.x + 0.5, e.block.y + 0.5, e.block.z + 0.5, 'minecraft:item.bottle.fill', 'blocks', 1, 1)
   p.setStatusMessage(TR(night ? 'surv.windtrap_night' : 'surv.windtrap_day').color('aqua'))
   e.cancel()
 })
@@ -73,13 +73,25 @@ EntityEvents.death(e => {
 })
 
 // ---------- Holtzman shield: blocks projectiles (not blades) ----------
+// A lasgun beam on a shield blows up at both ends, the shooter's and the target's (no terrain damage).
+const LASGUN_BLAST = 2
+function lasgunBlast(level, victim, shooter) {
+  ;[victim, shooter].forEach(q => {
+    if (q.isPlayer()) q.tell(TR('surv.lasgun_shield').color('red'))
+    level.explode(null, q.x, q.y + 1, q.z, LASGUN_BLAST, 'none')
+  })
+}
 EntityEvents.beforeHurt(e => {
   const p = e.entity
   if (!p.isPlayer() || !hasItem(p, 'dune:holtzman_shield')) return
-  const direct = e.source.immediate
-  if (direct && e.source.actual && direct.id != e.source.actual.id) {
+  const direct = e.source.immediate, shooter = e.source.actual
+  if (direct && shooter && direct.id != shooter.id) {
     // projectile (dart, lasgun beam, arrow, trident...): the direct source is not the attacker
-    p.level.playSound(null, p.block.pos, 'minecraft:block.beacon.deactivate', 'players', 0.6, 2)
+    soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.beacon.deactivate', 'players', 0.6, 2)
+    if (direct.getTags().contains('dune_lasgun')) {
+      direct.removeTag('dune_lasgun') // one blast per beam
+      p.server.scheduleInTicks(1, () => lasgunBlast(p.level, p, shooter))
+    }
     e.cancel()
   }
 })
@@ -129,7 +141,7 @@ ServerEvents.tick(e => {
       p.potionEffects.add('minecraft:slowness', 30, 2, false, false)
       if (!p.isCrouching()) p.potionEffects.add('minecraft:mining_fatigue', 30, 0, false, false)
     } else if (id == 'dune:drum_sand' && !p.isCrouching()) {
-      p.level.playSound(null, p.block.pos, 'minecraft:block.note_block.basedrum', 'blocks', 2, 0.5)
+      soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.note_block.basedrum', 'blocks', 2, 0.5)
       let k = String(p.uuid)
       if (!drumCd[k] || t - drumCd[k] > 1200) {
         drumCd[k] = t

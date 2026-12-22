@@ -19,7 +19,7 @@ ServerEvents.tick(e => {
     if (!raid) return
     s.runCommandSilent(`title ${p.username} title ${TJ('imperium.sardaukar_title', 'dark_red')}`)
     s.runCommandSilent(`title ${p.username} subtitle ${TJ('imperium.sardaukar_sub', 'gray')}`)
-    for (const n of [6, -6, 8]) s.runCommandSilent(`execute at ${p.username} positioned over motion_blocking run ${invoquerSardaukar(n)}`)
+    for (let n of [6, -6, 8]) s.runCommandSilent(`execute at ${p.username} positioned over motion_blocking run ${invoquerSardaukar(n)}`)
     s.runCommandSilent(`scoreboard players set ${p.username} dune_tax 1`)
   })
 })

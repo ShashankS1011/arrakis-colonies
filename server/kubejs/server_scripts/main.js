@@ -21,6 +21,11 @@ function TJ(key, color) {
   return JSON.stringify(o)
 }
 
+// Plays a sound at a position. Level.playSound() is ambiguous for Rhino (it throws), so this uses the command.
+function soundAt(level, x, y, z, sound, source, volume, pitch) {
+  level.server.runCommandSilent(`execute in ${level.dimension} positioned ${x} ${y} ${z} run playsound ${sound} ${source} @a[distance=..${16 * Math.max(1, volume)}] ~ ~ ~ ${volume} ${pitch}`)
+}
+
 // Runs a command silently and returns its result (0 when it fails). runCommandSilent itself returns nothing.
 function resultat(s, cmd) {
   let n = 0
