@@ -10,6 +10,9 @@
 | Banner for the gallery | `banner.png` |
 | Screenshots still to take | `screenshots.md` |
 
+Project: ID 1893445, slug `arrakis-colonies`, https://authors.curseforge.com/#/projects/1893445.
+Created on 2026-12-21; not public until the first file is uploaded and a moderator approves it.
+
 Redraw the logo and banner with `python docs/curseforge/make_art.py`.
 
 ## Publishing a release

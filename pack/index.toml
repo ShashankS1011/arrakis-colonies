@@ -1378,47 +1378,47 @@ hash = "a1574c0f24f4e6fafc4b72b13fa9b039a742a6c72f2a34ee30b1574436d5d1f2"
 
 [[files]]
 file = "kubejs/assets/dune_voyages/lang/de_de.json"
-hash = "ef272a6adae3e83c2bc70da84f66ef125b867e9e2f92a8c27fa4fc12076cfdcb"
+hash = "b6ca99f57b8c31bc1e28fdbab8a4d4993564ed210df044ba05bcf78721e9300a"
 
 [[files]]
 file = "kubejs/assets/dune_voyages/lang/en_us.json"
-hash = "478e57dc7730b8b9912e34fa3a42fcd35330f1e31ae7edfc8248c789fc2924ea"
+hash = "617e148cdd0772e467b9f5b4ca56d758f277877d3ffe2e4d05ced5204f20e07f"
 
 [[files]]
 file = "kubejs/assets/dune_voyages/lang/es_es.json"
-hash = "94333089ac744612290171fdfd8808d589fb0f6d749606725159b38057e15360"
+hash = "36aee44788685342f8a72f53c62f9903aeae9d91f4660cfc3a65f17a1d08f9a9"
 
 [[files]]
 file = "kubejs/assets/dune_voyages/lang/fr_fr.json"
-hash = "753597a6db07589f5a194fc31521052a6c07eb240975e275e75e3eb4d0cae3a2"
+hash = "80786b2bdca8061db9a0d646476c9b5e3b4455ea0673b61d6660e902f42f34fe"
 
 [[files]]
 file = "kubejs/assets/dune_voyages/lang/it_it.json"
-hash = "80aa4df2227976993e484ff8a260c4862b0055a0fb1499f8c0d7f97004e13299"
+hash = "fd33c8342043470052d38d87ad9c15a45f41cfcb1e02f9fc674bb7cd16225786"
 
 [[files]]
 file = "kubejs/assets/dune_voyages/lang/ja_jp.json"
-hash = "ac8bb2214b73b341809ad1acb2cf38e4bfa06a74b0edf0cb9bde48f086fd8d4e"
+hash = "b3ad4a929a454b8a89e6141523233e4d1f2bfdee8b7482fe7612e1f3143b5065"
 
 [[files]]
 file = "kubejs/assets/dune_voyages/lang/ko_kr.json"
-hash = "5d4cf4591b0837069e3fe4918f7dd7769022593dc98b6f9babc916b444bd239b"
+hash = "c9a50bffa090ff9ac9447eb0986cec9535fb1a955961e20aa4432edc928aeb00"
 
 [[files]]
 file = "kubejs/assets/dune_voyages/lang/pl_pl.json"
-hash = "f503742fa8be2d2e1f283ffbde30a886c712af81706ab7c05f6fd32a4f815c03"
+hash = "6ab6b6d2a4c99c0010bf04623d663b185b938476528d78ba4c61dd66cb65b0ec"
 
 [[files]]
 file = "kubejs/assets/dune_voyages/lang/pt_br.json"
-hash = "1f0eac8f42f16644778f7bcdd1af18f9eaea08144aacf978f15f8f4f3ea9f6f3"
+hash = "8ab5a80ba978060d20e1ecd8c8d33f10b67ebc1b784a209d6443292ba68330ce"
 
 [[files]]
 file = "kubejs/assets/dune_voyages/lang/ru_ru.json"
-hash = "98fe6ddc0b3a588d822778000f566438fbc1af06d2f4ff6f633f9c40d8b13d11"
+hash = "1d1ae3ea3414af1b3cac1def9f0b71d34cc4e4265484236d76d743a741f0d493"
 
 [[files]]
 file = "kubejs/assets/dune_voyages/lang/zh_cn.json"
-hash = "705124e1cf8afa3e80718c0ae42cb107e373fa22c20e2c4096d8da00304c7ea5"
+hash = "38ae329b273d631e7e4b65e1995c6d141a274c4aeb8f7d2b30fd135a95bde58d"
 
 [[files]]
 file = "kubejs/assets/dunemm/textures/block/spice_block.png"
@@ -12978,7 +12978,7 @@ hash = "284aa10ca54518aee51620af5aeed59458790bbff1764d8df44670c1742afcbc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
-hash = "1ed4206856b7803bf68be2c21517aec43b35ea65ef7e26446a9757e699d7b7b9"
+hash = "a84b7f5020b9ba41d386ac19893d9c32a20c661a45d0ce1f19339304ddf14840"
 
 [[files]]
 file = "kubejs/server_scripts/dune_immersion.js"
@@ -13026,7 +13026,7 @@ hash = "7a3e6a2c03674688436477499be001c959c5ccd3215ee43ceaf63caa14e91cd6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voyages.js"
-hash = "03ac3d21b75619f789081f00c74ea5b64bf26d5b60027bda4cc796759f7b39c3"
+hash = "d5fa278299a23ba0ee4a5d77fef286fb41021a5b5b5b7b621748a9754671161f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_welcome.js"

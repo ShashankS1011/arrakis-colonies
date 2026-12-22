@@ -34,5 +34,10 @@
   "dune.voyage.rescue.can_pay": "Puoi pagare il biglietto: usa il terminale dello spazioporto.",
   "dune.voyage.port.failed": "Lo spazioporto non è disponibile. Avvisa un operatore.",
   "dune.voyage.port.at": "Spazioporto di %s: %s %s %s",
-  "dune.voyage.protected": "Lo spazioporto appartiene alla Gilda."
+  "dune.voyage.protected": "Lo spazioporto appartiene alla Gilda.",
+  "dune.voyage.home.offer": "La tua Casa ti offre un passaggio gratuito per %s. Usalo ora o più tardi, dal terminale dello spazioporto.",
+  "dune.voyage.home.button": "[Passaggio gratuito per %s, una sola volta]",
+  "dune.voyage.home.start": "Passaggio per %s tra %s s. Evita il combattimento. /dune_voyage cancel per annullare.",
+  "dune.voyage.home.wait": "Passaggio: %s s",
+  "dune.voyage.home.none": "Nessun passaggio gratuito: la tua Casa non ha un altro mondo, o lo hai già usato."
 }

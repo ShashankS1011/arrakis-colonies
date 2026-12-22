@@ -16,6 +16,10 @@ spaceports are scenery: static blocks, not flyable.
   departure.
 - Stranded without money: the terminal offers a free passage back to Arrakis (30 seconds, not in
   combat). `/dune_voyage rescue` does the same from anywhere on another planet.
+- One free passage to your House's world after the oath: Atreides to Caladan, Harkonnen to Giedi Prime,
+  Corrino and Bene Gesserit to Kaitain. Optional, usable once, now or later (`/dune_voyage home` or
+  the terminal), so friends of different Houses can start together. Fremen and smugglers already live
+  on Arrakis.
 
 ## Building your own airship (Create Aeronautics 1.3.3, Sable 2.0.6)
 

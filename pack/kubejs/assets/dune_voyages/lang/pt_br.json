@@ -34,5 +34,10 @@
   "dune.voyage.rescue.can_pay": "Você pode pagar a passagem: use o terminal do porto espacial.",
   "dune.voyage.port.failed": "O porto espacial está indisponível. Avise um operador.",
   "dune.voyage.port.at": "Porto espacial de %s: %s %s %s",
-  "dune.voyage.protected": "O porto espacial pertence à Guilda."
+  "dune.voyage.protected": "O porto espacial pertence à Guilda.",
+  "dune.voyage.home.offer": "Sua Casa oferece uma passagem gratuita para %s. Use agora ou mais tarde, no terminal do espaçoporto.",
+  "dune.voyage.home.button": "[Passagem gratuita para %s, uma única vez]",
+  "dune.voyage.home.start": "Passagem para %s em %s s. Evite combate. /dune_voyage cancel para cancelar.",
+  "dune.voyage.home.wait": "Passagem: %s s",
+  "dune.voyage.home.none": "Sem passagem gratuita: sua Casa não tem outro mundo, ou você já a usou."
 }

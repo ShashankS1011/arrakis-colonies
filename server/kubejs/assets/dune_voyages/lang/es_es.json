@@ -34,5 +34,10 @@
   "dune.voyage.rescue.can_pay": "Puedes pagar el pasaje: usa la terminal del puerto espacial.",
   "dune.voyage.port.failed": "El puerto espacial no está disponible. Avisa a un operador.",
   "dune.voyage.port.at": "Puerto espacial de %s: %s %s %s",
-  "dune.voyage.protected": "El puerto espacial pertenece a la Cofradía."
+  "dune.voyage.protected": "El puerto espacial pertenece a la Cofradía.",
+  "dune.voyage.home.offer": "Tu Casa te ofrece un pasaje gratuito a %s. Úsalo ahora o más tarde, desde el terminal del espaciopuerto.",
+  "dune.voyage.home.button": "[Pasaje gratuito a %s, una sola vez]",
+  "dune.voyage.home.start": "Pasaje a %s en %s s. Evita el combate. /dune_voyage cancel para cancelar.",
+  "dune.voyage.home.wait": "Pasaje: %s s",
+  "dune.voyage.home.none": "No hay pasaje gratuito: tu Casa no tiene otro mundo o ya lo has usado."
 }

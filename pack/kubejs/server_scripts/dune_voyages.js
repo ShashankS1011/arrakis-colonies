@@ -16,6 +16,9 @@ const DV_MONEY = { solari: 'dune:solari', spice: 'dunemm:spice' }
 const dvBoarding = {} // leader -> { key, sec, members: { uuid: currency } }
 const dvTransit = {}  // uuid -> true between end of countdown and teleport
 const dvRescue = {}   // uuid -> seconds left
+const dvHome = {}     // uuid -> { key, sec }, free passage to the world of the player's House
+// Fremen and smugglers live on Arrakis; the Sisterhood serves at the imperial court
+const DV_HOMEWORLD = { atreides: 'caladan', harkonnen: 'giedi', corrino: 'kaitain', bene_gesserit: 'kaitain' }
 const dvFought = {}   // uuid -> server tick of the last fight
 const dvFailed = {}   // planet -> true when the automatic build failed, to avoid retrying forever
 
@@ -213,7 +216,7 @@ function dvRefusal(server, p, key, cur) {
   return null
 }
 function dvBusy(id) {
-  return dvTransit[id] || dvRescue[id] !== undefined ||
+  return dvTransit[id] || dvRescue[id] !== undefined || dvHome[id] !== undefined ||
     Object.keys(dvBoarding).some(l => dvBoarding[l].members[id] !== undefined)
 }
 
@@ -238,6 +241,9 @@ function dvMenu(server, p) {
   })
   if (here !== 'arrakis' && !dvCanPay(p, 'arrakis', 'solari') && !dvCanPay(p, 'arrakis', 'spice')) {
     dvTellraw(server, p, [dvButton('voyage.menu.emergency', 'aqua', '/dune_voyage rescue')])
+  }
+  if (dvHomeworld(p) && dvHomeworld(p) !== here) {
+    dvTellraw(server, p, [dvButton('voyage.home.button', 'aqua', '/dune_voyage home', TO('voyage.dest.' + dvHomeworld(p)))])
   }
   p.tell(TR('voyage.vehicles').color('gray'))
 }
@@ -355,6 +361,48 @@ function dvTickRescue(server) {
   })
 }
 
+// ---------- passage to the homeworld: free, optional, once per player ----------
+// null when the House has no other world or the passage was already used
+function dvHomeworld(p) {
+  if (p.persistentData.getBoolean('dune_home_used')) return null
+  return DV_HOMEWORLD[String(p.persistentData.getString('faction'))] || null
+}
+// called right after the oath
+function dvOfferHome(server, p) {
+  const key = dvHomeworld(p)
+  if (!key || dvKeyOfDim(p.level.dimension) === key) return
+  p.tell(TR('voyage.home.offer', dvName(key)).color('gold'))
+  dvTellraw(server, p, [dvButton('voyage.home.button', 'aqua', '/dune_voyage home', TO('voyage.dest.' + key))])
+}
+function dvStartHome(server, p) {
+  const id = dvId(p)
+  const key = dvHomeworld(p)
+  if (!key) { p.tell(TR('voyage.home.none').color('red')); return }
+  if (dvKeyOfDim(p.level.dimension) === key) { p.tell(TR('voyage.same_planet').color('red')); return }
+  if (!p.isAlive()) return
+  if (dvBusy(id)) { p.tell(TR('voyage.busy').color('red')); return }
+  if (dvInCombat(server, p)) { p.tell(TR('voyage.combat').color('red')); return }
+  if (p.isPassenger()) { p.tell(TR('voyage.riding').color('red')); return }
+  dvHome[id] = { key: key, sec: 10 }
+  p.tell(TR('voyage.home.start', dvName(key), 10).color('aqua'))
+}
+function dvTickHome(server) {
+  Object.keys(dvHome).forEach(id => {
+    const h = dvHome[id]
+    const p = dvPlayer(server, id)
+    if (!p || !p.isAlive()) { delete dvHome[id]; return }
+    if (dvInCombat(server, p)) { p.tell(TR('voyage.combat').color('red')); delete dvHome[id]; return }
+    if (p.isPassenger()) { p.tell(TR('voyage.riding').color('red')); delete dvHome[id]; return }
+    h.sec = h.sec - 1
+    if (h.sec > 0) {
+      server.runCommandSilent(`title ${p.username} actionbar ${TJ('voyage.home.wait', 'aqua', h.sec)}`)
+      return
+    }
+    delete dvHome[id]
+    if (dvSend(server, p, h.key)) p.persistentData.putBoolean('dune_home_used', true)
+  })
+}
+
 // ---------- events ----------
 ServerEvents.loaded(e => {
   const server = e.server
@@ -367,6 +415,7 @@ ServerEvents.tick(e => {
   if (t % 20 !== 0) return
   dvTickBoarding(server)
   dvTickRescue(server)
+  dvTickHome(server)
   // a planet gets its spaceport the first time anybody is there, however they arrived
   if (t % 200 === 0) server.players.forEach(p => {
     const key = dvKeyOfDim(p.level.dimension)
@@ -421,9 +470,11 @@ ServerEvents.commandRegistry(e => {
   }))
 
   root = root.then(C.literal('rescue').executes(self((server, p) => dvStartRescue(server, p))))
+  root = root.then(C.literal('home').executes(self((server, p) => dvStartHome(server, p))))
   root = root.then(C.literal('cancel').executes(self((server, p) => {
     const id = dvId(p)
     delete dvRescue[id]
+    delete dvHome[id]
     delete dvBoarding[id]
     Object.keys(dvBoarding).forEach(l => { delete dvBoarding[l].members[id] })
     p.tell(TR('voyage.cancelled').color('yellow'))

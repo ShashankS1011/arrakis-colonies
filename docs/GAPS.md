@@ -107,7 +107,7 @@ Reference: L01 (Caladan, hawk, green/black, bull's head), L02, L03 plates 08-10 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
 | 1 | Arrakeen residency and Atreides buildings | L07 Arrakeen; L10 architecture | High | MAP |
-| 2 | Caladan as a start world (#37; the dimension exists) | VISION start worlds; L07 Caladan | High | MAP |
+| 2 | Caladan as a start world (first step done in #37: free passage to the House's world after the oath) | VISION start worlds; L07 Caladan | High | MAP |
 | 4 | Guard mapping (swordmaster, house guard, officer) | L02 deduced scale | Medium | DEV, 3D |
 | 5 | Swordmaster and rapier | L02, L04 | Medium | 3D |
 | 7 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
