@@ -27,7 +27,6 @@
 			id: "26F659912D7A1040"
 			rewards: [
 				{ command: "/dune_serment {p} fremen", icon: { count: 1, id: "dune:etendard_fremen" }, id: "7A09675FEBD7F25B", permission_level: 2, silent: true, type: "command" }
-				{ id: "031BB572BC8961FE", item: { count: 1, id: "dune:literjon" }, type: "item" }
 			]
 			size: 1.5d
 			tasks: [
@@ -42,7 +41,6 @@
 			id: "35335908BEAF13D9"
 			rewards: [
 				{ command: "/dune_serment {p} atreides", icon: { count: 1, id: "dune:etendard_atreides" }, id: "6E1A168A61C2FED4", permission_level: 2, silent: true, type: "command" }
-				{ id: "75B40DD4052880AB", item: { count: 1, id: "dunemm:plasteel_sword" }, type: "item" }
 			]
 			size: 1.5d
 			tasks: [
@@ -57,7 +55,6 @@
 			id: "63857FF6B1E52720"
 			rewards: [
 				{ command: "/dune_serment {p} harkonnen", icon: { count: 1, id: "dune:etendard_harkonnen" }, id: "201A8C69B03818EA", permission_level: 2, silent: true, type: "command" }
-				{ id: "47C60D8D80DB3352", item: { count: 1, id: "dunemm:maula_pistol" }, type: "item" }
 			]
 			size: 1.5d
 			tasks: [
@@ -72,7 +69,6 @@
 			id: "46C23584AD4D3127"
 			rewards: [
 				{ command: "/dune_serment {p} corrino", icon: { count: 1, id: "dune:etendard_corrino" }, id: "3DA95E8C4A1DCB99", permission_level: 2, silent: true, type: "command" }
-				{ id: "6511853F8CC35B74", item: { count: 1, id: "dune:lame_sardaukar" }, type: "item" }
 			]
 			size: 1.5d
 			tasks: [
@@ -87,7 +83,6 @@
 			id: "771A6DE31AE81305"
 			rewards: [
 				{ command: "/dune_serment {p} smugglers", icon: { count: 1, id: "dune:etendard_contrebande" }, id: "2E5D1F541527E6C1", permission_level: 2, silent: true, type: "command" }
-				{ id: "70574A601F71EDC0", item: { count: 1, id: "dune:lame_contrebande" }, type: "item" }
 			]
 			size: 1.5d
 			tasks: [
@@ -102,7 +97,6 @@
 			id: "11BB28ACE300213D"
 			rewards: [
 				{ command: "/dune_serment {p} bene_gesserit", icon: { count: 1, id: "dune:etendard_bene_gesserit" }, id: "40936C7FD66047D2", permission_level: 2, silent: true, type: "command" }
-				{ id: "1E1307FEEF308BF7", item: { count: 1, id: "dune:lame_kindjal" }, type: "item" }
 			]
 			size: 1.5d
 			tasks: [

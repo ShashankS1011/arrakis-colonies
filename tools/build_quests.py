@@ -69,12 +69,13 @@ CH = [
     ]),
     ('c00s', 'dunemm:crysknife', [
         Q('o_info', ['check'], [], ['c00/wood'], 0, 0, icon='dunemm:crysknife', size=1.5),
-        Q('o_fremen', ['check'], ['/dune_serment {p} fremen', ('dune:literjon', 1)], ['o_info'], 2, -5, icon='dune:etendard_fremen', size=1.5),
-        Q('o_atreides', ['check'], ['/dune_serment {p} atreides', ('dunemm:plasteel_sword', 1)], ['o_info'], 2, -3, icon='dune:etendard_atreides', size=1.5),
-        Q('o_harkonnen', ['check'], ['/dune_serment {p} harkonnen', ('dunemm:maula_pistol', 1)], ['o_info'], 2, -1, icon='dune:etendard_harkonnen', size=1.5),
-        Q('o_corrino', ['check'], ['/dune_serment {p} corrino', ('dune:lame_sardaukar', 1)], ['o_info'], 2, 1, icon='dune:etendard_corrino', size=1.5),
-        Q('o_smugglers', ['check'], ['/dune_serment {p} smugglers', ('dune:lame_contrebande', 1)], ['o_info'], 2, 3, icon='dune:etendard_contrebande', size=1.5),
-        Q('o_bene_gesserit', ['check'], ['/dune_serment {p} bene_gesserit', ('dune:lame_kindjal', 1)], ['o_info'], 2, 5, icon='dune:etendard_bene_gesserit', size=1.5),
+        # The starting item is given by dune_factions.js with the oath, not here
+        Q('o_fremen', ['check'], ['/dune_serment {p} fremen'], ['o_info'], 2, -5, icon='dune:etendard_fremen', size=1.5),
+        Q('o_atreides', ['check'], ['/dune_serment {p} atreides'], ['o_info'], 2, -3, icon='dune:etendard_atreides', size=1.5),
+        Q('o_harkonnen', ['check'], ['/dune_serment {p} harkonnen'], ['o_info'], 2, -1, icon='dune:etendard_harkonnen', size=1.5),
+        Q('o_corrino', ['check'], ['/dune_serment {p} corrino'], ['o_info'], 2, 1, icon='dune:etendard_corrino', size=1.5),
+        Q('o_smugglers', ['check'], ['/dune_serment {p} smugglers'], ['o_info'], 2, 3, icon='dune:etendard_contrebande', size=1.5),
+        Q('o_bene_gesserit', ['check'], ['/dune_serment {p} bene_gesserit'], ['o_info'], 2, 5, icon='dune:etendard_bene_gesserit', size=1.5),
     ]),
     ('c01', 'dune:literjon', [
         Q('literjon', [('dune:literjon', 1)], [('minecraft:glass_bottle', 4)], ['c00/wood'], 0, 0),

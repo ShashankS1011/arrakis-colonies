@@ -7,6 +7,10 @@
   {
    "type": "patchouli:text",
    "text": "Abra seu inventário e clique no botão $(l)Equipes$() (ícone FTB no canto superior esquerdo).$(br2)Crie sua equipe e convide os amigos na mesma janela. Eles aceitam pelo botão que aparece."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Sua equipe também compartilha as colônias: cada colega conectado vira $(l)oficial$() da colônia do dono em segundos. O dono pode mudar esse posto na prefeitura.$(br2)Quem sai da equipe o perde.$(br2)Os colegas podem jurar lealdade a Casas diferentes."
   }
  ]
 }

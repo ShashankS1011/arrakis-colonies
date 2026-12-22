@@ -7,6 +7,10 @@
   {
    "type": "patchouli:text",
    "text": "Apri l'inventario e clicca il pulsante $(l)Squadre$() (icona FTB in alto a sinistra).$(br2)Crea la tua squadra, poi invita i tuoi amici dalla stessa finestra. Accettano con il pulsante che compare."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "La squadra condivide anche le colonie: ogni compagno connesso diventa $(l)ufficiale$() della colonia del proprietario in pochi secondi. Il proprietario può cambiare il grado nel municipio.$(br2)Chi lascia la squadra lo perde.$(br2)I compagni possono giurare fedeltà a Casate diverse."
   }
  ]
 }

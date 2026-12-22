@@ -93,7 +93,9 @@ ItemEvents.rightClicked('dune:maker_hook', e => {
   e.server.scheduleInTicks(2, () => {
     if (p.vehicle && String(p.vehicle.type).startsWith('sandworm_mod:worm')) {
       let last = p.persistentData.getLong('rep_worm')
-      if (e.server.tickCount - last > 12000 || last == 0) { p.persistentData.putLong('rep_worm', e.server.tickCount); addRep(p, 5, 'worm', 'fremen'); lrAdd(p, 'ver', 1) }
+      // World time, not tickCount: tickCount restarts at 0 with the server
+      let now = p.level.time
+      if (now - last > 12000 || last == 0 || last > now) { p.persistentData.putLong('rep_worm', now); addRep(p, 5, 'worm', 'fremen'); lrAdd(p, 'ver', 1) }
     }
   })
 })
@@ -180,14 +182,16 @@ ServerEvents.tick(e => {
 
 // ── Faction oath (chosen in the quest book, chapter "The oath") ──
 // The quest reward runs /dune_serment <player> <faction>. Only one oath per player:
-// a second oath is cancelled and the quest is reset.
+// a second oath is refused, and the quest is reset unless a teammate swore it.
+// Quest progress is shared by the FTB team but rewards are claimed by each player,
+// so the starting item (don) is given here, with the oath, and never by the quest.
 const FACTIONS = {
-  fremen:    { couleur: 'gold', rep: { fremen: 15, atreides: 5, harkonnen: -30, corrino: -20, smugglers: 5, bene_gesserit: 0 } },
-  atreides:  { couleur: 'green', rep: { fremen: 5, atreides: 15, harkonnen: -30, corrino: -10, smugglers: 5, bene_gesserit: 5 } },
-  harkonnen: { couleur: 'red', rep: { fremen: -50, atreides: -30, harkonnen: 15, corrino: 5, smugglers: -10, bene_gesserit: 0 } },
-  corrino:   { couleur: 'yellow', rep: { fremen: -30, atreides: -10, harkonnen: 5, corrino: 15, smugglers: -30, bene_gesserit: 5 } },
-  smugglers: { couleur: 'dark_aqua', rep: { fremen: 5, atreides: 0, harkonnen: -10, corrino: -30, smugglers: 15, bene_gesserit: 0 } },
-  bene_gesserit: { couleur: 'light_purple', rep: { fremen: 5, atreides: 5, harkonnen: 0, corrino: 5, smugglers: 0, bene_gesserit: 15 } }
+  fremen:    { couleur: 'gold', don: 'dune:literjon', rep: { fremen: 15, atreides: 5, harkonnen: -30, corrino: -20, smugglers: 5, bene_gesserit: 0 } },
+  atreides:  { couleur: 'green', don: 'dunemm:plasteel_sword', rep: { fremen: 5, atreides: 15, harkonnen: -30, corrino: -10, smugglers: 5, bene_gesserit: 5 } },
+  harkonnen: { couleur: 'red', don: 'dunemm:maula_pistol', rep: { fremen: -50, atreides: -30, harkonnen: 15, corrino: 5, smugglers: -10, bene_gesserit: 0 } },
+  corrino:   { couleur: 'yellow', don: 'dune:lame_sardaukar', rep: { fremen: -30, atreides: -10, harkonnen: 5, corrino: 15, smugglers: -30, bene_gesserit: 5 } },
+  smugglers: { couleur: 'dark_aqua', don: 'dune:lame_contrebande', rep: { fremen: 5, atreides: 0, harkonnen: -10, corrino: -30, smugglers: 15, bene_gesserit: 0 } },
+  bene_gesserit: { couleur: 'light_purple', don: 'dune:lame_kindjal', rep: { fremen: 5, atreides: 5, harkonnen: 0, corrino: 5, smugglers: 0, bene_gesserit: 15 } }
 }
 // Quest ids of chapter "The oath" (c00s/o_<faction>), see tools/build_quests.py
 const QUEST_IDS = {
@@ -196,6 +200,28 @@ const QUEST_IDS = {
 }
 const getFaction = p => String(p.persistentData.getString('faction'))
 
+// Oaths of every player, readable while they are offline: uuid -> House
+const FactionTeams = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
+function noteOath(p) {
+  const f = getFaction(p)
+  if (!f) return
+  const d = p.server.persistentData, oaths = d.getCompound('dune_oaths')
+  oaths.putString(String(p.uuid), f)
+  d.put('dune_oaths', oaths)
+}
+function teammateSwore(p, f) {
+  const api = FactionTeams.api()
+  if (!api.isManagerLoaded()) return false
+  const team = api.getManager().getTeamForPlayerID(p.uuid)
+  if (!team.isPresent()) return false
+  const oaths = p.server.persistentData.getCompound('dune_oaths')
+  let found = false
+  team.get().getMembers().forEach(id => {
+    if (String(id) != String(p.uuid) && String(oaths.getString(String(id))) == f) found = true
+  })
+  return found
+}
+
 function serment(p, f) {
   const F = FACTIONS[f]
   if (!F) return 0
@@ -203,11 +229,13 @@ function serment(p, f) {
   if (cur == f) return 1
   if (cur) {
     p.tell(TR('oath.already', TR('house.' + cur)).color('red'))
-    p.server.runCommandSilent(`ftbquests change_progress ${p.username} reset ${QUEST_IDS[f]}`)
+    if (!teammateSwore(p, f)) p.server.runCommandSilent(`ftbquests change_progress ${p.username} reset ${QUEST_IDS[f]}`)
     return 0
   }
   p.persistentData.putString('faction', f)
   p.tags.add('faction_' + f)
+  noteOath(p)
+  p.give(F.don)
   for (let k in F.rep) p.persistentData.putInt('rep_' + k, F.rep[k])
   p.server.runCommandSilent(`title ${p.username} title ${TJ('house.' + f, F.couleur)}`)
   p.server.runCommandSilent(`title ${p.username} subtitle ${TJ('oath.subtitle')}`)
@@ -294,6 +322,7 @@ BlockEvents.broken('dunemm:spice_sand', e => { if (e.player) lrAdd(e.player, 'ep
 
 
 PlayerEvents.loggedIn(e => {
+  noteOath(e.player)
   const d = lrData(e.server), owed = d.getCompound('lr_owed')
   if (owed.contains(e.player.username)) {
     owed.remove(e.player.username); d.put('lr_owed', owed)

@@ -7,6 +7,10 @@
   {
    "type": "patchouli:text",
    "text": "Öffne dein Inventar und klicke auf $(l)Teams$() (FTB-Symbol oben links).$(br2)Gründe dein Team und lade deine Freunde im selben Fenster ein. Sie nehmen mit der angezeigten Schaltfläche an."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Dein Team teilt auch seine Kolonien: Jedes Mitglied, das online ist, wird in Sekunden $(l)Offizier$() der Kolonie des Besitzers. Dieser kann den Rang im Rathaus ändern.$(br2)Wer das Team verlässt, verliert ihn.$(br2)Mitglieder dürfen verschiedenen Häusern Treue schwören."
   }
  ]
 }

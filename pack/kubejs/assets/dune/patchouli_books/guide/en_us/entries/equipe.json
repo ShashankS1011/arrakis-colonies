@@ -7,6 +7,10 @@
   {
    "type": "patchouli:text",
    "text": "Open your inventory and click the $(l)Teams$() button (FTB icon at the top left).$(br2)Create your team, then invite your friends from the same window. They accept with the button that appears."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Your team also shares its colonies: each teammate becomes an $(l)officer$() of the owner's colony within seconds, while online. The owner can change that rank in the town hall.$(br2)Leaving the team removes it.$(br2)Teammates may swear to different Houses."
   }
  ]
 }

@@ -7,6 +7,10 @@
   {
    "type": "patchouli:text",
    "text": "Abre tu inventario y pulsa el botón $(l)Equipos$() (icono de FTB, arriba a la izquierda).$(br2)Crea tu equipo e invita a tus amigos desde la misma ventana. Aceptan con el botón que aparece."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Tu equipo también comparte sus colonias: cada compañero conectado pasa a ser $(l)oficial$() de la colonia del propietario en segundos. El propietario puede cambiar ese rango en el ayuntamiento.$(br2)Al dejar el equipo se pierde.$(br2)Los compañeros pueden jurar lealtad a Casas distintas."
   }
  ]
 }

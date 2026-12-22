@@ -14,7 +14,7 @@ hash = "cb75902a5d8477bb91eb1abc99546ca058d7271acb1ecde87507c59d63c96d68"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c00s.snbt"
-hash = "ccd48dcec9d4ce68aef435dba41aa5b607f5624be5323e7a76074042ace0b590"
+hash = "4b07815b55565b32ccc598e469ad70dfc1a73bcf21c8aa1aa116f31d4053405f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c01.snbt"
@@ -162,47 +162,47 @@ hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "8f354de9b6cdeb46279f96eb605d96c46f04626a0d05fb97b44f6972a44a81fa"
+hash = "c66aa021d70cbc68157fe174b1dd711ff08ea1dadbd0a96df05b29975e44262f"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "45e842815517d60fa34c2b630184260f59ec806cf7b666115cf8f42014552f33"
+hash = "c5c3ff4aa6206a88b4ae09dc3b333380ffbfe416b54507342e6ecf29bc7db55c"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "43281b7f56945e6288b22467cfe1d3f7f0698d321414bbd843a9032e3e78c67e"
+hash = "e473824841f277aba34dc6d0a352826aab378bcb487148cfe244027998b0a643"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "a54de30eb5e6313341fb0d73f20dc278dd88aa03713dfb567fa843137cd7be67"
+hash = "f59b5a0cb211bdb0d9123da40f2a5e786ca0ae661002cc892bdb7362400eb4ce"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "d2384131fb5cd98f0e5446dcd5fe4b02fd1c65a2bfd2b21e8fb89352cfed7a24"
+hash = "3b4ccd3e3b8bd01fe9913c36952cca37866a50ade50b41dfc2d5f82851b779d4"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "920487b7e19df3cf3e507057bdd492f6ffc6c76620235b64bf0497cd0469df5e"
+hash = "71e04a4a20a9fe9d43066a54a2895a28f9f89cfc73acc0d99e08891430c6df75"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "a191f1fb8fdd7680ea8d5f765982e995ae14b3d46ad96db2fe94a8f2ab5bbb31"
+hash = "4007753a8678e3b0917a035400b51dcc7bbee8d3508cc9fbda5db734785b88e0"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "54d3c8fa14a8987e6d6af08e307f299d5120373fc0a10f3cb9d58be69a7eecde"
+hash = "d16fc566e4fffd299d81a2f5d5485861e092bb06a16ec694ca57c5810b2ef43a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "9264cceee5cd762c2a8c695810e2086adb219aa6a1b18386aa0790a2058341de"
+hash = "9dc5d0c9ab286dc29601a093b895aeaa071812db9649bfb2eaffa998394572d9"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "4824e42497ce227b93f1c6f3a2185135806401169ca7d9f830d85d105e07b2a6"
+hash = "4d600082cdb0aa24580af09f1be04c986aa43f19a3c510a09c485c400848b7f6"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "7bf4d31ad7c4d024f57c7f8f76b3390e7f5ff2c158d729a67908bd85fd321eab"
+hash = "2cd5455b1c0262b6cf913fbe025ec274e3c4c56bd9668f07965e494e9644e786"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/etendard_atreides.json"
@@ -346,7 +346,7 @@ hash = "20bda5cde1ffb3e3d263e62798a7c8a1857cfdf584b491c63e77bd1410d404c8"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/equipe.json"
-hash = "fec9a783d779eefbbbe4d59757ef1a4cba356e00d0ab08c3dd041b64625ad3d0"
+hash = "d35510df4d66c1711321dd1cdbca9f2d0d99553d9f4ed5e12f60871994d7d0ee"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/fremen.json"
@@ -398,7 +398,7 @@ hash = "2ce77387af1bd736081e0d63ceb4aea2a35b6e258f92192a2fd46e1a6ee8ca20"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/equipe.json"
-hash = "a2282642873d1655670716cfa3a414a1ab2ccdc76083d1581e743be3950f0579"
+hash = "f153c89374f6d78d0801862e1c91579a0188a4707700d284e0b4f3d763b3ddd5"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/fremen.json"
@@ -450,7 +450,7 @@ hash = "4cef701762b9edf17aecfdc4516c9d7803de1c229852f1634e061c26735b1d2c"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/equipe.json"
-hash = "c3eff8de3b2eacbd5364df0ab6292b19ba8bf15c4965080d67e55ae24615973e"
+hash = "cad9baec0e7caa82fb3e9407ffdd08705e11492adcf3bc77e6f94b58d32897c6"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/fremen.json"
@@ -502,7 +502,7 @@ hash = "81b724287cc967f4441fe8b21bae2988be2ce252f6acc996ad36b8c4181e46b4"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/equipe.json"
-hash = "9b4775d98394136a2e2586728ea3a073468a3ee143388ed62c23b4953364e5b0"
+hash = "32e8f664bd2caf9fa73a430547ef70dce7ea965bdc5e331f7604bc34e8c674d4"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/fremen.json"
@@ -554,7 +554,7 @@ hash = "248736499e6e8da176c1f66c481226ba5575a577b030e7a26baea98e745177cf"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/equipe.json"
-hash = "fcdff675eebf045410f56ed9d47e796c42f9e5644ed6f4f3c8f46c0c5f0da623"
+hash = "ab1b5e557f897f6d364c1aa562fcf45a85511663bb67c8dd281ba2d8b959946b"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/fremen.json"
@@ -606,7 +606,7 @@ hash = "7c50c46205eed03a74f7a81159b8ab3ccb7cdaf1e473a41ecd1dc8182a02e8eb"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ja_jp/entries/equipe.json"
-hash = "bf50d58df321efa98a2c44ad3159403d15f5c430c304809545a813479b32a1cd"
+hash = "11ec6b88d2bc41a1ef25fd16b1964b7de80c8c52794b16f8526c567d267a02b4"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ja_jp/entries/fremen.json"
@@ -658,7 +658,7 @@ hash = "afe1e0cded02468af868b25ce577eed3370677b1455ed02a32affad7ccd4133c"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ko_kr/entries/equipe.json"
-hash = "02e04de775706811815e3e578bfb3373937832dd14d45eb1883e75e775980b4a"
+hash = "751043a52d73c8ca3a8f55109ec7cbc299b84745a35e523f2fa5132638a603fb"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ko_kr/entries/fremen.json"
@@ -710,7 +710,7 @@ hash = "2b026faea077861ea7f381fcb02c59adc508a4288c67322b03203ebadb2e4e6c"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pl_pl/entries/equipe.json"
-hash = "bf852d4fbc0d2d689404c01de8dbe42546e4269eba9862673f98bcde745f3c8a"
+hash = "f637ef9494cbe62b72cc5c0e917c1bda93e8c1a9c228a9af0eeb81286e8b87c9"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pl_pl/entries/fremen.json"
@@ -762,7 +762,7 @@ hash = "d2b467428d386d549dd10b177c61dda47b071c4f5a5d86a92c3ea03206d4659a"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/equipe.json"
-hash = "3fefb0a46dc22ba020df698e26060b9a009dba6ca8e6d4a85748ac71f459cfcd"
+hash = "ab661fb47ab8ec90a138e3c60fc099358365015071442fd9a953859c33bd4078"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/fremen.json"
@@ -814,7 +814,7 @@ hash = "ba13afd5eef2e20a49369fe92e000783bfc3de266b89acee15aa4255191b9a74"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ru_ru/entries/equipe.json"
-hash = "9c8a92fbbe3c2c39776d9e5ec5b59de816b9b15aa5506f836340929da1dcdd34"
+hash = "a659bc4d6789559ff6989efdb17f97fc8aeefa0f7fa7e03339fe8e2a5912ae27"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ru_ru/entries/fremen.json"
@@ -866,7 +866,7 @@ hash = "7bb5b52cceb67fea6fcc6e6048c678430aec5bbcff93efca0d4503e21e9ec01f"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/equipe.json"
-hash = "16067063f20d116ea323f3b4f64bd3f796dc9d187a4cf481218cfd2721e3ee78"
+hash = "a197c6b930bec04540655243c698ee177328c4dfe4f56405806ffa206dcf1841"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/fremen.json"
@@ -12978,7 +12978,7 @@ hash = "284aa10ca54518aee51620af5aeed59458790bbff1764d8df44670c1742afcbc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
-hash = "a84b7f5020b9ba41d386ac19893d9c32a20c661a45d0ce1f19339304ddf14840"
+hash = "c361ad3353a99444a4d286c299d168c60084ad0875f35481e6f982f7ba56e650"
 
 [[files]]
 file = "kubejs/server_scripts/dune_immersion.js"
@@ -13011,6 +13011,10 @@ hash = "b8367a9c5e844e7b93e6108da6f748dfba2c417057d4f8eb714b00569d57c13b"
 [[files]]
 file = "kubejs/server_scripts/dune_survival.js"
 hash = "c1f2025cd5eb6a00ae693490ea77e6da262f8595523c70b108289daf119106ee"
+
+[[files]]
+file = "kubejs/server_scripts/dune_team.js"
+hash = "c5271f11c8a47f737906d7bbeb4788cc296c3be2d986ca76a3bf7d81b95eee82"
 
 [[files]]
 file = "kubejs/server_scripts/dune_terrain.js"
