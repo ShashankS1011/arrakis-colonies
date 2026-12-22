@@ -28,6 +28,7 @@ public class DunePillards {
     public DunePillards(IEventBus bus) {
         bus.addListener(DunePillards::couches);
         bus.addListener(DunePillards::objets);
+        bus.addListener(PoussiereEpice::particules);
         var jeu = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
         jeu.addListener(net.neoforged.neoforge.client.event.RenderLivingEvent.Pre.class, PnjRenderer::avant);
         jeu.addListener(net.neoforged.neoforge.client.event.RenderLivingEvent.Post.class, PnjRenderer::apres);

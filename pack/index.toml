@@ -1409,6 +1409,42 @@ file = "kubejs/assets/dune_voyages/lang/zh_cn.json"
 hash = "705124e1cf8afa3e80718c0ae42cb107e373fa22c20e2c4096d8da00304c7ea5"
 
 [[files]]
+file = "kubejs/assets/dunemm/textures/block/spice_block.png"
+hash = "2f8e9e79d42e696a556ba9a7b98b8558198680d4f1dc1eb49feceb3fd94feb36"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/block/spice_lamp.png"
+hash = "e1cf0de227bb116cd88075cfb0726c66690b8f76975089a196c47868dbff1057"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/block/spice_lamp_off.png"
+hash = "e1cf0de227bb116cd88075cfb0726c66690b8f76975089a196c47868dbff1057"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/block/spice_lamp_on.png"
+hash = "7df201f05ad6c7a8af9f905fed1c67d546d74ef322a69f790ce9df9dd0f57557"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/block/spice_sand.png"
+hash = "a7d31171d20fcdc5dffcd8ee9fa0103897eb04da248ad0ef2bc96d599e112055"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/block/spiced_farmsand_side.png"
+hash = "3e92ec15fd1415664dcca8d175a91afcee7e0b17502909c814bbd22d13c8650d"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/block/spiced_farmsand_top.png"
+hash = "dc930055ca3d48e1fc2658e81fb2b0bd1dba9bc340302493adb6b052eb872bfa"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/item/spice.png"
+hash = "2c747d5d2b60addebb1442a527ad5cb2591cdb5c534e973c77467cc217247d02"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/item/spice_fuel.png"
+hash = "29d905ddddd19fd0647a8b60da91d4beacb8f9eeb610189249f3f5b25663d0d0"
+
+[[files]]
 file = "kubejs/assets/minecolonies/lang/en_us.json"
 hash = "9bffff681ee6c2321d0b6aa18cc9d523c28e1268668e7b468cfb3b1f99368db0"
 

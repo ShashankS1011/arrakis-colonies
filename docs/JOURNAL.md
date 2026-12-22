@@ -39,3 +39,8 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - dune_factions.js: Fremen reputation (persistentData rep_fremen, ranks 0/10/25/50), gains Harkonnen +1 / Sardaukar +3 / worm +5 / Fremen killed -50, Fremen caravan (wandering_trader tag fremen, offers by rank, ≈ every 10 min at night, from 5 rep). Reputation: sneak + right click with the guide. "The Fremen" page in the guide.
 - 2026-12-19: faction choice in the quest book ("The Oath" chapter, exclusive via internal /dune_serment) + 3 quest lines drawn from the novels: Fremen (Sietch Tabr, krys, Kynes, Muad'Dib), Atreides (Arrakeen, Gurney, Hawat, Yueh, Litany), Harkonnen (Carthag, Rabban, Piter, Feyd, Giedi Prime). 12 chapters, 60 quests, loads OK.
 - 2026-12-19: rideable worm (maker hooks → worm head, invisible lure guided by gaze, sneak = jump off, resistance during the ride).
+
+## 2026-12-22 — Orange spice
+- Spice was purple (the textures of the tech mod, and vanilla dragon breath for its dust). `tools/epice_dune.py` paints nine original 16x16 textures (sand, block, spiced farmland, lamps, spice, spice fuel) as a resource override in `kubejs/assets/dunemm`; `dune-pillards` tints the dust cinnamon (`PoussiereEpice`).
+- Seen in game on a fresh install with Sodium and Iris: sand and dust. The block, lamps and items were only checked on a rendered sheet. Still purple: spice TNT, spiced carrots, spice potion, spiced ration.
+- Known: a grain that spawns inside a solid block is drawn black for a moment (vanilla lighting).
