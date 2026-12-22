@@ -47,7 +47,7 @@ Survive, found the colony, gather spice, pay tribute or trade, unlock, defend, b
 | Smugglers | Arrakis free port **[proposal]** | Trade, fast craft |
 | Bene Gesserit | Wallach IX **[proposal]** | Knowledge, influence |
 
-**Travel.** You build a craft with Create Aeronautics, leave the surface and jump to another world. Paying the Spacing Guild in spice gives portals and safe routes. Without the Guild, flight is free but dangerous (raids, worms, storms). Worms attack ground machines and vibrations, not flying craft. Whether Create Aeronauten works with Ad Astra and our own dimensions is not tested yet.
+**Travel.** Two kinds of ships, two jobs. Craft you build yourself (Create Aeronautics, or our sandbike, buggy and ornithopter) fly and drive inside one world. Going from one world to another is the business of the Spacing Guild: you board at a spaceport and pay in solari or spice. Worms attack ground machines and vibrations, not flying craft. The reasons are in [docs/SHIPS.md](docs/SHIPS.md).
 
 **Order of work.** Arrakis first, then Caladan and Giedi Prime, then the rest.
 
@@ -60,33 +60,34 @@ Survive, found the colony, gather spice, pay tribute or trade, unlock, defend, b
 
 ### Still open
 
-1. Does Create Aeronauten work with Ad Astra and our dimensions? (needs a test)
-2. Start worlds for Smugglers and Bene Gesserit.
-3. Price and rules of the Guild (spice per trip, safe route duration, risk of a free flight).
+1. Start worlds for Smugglers and Bene Gesserit. Today every player starts on Arrakis, whatever the House.
+2. Balance of the Guild fares, once several players have used them.
 
 ## Current state, honestly
 
 ![State](docs/img/status.png)
 
-**Almost everything finished so far is Harkonnen.** The other Houses have a first pass of 3D outfits and banners that is not yet verified in game, and nothing else. Scores below are 0 (nothing) to 3 (finished), taken from the files, not from play tests. Details and the full task list per House: [docs/GAPS.md](docs/GAPS.md).
+*Early screenshots. The weapons have been redrawn since.*
+
+**Harkonnen is the most advanced House. The five others are now usable from start to finish, but less polished.** Scores go from 0 (nothing) to 3 (finished); 2 means usable. They come from the files and from checks in a running game by one player. Nobody has played a full campaign with friends yet, so expect balance problems. Details and the task list per House: [docs/GAPS.md](docs/GAPS.md).
 
 | House | Citizens | Armour | Weapons | Banners | Buildings, camps | Quests | World | Ships |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Harkonnen | 3 | 3 | 3 | 3 | 2 | 2 | 1 | 0 |
-| Atreides | 1 | 1 | 2 | 2 | 0 | 2 | 1 | 0 |
-| Fremen | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 0 |
-| Corrino / Sardaukar | 1 | 1 | 2 | 2 | 0 | 0 | 1 | 0 |
-| Smugglers | 1 | 1 | 2 | 2 | 0 | 0 | 0 | 0 |
-| Bene Gesserit | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Guild, Mentats, CHOAM, Saluskans | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Harkonnen | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 |
+| Atreides | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| Fremen | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 1 |
+| Corrino / Sardaukar | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 1 |
+| Smugglers | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 2 |
+| Bene Gesserit | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 1 |
+| Guild, Mentats, CHOAM, Saluskans | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-Also missing everywhere: the home worlds are probably stubs, quests exist only in English, skills are not tied to Houses, and the colony loop (combat, work, spice blows, reputation) is written but not verified. Server load with several players is not measured.
+Still missing: a start world per House, buildings in the style of each House (only Harkonnen has a full village), skills tied to Houses, voice lines, and surface water on Arrakis by design (dig for buried ice or trade for it). Server load with several players is not measured.
 
 ## The Houses (what exists today)
 
 Each House has its own palette, banner and gear, drawn in 3D layers over the vanilla models. The visual rules are in [CONTRIBUTING.md](CONTRIBUTING.md#house-visual-charter). Every sheet shows the 12 colonist types, front and back.
 
-### Harkonnen (the only House that is mostly done)
+### Harkonnen (the most advanced)
 
 ![Harkonnen](docs/img/houses_hk.png)
 
@@ -113,7 +114,7 @@ Random faces: each citizen gets a variant from its UUID. We have 4 so far and ar
 
 ![Smugglers](docs/img/houses_ct.png)
 
-### Bene Gesserit (prototype, to redo)
+### Bene Gesserit
 
 ![Bene Gesserit](docs/img/houses_bg.png)
 

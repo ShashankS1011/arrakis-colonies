@@ -1,21 +1,8 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "minecraft:basalt_deltas",
-      "required": false
-    },
-    {
-      "id": "minecraft:badlands",
-      "required": false
-    },
-    {
-      "id": "minecraft:stony_peaks",
-      "required": false
-    },
-    {
-      "id": "minecraft:eroded_badlands",
-      "required": false
-    }
+    "dune:giedi_crags",
+    "dune:giedi_industrial",
+    "dune:giedi_wastes"
   ]
 }

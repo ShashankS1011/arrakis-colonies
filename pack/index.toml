@@ -12150,7 +12150,7 @@ hash = "443ac523d7ac0149dcafc664e7dfd71b7bdbc0e41ed6b15d4618808576860725"
 
 [[files]]
 file = "kubejs/data/dune/dimension_type/arrakis.json"
-hash = "57ee2d47a0b1e3594683376005d33f96c570adf6e9429391eb5d901b535692ef"
+hash = "88e5bb3530556e11fdcdd09a2d5c18550cee0c682810b26bf81489e5fdf9b317"
 
 [[files]]
 file = "kubejs/data/dune/dimension_type/caladan.json"
@@ -12158,7 +12158,7 @@ hash = "9c954ea1ee7019fdb0cf9c92d431e32ddbbbd3d9b8c95b67b39cda90992ca45c"
 
 [[files]]
 file = "kubejs/data/dune/dimension_type/giedi_prime.json"
-hash = "9c954ea1ee7019fdb0cf9c92d431e32ddbbbd3d9b8c95b67b39cda90992ca45c"
+hash = "ecd8233d38e5775b2b13ed3248c6a03be83a36c3c08038e47fed4491fa9f4484"
 
 [[files]]
 file = "kubejs/data/dune/dimension_type/kaitain.json"
@@ -12422,15 +12422,15 @@ hash = "216e400d78f759f049914c187912dbc9821f2f5ad0f221842433744f217b1390"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/giedi_crags.json"
-hash = "1384329a756207db0457e31be0cab654f1c0b4ec60ad57c6dc888066a8eefb8f"
+hash = "b6e300fdd71753666bf1b7b20235a8ebaccbe5734fb0f5ab9233c5fa09480e2d"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/giedi_industrial.json"
-hash = "9a5babb69959c3a69f947e4c768b2c2c0aa04f7d53883b7f5fc8838481a5c7e7"
+hash = "b6e300fdd71753666bf1b7b20235a8ebaccbe5734fb0f5ab9233c5fa09480e2d"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/giedi_wastes.json"
-hash = "1384329a756207db0457e31be0cab654f1c0b4ec60ad57c6dc888066a8eefb8f"
+hash = "b6e300fdd71753666bf1b7b20235a8ebaccbe5734fb0f5ab9233c5fa09480e2d"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/kaitain_gardens.json"
@@ -12802,11 +12802,19 @@ hash = "a19ae683f1df22bde866829051ceebd53a494474c25dc4023611756592c76f69"
 
 [[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_garrisons.json"
-hash = "764b301a96eee4a3fdf4b7525f71caa02ff0c8e20e91c7930c4c3586ca36bd47"
+hash = "acf081fec090104ce06f5f20e530e8b27b61ce3ff242f4b260af9ef628a71ac0"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_garrisons_density.json"
+hash = "3fed902e5a304d758849124dcfa87e8b3677042a850eda0625a37be4adef70ce"
 
 [[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_husks.json"
 hash = "68eff189d97f281d9ffc6fd6e9eb5e1ef83b1bff5b39effa74c21f2129ec8ddd"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_husks_density.json"
+hash = "1d8bc65a399aa701422914330e6d6d57293df0210aa43abeb6663d1b2e83fb75"
 
 [[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mesquite.json"
@@ -12815,6 +12823,10 @@ hash = "e1a7241a6532d3e8d4c71cfd2b2dec4254140e9cfd5006b5c30b9bcf22bda138"
 [[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_patrols.json"
 hash = "fa395ae4394aa000c14f3b951850f800ebf4ce5277b3d6972310b6a19821cb39"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_patrols_density.json"
+hash = "02d905ba953432de69c6e3327cbb2bd6ba06bd5bdc16463b299a177dfca88c39"
 
 [[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_plasteel.json"
@@ -12834,7 +12846,7 @@ hash = "ead5ed92098ad5aa72ff7cedfc7a50dd2297191ac7cdc75053126b5d376add74"
 
 [[files]]
 file = "kubejs/data/neoforge/tags/worldgen/biome/dune_giedi.json"
-hash = "dc86b5b69da8edc5b7758934bc015ca1c8f6dd786185299c31b35dd34cb2f8bd"
+hash = "f87992ab9612cd7baa18ebaa3ee93bb0013c9fd5f4b64cf9c520197ab152ebf1"
 
 [[files]]
 file = "kubejs/data/neoforge/tags/worldgen/biome/dune_land.json"
@@ -12842,7 +12854,7 @@ hash = "946d3575de6fea51eb23f2c19fc7f8cab56c8a0ff9216b0e5ccadd2bcf923c00"
 
 [[files]]
 file = "kubejs/data/neoforge/tags/worldgen/biome/dune_patrol.json"
-hash = "dfa7b9897a4c45637f1ae01b73d674f30770e7a8c35fd879d95fe11c77660a92"
+hash = "e5dfe6a6f5ff7938b8924a9c4c97414eb7222d55b931148f5d57078338e065e9"
 
 [[files]]
 file = "kubejs/data/neoforge/tags/worldgen/biome/dune_rock.json"

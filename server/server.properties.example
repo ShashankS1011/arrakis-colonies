@@ -1,10 +1,19 @@
-# Exemple : copier en server.properties. Ne jamais committer le vrai fichier.
+# Example: copy to server.properties. Never commit the real file.
+motd=Arrakis Colonies
 online-mode=true
 white-list=true
 enforce-whitelist=true
+# Required: ornithopters, airships and gliders would otherwise be kicked for "flying".
+allow-flight=true
+# The Nether is not part of this setting.
+allow-nether=false
+difficulty=normal
+spawn-protection=0
+view-distance=10
+simulation-distance=8
 enable-rcon=false
-# Pour activer RCON : enable-rcon=true, choisir un mot de passe fort ici,
-# et exporter le MEME mot de passe dans DUNE_RCON_PASSWORD pour les scripts tools/*.py
+# To use RCON: enable-rcon=true, pick a strong password here and export the SAME
+# password as DUNE_RCON_PASSWORD for the tools/*.py scripts.
 rcon.password=
 rcon.port=25575
 server-port=25565

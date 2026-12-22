@@ -9,7 +9,7 @@ Date: 2026-12-21. The audit itself changed nothing; see "Applied" below.
 ## Method and limits
 
 - Mod list: `pack/mods/*.pw.toml` (66 entries). Installed jars: `D:\Dev\dune-client\mods\` (inspected with Python `zipfile`: lang files, `data/` worldgen, biome modifiers, dimensions).
-- Scripts and data read: `pack/kubejs/server_scripts`, `startup_scripts`, `pack/kubejs/data`, `datapacks/arrakis`, `D:\Dev\dune-client\config`.
+- Scripts and data read: `pack/kubejs/server_scripts`, `startup_scripts`, `pack/kubejs/data`, `datapacks/arrakis`, the client `config` folder.
 - Lore checked: `lore/connaissance/04_armes_et_boucliers.md`, `10_vehicules_et_architecture.md`.
 - Item-level lists (every JEI entry) were not enumerated for large mods (Create, MineColonies, Ad Astra, Cataclysm). Where an exact id or config key could not be confirmed, the text says **unverified**.
 - World-level settings (MineColonies raid options, game rules) live in the world `serverconfig` folder, which was not inspected: **unverified**.
@@ -77,7 +77,7 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 | Waystones | Free teleport network | off-topic | Remove, or keep only as Guild-priced travel: config `config/waystones-common.toml` (cooldown, XP cost keys **unverified**; the file contains `enabled` for markers only). Also removes the waystone structure generation in villages (unverified). |
 | Chunky | Chunk pregeneration | neutral | Keep (server tool). |
 | spark | Profiler | neutral | Keep. |
-| L_Ender's Cataclysm | Bosses, structures, fantasy weapons/armour (Ignitium, Cursium, bone reptile) | off-topic | Remove. If kept: hide all items via KubeJS `JEIEvents.hideItems` (unverified syntax for KubeJS 7), set boss `respawner = false` in `config/cataclysm-common.toml` (sections `[mobs.ender_guardian.respawner_config]`, `netherite_monstrosity`, `harbinger`, `ancient_remnant`), and exclude its structures from `dune:*` biomes (they use `cataclysm:has_structure/*` biome tags; custom Dune biomes are not in them, so Arrakis is safe, but Caladan/Giedi/Kaitain vanilla biomes are exposed). |
+| L_Ender's Cataclysm | Bosses, structures, fantasy weapons/armour | off-topic, except the Cursed Pyramid | **Done**: its mobs and recipes are removed by `dune_immersion.js`; only the Cursed Pyramid still generates, as a desert ruin. |
 | Ad Astra | Rockets, planets, oxygen, space suits, machines | adapt | Configure. `config/ad_astra.jsonc`: set `"disabledPlanets"` to `ad_astra:moon,ad_astra:mars,ad_astra:venus,ad_astra:mercury,ad_astra:glacio` (the comment in the file lists these ids); the datapack already defines `dune:arrakis`, `dune:caladan`, `dune:giedi_prime`, `dune:kaitain` planets (`datapacks/arrakis/data/ad_astra/planets/*.json`, gravity/temperature/tier). Hide Lunarian, Pygro, Mogler, Martian Raptor spawns by disabling those planets. Oxygen: `disableOxygen = false` is good; `launchAnywhere = false`; `atmosphereLeave = 600`. Decide Ad Astra rocket vs Create ship (see "Missing mods"). |
 
 ### Create family
@@ -149,7 +149,7 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 | P1 | Ore and resource generation for `dune:*` biomes (currently none) | new `neoforge:add_features` biome modifiers; keep diamonds rare |
 | P1 | Waystones: remove or price | `config/waystones-common.toml`, `pack/mods/waystones.pw.toml` |
 | P2 | Remove Create Diesel Generators (oil) | `pack/mods/create-diesel-generators.pw.toml` |
-| P2 | Custom biomes and dimension types for Caladan, Giedi Prime, Kaitain | `datapacks/arrakis/data/dune/dimension/*.json` (currently vanilla biomes and `minecraft:overworld` type) |
+| Done | Custom biomes for Caladan, Giedi Prime, Kaitain | `datapacks/arrakis/data/dune/dimension/*.json` |
 | P2 | Hide off-theme items in JEI | KubeJS client script (JEI hide, syntax **unverified** for the installed KubeJS) |
 | P3 | JourneyMap restrictions | JourneyMap config |
 
@@ -157,7 +157,7 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 
 | Need | Already in pack | Gap and candidate |
 | --- | --- | --- |
-| Vehicles (ornithopter, carryall, harvester) | Create Aeronautics + Sable, Ornithopter Glider; structures `dune:ornithopter`, `dune:carryall`, `dune:spice_harvester` (`datapacks/arrakis/data/dune/structure/*.nbt`) | None needed; designs and buildings only. |
+| Vehicles (sandbike, buggy, ornithopter) | `dune-vehicles` (own mod); Create Aeronautics + Sable for player-built airships | Carryall and harvester are still scenery only. |
 | Space and orbit | Ad Astra (rockets, `atmosphereLeave = 600`) | Create Aeronauten and Dimensional Sable (VISION research, 2026-12-21) not installed; compatibility with Ad Astra and custom dimensions **unverified**. |
 | Ship carrying contents between dimensions | none | Dimensional Sable (`/sable dim_teleport`), unverified on dedicated server. |
 | Oxygen | Ad Astra oxygen (`disableOxygen = false`; planet field `oxygen`) | Planet `dune:arrakis` has `"oxygen": true`. Create Aeronauten has its own gas model, would duplicate Ad Astra. |

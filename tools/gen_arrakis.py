@@ -37,7 +37,7 @@ w(f"{ns}/dimension/arrakis.json", {"type": f"{ns}:arrakis", "generator": {"type"
 w(f"{ns}/dimension_type/arrakis.json", {"ultrawarm": False, "natural": True, "piglin_safe": False, "respawn_anchor_works": False,
   "bed_works": True, "has_raids": False, "has_skylight": True, "has_ceiling": False, "coordinate_scale": 1.0,
   "ambient_light": 0.0, "logical_height": 384, "min_y": -64, "height": 384, "infiniburn": "#minecraft:infiniburn_overworld",
-  "effects": "minecraft:overworld", "monster_spawn_light_level": 0, "monster_spawn_block_light_limit": 0})
+  "effects": "minecraft:overworld", "monster_spawn_light_level": {"type": "minecraft:uniform", "min_inclusive": 0, "max_inclusive": 5}, "monster_spawn_block_light_limit": 0})
 def biome(*b): return {"type": "minecraft:biome", "biome_is": [f"{ns}:{x}" for x in b]}
 def block(n): return {"type": "minecraft:block", "result_state": {"Name": n}}
 floor = {"type": "minecraft:stone_depth", "offset": 0, "surface_type": "floor", "add_surface_depth": True, "secondary_depth_range": 0}

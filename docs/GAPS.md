@@ -18,22 +18,22 @@ Lore file shorthand: L01 Houses, L02 ranks, L03 armour, L04 weapons, L05 stillsu
 | Banners | `mods-src/dune-pillards/.../textures/drapeau/` (5 Houses), `tools/drapeaux.py`, `tools/bannieres_*.py` |
 | Generators | `tools/habitants_dune.py`, `armes_dune.py`, `pillards_dune.py`, `bene_gesserit.py`, `gen_fremen_village.py`, `gen_structures.py`, `build_vehicles.py`, `vehicle_designs.py`, `build_quests.py` |
 | Scripts | `pack/kubejs/server_scripts/dune_*.js` |
-| Quests | `pack/config/ftbquests/quests/chapters/` (c00..c07, c00s, c045, cf_atreides, cf_fremen, cf_harkonnen; `en_us.snbt` only) |
+| Quests | `pack/config/ftbquests/quests/chapters/` (20 chapters, 114 quests; one `cf_*` chapter for each of the 6 Houses; 11 languages) |
 | Skills | Puffish categories: bene_gesserit, ginaz, mentat, planetologue, troupier |
-| World | `datapacks/arrakis` (dimensions arrakis, caladan, giedi_prime, kaitain; 5 Arrakis biomes; 3 vehicle NBTs) |
+| World | `datapacks/arrakis` (dimensions arrakis, caladan, giedi_prime, kaitain, each with its own `dune:` biomes) and `server/kubejs/data/dune/structure/` (ships, spaceport, sietch, fort, wreck) |
 | Plans | `ROADMAP.md`, `PLAN.md`, `docs/VISION.md`, `docs/JOURNAL.md` |
 
 ## Summary matrix
 
 | House / group | NPCs and classes | Armour | Weapons | Shields | Banners | Structures, camps | Quests | World | Vehicles, ships | Voices, names |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Harkonnen | 3 | 3 | 3 | 1 | 3 | 2 | 2 | 1 | 0 | 2 |
-| Atreides | 1 | 1 | 2 | 1 | 2 | 0 | 2 | 1 | 0 | 2 |
-| Fremen | 1 | 1 | 2 | 1 | 2 | 2 | 2 | 2 | 0 | 1 |
-| Corrino | 1 | 1 | 2 | 1 | 2 | 0 | 0 | 1 | 0 | 1 |
-| Smugglers | 1 | 1 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 1 |
-| Bene Gesserit | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
-| Guild | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Harkonnen | 3 | 3 | 3 | 1 | 3 | 2 | 2 | 2 | 2 | 2 |
+| Atreides | 2 | 2 | 2 | 1 | 2 | 2 | 2 | 2 | 2 | 2 |
+| Fremen | 2 | 2 | 2 | 1 | 2 | 2 | 2 | 2 | 1 | 1 |
+| Corrino | 2 | 2 | 2 | 1 | 2 | 2 | 2 | 2 | 1 | 1 |
+| Smugglers | 2 | 2 | 2 | 0 | 2 | 2 | 2 | 1 | 2 | 1 |
+| Bene Gesserit | 2 | 2 | 2 | 0 | 2 | 2 | 2 | 1 | 1 | 2 |
+| Guild | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | Mentats | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | CHOAM | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Sardaukar | 2 | 2 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -41,9 +41,10 @@ Lore file shorthand: L01 Houses, L02 ranks, L03 armour, L04 weapons, L05 stillsu
 
 Reading notes:
 - "NPCs and classes" = citizen reliefs for the 12 MineColonies types plus guards, not the role depth of L02.
-- "World" level 1 means a datapack dimension JSON and an Ad Astra planet entry exist for Caladan, Giedi Prime and Kaitain; I did not verify that they hold more than an empty or default generation. `VISION.md` and `JOURNAL.md` say nothing exists beyond Arrakis yet. Treat as unverified.
-- The non-Harkonnen reliefs and the `ap_*.png` armour sheets exist, but `ROADMAP.md` Phase 6 says in-game rendering is still to do. Hence level 1, not 2, for Atreides, Fremen, Corrino and Smugglers NPCs and armour.
-- No automated test or in-game check was run for this audit; levels reflect files and docs only.
+- "World" level 2 means the dimension generates its own biomes, has a spaceport and can be reached and left with the Guild. Smugglers and the Bene Gesserit have no home world, hence level 1.
+- "Vehicles, ships" counts the drivable craft (`docs/SHIPS.md`) and the House ships placed in the worlds.
+- Levels were raised on 2026-12-22 after checks in a running game with one player: colonist outfits, armour on stands, camps, oaths, travel, vehicles, night spawns. Not checked: wearing and crafting every armour piece, repeating a contract, guards of the Smugglers and Bene Gesserit receiving their weapons, camps outside Arrakis, several players at once.
+- The matrix above is current. In the per-House sections below, the "State" tables were updated the same day; the "Missing" tables come from the first audit and may list items that now exist.
 
 ---
 
@@ -62,8 +63,8 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 | Banners | 3 | Full set: banner, emblem, pennant, pole, cloth; `/dune_drapeau` commands |
 | Structures, camps | 2 | Village "Giedi" 23/23 buildings; `dune_camps.js` spawns Harkonnen camps (our own soldiers and weapons). No outposts, no Carthag |
 | Quests | 2 | Chapter `cf_harkonnen`; faction reputation `rep_harkonnen` in `dune_factions.js` |
-| World | 1 | `giedi_prime` dimension JSON (content unverified) |
-| Vehicles, ships | 0 | None |
+| World | 2 | `giedi_prime` generates its own biomes, port, night patrols with a density cap |
+| Vehicles, ships | 2 | Sandbike, buggy, ornithopter in House colours |
 | Voices, names | 2 | Names in `habitants_dune.py`; no voice lines |
 
 ### Missing according to the lore
@@ -90,15 +91,15 @@ Reference: L01 (Caladan, hawk, green/black, bull's head), L02, L03 plates 08-10 
 
 | Axis | Level | Evidence |
 |---|---|---|
-| NPCs and classes | 1 | 12 `at_*` reliefs; no guard mapping in `_regles.json` (guards fall back to citizen garde) |
-| Armour | 1 | `ap_*.png` sheets done, in-game rendering to do |
+| NPCs and classes | 2 | 12 `at_*` reliefs, seen in game |
+| Armour | 2 | `dune:atreides_*` armour set with recipes, seen on stands |
 | Weapons | 2 | `arme_lame_atreides` relief; rapier not separate (unverified) |
 | Shields | 1 | Shared item only |
 | Banners | 2 | Five textures (banner, emblem, pennant, pole, cloth) |
-| Structures, camps | 0 | None; Arrakeen unchecked in ROADMAP Phase 3/4 |
+| Structures, camps | 2 | Camp in `dune_camps.js`; no Arrakeen |
 | Quests | 2 | Chapter `cf_atreides`, reputation `rep_atreides` |
-| World | 1 | `caladan` dimension JSON (content unverified) |
-| Vehicles, ships | 0 | None |
+| World | 2 | `caladan` generates its own biomes, port; peaceful at night on purpose |
+| Vehicles, ships | 2 | Sandbike, buggy, ornithopter |
 | Voices, names | 2 | Names in `habitants_dune.py` |
 
 ### Missing according to the lore
@@ -125,15 +126,15 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 
 | Axis | Level | Evidence |
 |---|---|---|
-| NPCs and classes | 1 | 12 `fr_*` reliefs; no guard mapping |
-| Armour | 1 | Stillsuit and scarf sheets exist; in-game rendering to check |
+| NPCs and classes | 2 | 12 `fr_*` reliefs, seen in game |
+| Armour | 2 | `dune:fremen_*` armour set with recipes, seen on stands |
 | Weapons | 2 | `arme_lame_crys`, `arme_fusil_maula` reliefs, thumper item |
 | Shields | 1 | Lore: Fremen avoid shields near worms; no distinct handling (L04) |
 | Banners | 2 | Five textures |
 | Structures, camps | 2 | `dune:fremen_village` (vanilla desert village override), biomes erg / shield_wall / salt_flats; no real sietch |
 | Quests | 2 | Chapter `cf_fremen`; Fremen reputation (ranks 0/10/25/50), caravan, maker hook |
 | World | 2 | Arrakis dimension, 5 biomes, sandworm v4, storm, windtrap |
-| Vehicles, ships | 0 | None (sandwalk not a vehicle) |
+| Vehicles, ships | 1 | No craft of their own |
 | Voices, names | 1 | First name "Bashar" must become "Bachir" (L11, ROADMAP Phase 6) |
 
 ### Missing according to the lore
@@ -160,15 +161,15 @@ Reference: L01 (golden lion, Sardaukar from Salusa Secundus), L02 (soldier, Leve
 
 | Axis | Level | Evidence |
 |---|---|---|
-| NPCs and classes | 1 | 12 `co_*` reliefs plus `shieldmaiden`; `guardsardaukar` mapped |
-| Armour | 1 | Sheets exist, in-game rendering to check |
+| NPCs and classes | 2 | 12 `co_*` reliefs plus `shieldmaiden`; `guardsardaukar` mapped |
+| Armour | 2 | `dune:corrino_*` armour set with recipes, seen on stands |
 | Weapons | 2 | `arme_lame_sardaukar` relief |
 | Shields | 1 | Shared item only |
 | Banners | 2 | Five textures |
-| Structures, camps | 0 | None |
-| Quests | 0 | No Corrino chapter in `chapters/` |
-| World | 1 | `kaitain` dimension JSON (content unverified) |
-| Vehicles, ships | 0 | None |
+| Structures, camps | 2 | Sardaukar camp |
+| Quests | 2 | Chapter `cf_corrino`, repeatable contract |
+| World | 2 | `kaitain` generates its own biomes, port; peaceful at night on purpose |
+| Vehicles, ships | 1 | No craft of their own |
 | Voices, names | 1 | Names in generator; titles not wired |
 
 ### Missing according to the lore
@@ -192,15 +193,15 @@ Reference: L01 (Esmar and Staban Tuek, Kirab), L02 (labourer, raider, henchman, 
 
 | Axis | Level | Evidence |
 |---|---|---|
-| NPCs and classes | 1 | 12 `ct_*` reliefs (prefix = contrebandiers) |
-| Armour | 1 | Sheets exist, in-game rendering to check |
+| NPCs and classes | 2 | 12 `ct_*` reliefs, seen on a full colony |
+| Armour | 2 | `dune:smugglers_*` armour set with recipes, seen on stands |
 | Weapons | 2 | `arme_lame_contrebande` relief |
 | Shields | 0 | None |
 | Banners | 2 | Five textures (`contrebande`) |
-| Structures, camps | 0 | None |
-| Quests | 0 | No chapter |
-| World | 0 | Start world marked proposal only (Arrakis outskirts / free port) |
-| Vehicles, ships | 0 | None |
+| Structures, camps | 2 | Camp in `dune_camps.js` |
+| Quests | 2 | Chapter `cf_smugglers` |
+| World | 1 | No home world; they start on Arrakis |
+| Vehicles, ships | 2 | Sandbike, buggy, ornithopter |
 | Voices, names | 1 | Names in generator |
 
 ### Missing according to the lore
@@ -224,15 +225,15 @@ Reference: L08 (acolyte, sister, Reverend Mother, Voice, Missionaria Protectiva)
 
 | Axis | Level | Evidence |
 |---|---|---|
-| NPCs and classes | 1 | `bene_gesserit.py` prototype GeckoLib mob; `models/bene_gesserit/` (geo, png, sheet); `bene_gesserit` skill tree (11 skills); VISION says "to redo" |
-| Armour | 0 | None |
-| Weapons | 0 | None (gom jabbar, L04, not implemented) |
+| NPCs and classes | 2 | Black robes for the 12 colonist types, seen on a full colony |
+| Armour | 2 | `dune:bene_gesserit_*` armour set with recipes, seen on stands |
+| Weapons | 2 | Gom jabbar |
 | Shields | 0 | None |
-| Banners | 0 | No BG flag texture |
-| Structures, camps | 0 | None |
-| Quests | 0 | No chapter |
-| World | 0 | Wallach IX proposal only |
-| Vehicles, ships | 0 | None |
+| Banners | 2 | Banner, emblem and cloth |
+| Structures, camps | 2 | Camp in `dune_camps.js` |
+| Quests | 2 | Chapter `cf_bene_gesserit` |
+| World | 1 | No home world; Wallach IX is a proposal |
+| Vehicles, ships | 1 | No craft of their own |
 | Voices, names | 2 | The Voice implemented in `dune_voix.js` through the skill tag |
 
 ### Missing according to the lore
@@ -307,7 +308,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 | Dimensions | `arrakis` plus 3 JSON stubs; 4 Ad Astra planets; whether Create Aeronautics works with Ad Astra and custom dimensions is an open question | Caladan, Giedi Prime, Kaitain content; Guild-priced travel; Wallach IX, Salusa (proposals) | MAP, DEV |
 | Ships | VISION: travel by ship, Guild sells portals and safe routes; `ornithopter`, `spice_harvester`, `carryall` NBT and voxel designs exist | Aeronautics craft for quests, heighliner, per-House vehicle skins, crusher (L10) | 3D, DEV |
 | Skills per player | 5 class trees (bene_gesserit, ginaz, mentat, planetologue, troupier); skills are per player in VISION | Not tied to Houses; per-House trees not designed. Whether class trees map to the Houses is not in lore notes | DEV, WRI |
-| Quests per House | 3 House chapters (Fremen, Atreides, Harkonnen) plus the faction choice "The Oath" (3 story lines) | Corrino, Smugglers, Bene Gesserit chapters; per story version (book / 1984 / 2021 / 2024) is unchecked in ROADMAP | WRI |
+| Quests per House | 6 House chapters plus the faction choice "The Oath" | Per story version (book / 1984 / 2021 / 2024) is unchecked in ROADMAP |
 | Translation | Quest lang only `en_us.snbt`; reputation texts, NPC and message strings in several scripts are in French | A single language policy; `fr_fr` lang for quests and Patchouli | WRI |
 | Items out of universe | Pillager textures derived from MineColonies still to replace (5 textures) | Audit installed mods (TACZ guns, Create, Ad Astra, MineColonies blocks) and hide or reskin items not in the universe | DEV |
 | Sandworm | sandworm_mod 1.2.0 (GeckoLib) | Compare with "Desert Behemoths" (ROADMAP) | DEV |

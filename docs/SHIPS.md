@@ -8,7 +8,8 @@ spaceports are scenery: static blocks, not flyable.
 
 ## Guild travel
 
-- Every planet has one spaceport. Right-click the lodestone terminal of the Guild booth.
+- Every planet has one spaceport, next to the arrival point (on Arrakis, about 80 blocks east of the
+  crash site). Right-click the lodestone terminal of the Guild booth.
 - Pay in Solari or spice. Arrakis 30 / 12, Caladan 40 / 16, Giedi Prime 40 / 16, Kaitain 80 / 32.
 - Ten seconds of boarding; players within 16 blocks of the terminal can join and pay their own fare.
   Combat, riding, leaving the booth or missing funds cancels the passage. Nothing is charged before
@@ -36,10 +37,17 @@ Hold the Ponder key (W) on any of these blocks for the animated tutorial.
 6. Extras: Docking Connectors (two lock together), Rope Winch, and the bundled Offroad wheels and
    bores for ground vehicles.
 
+## Dune vehicles
+
+The sandbike, the buggy and the ornithopter are ready-made vehicles crafted as items; they burn fuel
+and, like every other craft, stay on their planet. Sneak and hit one empty-handed to pack it up.
+
 ## Limits
 
 - Do not try to carry a contraption to another planet: the Guild only takes people and what is in
   their inventory. Dismount before boarding.
 - Park away from the spaceport pad. Blocks inside it are protected from breaking.
+- Servers must run with `allow-flight=true` (set in the shipped `server.properties`), otherwise the
+  game kicks pilots and passengers.
 - Operators: `/dune_voyage <planet> [player]` (free, instant), `/dune_voyage port <planet>`,
   `/dune_voyage port <planet> here` (rebuild the spaceport around you).
