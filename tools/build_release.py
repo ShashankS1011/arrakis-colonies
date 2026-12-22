@@ -313,7 +313,7 @@ def server_pack(version, neoforge, mods, files, own):
         "eula.txt": "# Set to true once you have read https://aka.ms/MinecraftEULA\neula=false\n",
         "user_jvm_args.txt": "-Xms4G\n-Xmx8G\n",
         "start.sh": '#!/bin/sh\ncd "$(dirname "$0")" || exit 1\njava Install.java || exit 1\nsh run.sh nogui\n',
-        "start.bat": "@echo off\r\ncd /d \"%~dp0\"\r\njava Install.java || goto :end\r\ncall run.bat nogui\r\n"
+        "start.bat": "@echo off\r\ncd /d \"%~dp0\"\r\njava Install.java || goto :end\r\ncall \"%~dp0run.bat\" nogui\r\n"
                      ":end\r\npause\r\n",
     }
     for name, content in text.items():

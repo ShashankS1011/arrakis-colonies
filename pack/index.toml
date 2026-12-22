@@ -11998,7 +11998,7 @@ hash = "20579ab5be706a1ef43cf32796c5f8f484e06878544511303e81dd24765b4dc9"
 
 [[files]]
 file = "kubejs/client_scripts/dune_immersion.js"
-hash = "d393e3ad36eea858739866f70667be505fba2aa2fc82624d8bf7b0ed39b9f51d"
+hash = "2560e49f8cc7a3adaad39cd3dbdbf274083d74e392911bb1889ae463f3fd2f8c"
 
 [[files]]
 file = "kubejs/config/common.json"
@@ -12894,7 +12894,7 @@ hash = "a5935a8f4a94dcb8bd0278bb9ab3230d471e5a1aa094cf5f803b77ec6e40eefb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_immersion.js"
-hash = "43247d3e9b3b9b1487b9a8cf178f3ccdd0ff77f0a6d24a16d65dd51e56817b6a"
+hash = "1959c46f89aee430e23effbba3a0fe5138a152427966c2c907cdf28eefc0bcd3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"

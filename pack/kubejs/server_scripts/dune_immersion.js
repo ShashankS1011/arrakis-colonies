@@ -35,10 +35,6 @@ EntityEvents.checkSpawn(e => {
 const IMM_CLOSED_DIMS = ['minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end', 'dunemm:arrakis',
   'ad_astra:moon', 'ad_astra:mars', 'ad_astra:venus', 'ad_astra:mercury', 'ad_astra:glacio']
 
-// The dunemm portal leads to a second, competing Arrakis: it cannot be built.
-BlockEvents.placed('dunemm:plasteel_portal_block', e => {
-  if (e.player && !e.player.isCreative()) e.cancel()
-})
 // Nether portals cannot be lit, End portals cannot be completed
 BlockEvents.rightClicked('minecraft:obsidian', e => {
   const item = String(e.item.id)
