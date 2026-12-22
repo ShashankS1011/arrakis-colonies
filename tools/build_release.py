@@ -54,7 +54,6 @@ FORBIDDEN_PATHS = [
     r"assets/minecraft/textures/entity/(?!illager/(pillager|vindicator|evoker|ravager)\.png$)",
     r"assets/sandworm_mod/",
     r"assets/dune_pillards/textures/entity/citizen/",
-    r"assets/minecolonies/textures/entity/raiders/norsemen_",
     r"(^|/)blueprints/",
 ]
 SECRET_PATTERNS = {

@@ -87,35 +87,18 @@ def corps(t,bras_g,jambe_g,or_=False):
     for u,v in {(0,16),jambe_g}:
         L=t.box(u,v,4,12,4,I)
         bande(t,L,4,GR); bande(t,L,5,I2); bande(t,L,6,GR); bande(t,L,8,SO,4); t.rect(L['front'][0]+1,L['front'][1]+4,2,2,OR if or_ else I2)
-def remap(t,x0,y0,x1,y1,sombre,clair):
-    for x in range(x0,min(x1,t.i.width)):
-        for y in range(y0,min(y1,t.i.height)):
-            r,g,b,a=t.p[x,y]
-            if a>20:
-                k=(r*.3+g*.59+b*.11)/255; k=min(1,k*1.25)
-                t.p[x,y]=tuple(int(s+(c-s)*k) for s,c in zip(sombre,clair))+(255,)
-def efface(t,x,y,w,ht): t.rect(x,y,w,ht,None)
+# Every Sardaukar skin starts from an empty canvas: no pixel comes from the MineColonies files.
+# The parts left empty (beard, horns, fur, quiver, hood) are not drawn in game; the 3D relief adds the gear.
 def archer(n):
-    t=T(0,0,Image.open(f'{src}/norsemen_archer{n}.png').convert('RGBA'))
-    for u,v,w,ht,d in((32,0,9,9,8),(16,32,8,12,4),(75,32,8,12,4),(40,32,4,12,4),(48,48,4,12,4),(0,32,4,12,4),(0,48,4,12,4)):
-        if (u,v)==(32,0): efface(t,32,0,26,16)
-        else: t.box(u,v,w,ht,d,None)
-    remap(t,56,0,124,25,sh(SO,.8),GR)             # short slate-grey cape
-    t.box(59,25,9,9,8,None)                        # hood -> removed, bare helmet
-    remap(t,74,44,124,64,SO,I2)                    # quiver
-    casque(t); corps(t,(32,48),(16,48)); return t.i
+    t=T(124,64); casque(t,n==2); corps(t,(32,48),(16,48)); return t.i
 def vierge(n):
-    t=T(0,0,Image.open(f'{src}/norsemen_shieldmaiden{n}.png').convert('RGBA'))
-    efface(t,32,0,32,16)
-    for u,v in((16,32),): t.box(u,v,8,12,4,None)
-    for u,v in((40,32),(48,48),(0,32),(0,48)): t.box(u,v,4,12,4,None)
+    t=T(124,64)
     for u,v,w,ht,d in((67,11,9,6,6),(67,0,8,6,5)):   # skirt: vertical blades, dark hem
         F=t.box(u,v,w,ht,d,I)
         for k in('right','front','left','back'):
             x,y,fw,_=F[k]
             for a in range(2,fw,3): t.rect(x+a,y,1,ht-1,GR)
             t.rect(x,y+ht-1,fw,1,SO)
-    efface(t,66,48,28,16)                          # raised chest
     # shield: ivory face stamped with the seal, dark back
     for u in(67,94):
         t.box(u,26,1,12,12,SO)
@@ -128,15 +111,7 @@ def vierge(n):
                     t.px(fx+a,38+b,c)
     casque(t,n==2); corps(t,(32,48),(16,48)); return t.i
 def chefn():
-    t=T(0,0,Image.open(f'{src}/norsemen_chief.png').convert('RGBA'))
-    remap(t,64,0,128,14,h('5a431a'),h('e6c878'))   # golden belt
-    efface(t,56,14,33,22)                          # beard
-    efface(t,0,49,22,15)                           # horns
-    efface(t,89,42,37,21); efface(t,45,36,12,10)   # horned helm removed: painted helmet underneath
-    remap(t,58,42,89,64,h('241012'),h('7c2a26'))   # dark purple cape
-    remap(t,0,36,45,49,SO,OR); remap(t,22,49,58,64,SO,OR)
-    efface(t,0,32,128,32); efface(t,64,0,64,64)     # fur, belt, viking cape: the 3D relief replaces them
-    casque(t,1); corps(t,(40,16),(0,16),True); return t.i
+    t=T(128,64); casque(t,1); corps(t,(40,16),(0,16),True); return t.i
 
 TX={'barbarian1':harko(False),'barbarianchief1':harko(True),'norsemen_archer1':archer(1),'norsemen_archer2':archer(2),
     'norsemen_shieldmaiden1':vierge(1),'norsemen_shieldmaiden2':vierge(2),'norsemen_chief':chefn()}
@@ -164,6 +139,6 @@ for l in NOM:
 for o in outs:
     a=o+'/textures/entity/raiders'; os.makedirs(a,exist_ok=True); os.makedirs(o+'/lang',exist_ok=True)
     for n,i in TX.items():
-        s=Image.open(f'{src}/{n}.png').size; assert i.size==s,(n,i.size,s); i.save(f'{a}/{n}.png')
+        i.save(f'{a}/{n}.png')
     for l,d in LG.items(): json.dump(d,open(f'{o}/lang/{l}.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
 print(len(TX),'textures',{l:len(d) for l,d in LG.items()})

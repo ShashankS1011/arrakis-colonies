@@ -12037,6 +12037,26 @@ file = "kubejs/assets/minecolonies/textures/entity/raiders/barbarianchief1.png"
 hash = "021f9ec17d2d3d1c1484d2bbda2cb701daaef5ccc0b4e403428d3b2af4babec9"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/raiders/norsemen_archer1.png"
+hash = "48a9a39a374c8955bc361f572dcfb16754a54a38a712c94394e56536007f1b97"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/raiders/norsemen_archer2.png"
+hash = "d0ad1da4fb03554889ec5d4688c7994766aff16629a1da2eebd63df6f4eef7f4"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/raiders/norsemen_chief.png"
+hash = "59272b5e64eb6864a526a3ef0c4100b3c7f7a90604841caa536ccf16aebd99c4"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/raiders/norsemen_shieldmaiden1.png"
+hash = "32570b615d9ddf24daf5a83e7430680eb4ae632922f4088439974474f27dfd11"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/raiders/norsemen_shieldmaiden2.png"
+hash = "124a2180dec76d6aa11f5803e6f9eabb897e11fd35e997fe1a78e02a26b58840"
+
+[[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
 hash = "171a248a179657131baea657da24c907035de92ac02261a0afab338eac8efb90"
 
